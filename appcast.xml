@@ -6,6 +6,38 @@
         <description>verge changelog</description>
         <language>en</language>
 
+        <!-- ============================================================
+             verge 2.0 — DRAFT, do not publish until the DMG exists.
+
+             Fill in at release:
+               pubDate    — actual release date
+               edSignature — ./bin/sign_update build/verge-2.0.dmg
+                             (Sparkle's tool, using the private key already in
+                             the login keychain; the matching SUPublicEDKey is
+                             in Info.plist)
+               length     — stat -f%z build/verge-2.0.dmg
+
+             minimumSystemVersion is 26.0 here and MUST stay 14.0 on the 1.x
+             items below. That difference is deliberate: Sparkle uses it to
+             withhold 2.0 from anyone on Sonoma or Sequoia, who would otherwise
+             be offered an update their Mac cannot run.
+             ============================================================ -->
+        <!--
+        <item>
+            <title>verge 2.0</title>
+            <pubDate>PUB_DATE_HERE</pubDate>
+            <sparkle:version>5</sparkle:version>
+            <sparkle:shortVersionString>2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <enclosure
+                url="https://github.com/synsur/verge-releases/releases/download/v2.0/verge-2.0.dmg"
+                sparkle:edSignature="ED_SIGNATURE_HERE"
+                length="BYTE_LENGTH_HERE"
+                type="application/octet-stream"
+            />
+        </item>
+        -->
+
         <item>
             <title>verge 1.2</title>
             <pubDate>Thu, 23 Apr 2026 00:00:00 +0000</pubDate>
