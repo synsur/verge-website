@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="verge — an ambient task manager for macOS. An 8-pixel line at the edge of your screen with your whole day resting inside it. Speak your mind, verge files it. $9.99 once, free for 7 days." />
+<meta name="description" content="verge — an ambient task manager for macOS. An 8-pixel line at the edge of your screen with your whole day resting inside it. Speak your mind, verge files it. Free during early access, $29 once after — never a subscription." />
 <title>verge · your tasks live at the edge of your screen</title>
 <link rel="canonical" href="https://ontheverge.app/" />
 
@@ -11,12 +11,12 @@
 <meta property="og:type"        content="website" />
 <meta property="og:url"         content="https://ontheverge.app/" />
 <meta property="og:title"       content="verge · your tasks live at the edge of your screen" />
-<meta property="og:description" content="Not a window you open. An 8-pixel line at the edge of your Mac. Hold a key, say everything on your mind — verge sorts and files it. Free for 7 days." />
+<meta property="og:description" content="Not a window you open. An 8-pixel line at the edge of your Mac. Hold a key, say everything on your mind — verge sorts and files it. Free while it’s in early access." />
 <meta property="og:image"       content="https://ontheverge.app/og.png" />
 <!-- Twitter Card -->
 <meta name="twitter:card"        content="summary_large_image" />
 <meta name="twitter:title"       content="verge · your tasks live at the edge of your screen" />
-<meta name="twitter:description" content="Not a window you open. An 8-pixel line at the edge of your Mac. Hold a key, say everything — verge sorts and files it. Free for 7 days." />
+<meta name="twitter:description" content="Not a window you open. An 8-pixel line at the edge of your Mac. Hold a key, say everything — verge sorts and files it. Free while it’s in early access." />
 <meta name="twitter:image"       content="https://ontheverge.app/og.png" />
 
 <!-- Icons — all generated from the check+line mark (favicons/favicon.svg is the master) -->
@@ -47,7 +47,7 @@
       "softwareVersion": "1.2",
       "downloadUrl": "https://github.com/synsur/verge-releases/releases/download/v1.2/verge-1.2.dmg",
       "offers": { "@type": "Offer", "url": "https://ontheverge.app/",
-        "price": "9.99", "priceCurrency": "USD",
+        "price": "29.00", "priceCurrency": "USD",
         "availability": "https://schema.org/InStock" } }
   ]
 }
@@ -76,6 +76,14 @@ window.VERGE_RELEASE = {
   version: '1.2',
   minOS:   'macOS 14+',
   dmgSize: '2.4 MB',
+  /* Pricing — see MONETIZATION.md in the app repo. verge is free during the
+     2.0 early-access window and $29 one-time afterwards. `earlyAccessEnds` is
+     quoted on the page: a vague window is what turns the transition from a
+     graduation into a bait-and-switch, so it must be a real date at launch.
+     When the window closes, swap the download card and FAQ back to purchase
+     copy — the price itself re-stamps from here. */
+  price:           '$29',
+  earlyAccessEnds: '30 November 2026',
   get dmgURL(){
     return 'https://github.com/synsur/verge-releases/releases/download/v'
          + this.version + '/verge-' + this.version + '.dmg';
@@ -829,13 +837,13 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
   </p>
   <div class="hero-cta-row reveal" data-d="3">
     <a class="btn btn--primary" id="heroCta" href="https://github.com/synsur/verge-releases/releases/download/v1.2/verge-1.2.dmg" data-rel="dmg" data-cta="hero">
-      try free for 7 days <span class="k">↓ <span data-rel="size">2.4 MB</span></span>
+      download free <span class="k">↓ <span data-rel="size">2.4 MB</span></span>
     </a>
     <a class="btn btn--ghost" href="#dictation">watch it listen <span class="k">↓</span></a>
   </div>
   <div class="trust-row reveal" data-d="4">
     <span>no card required</span><span class="sep">·</span>
-    <span><b>$9.99</b> once — never a subscription</span><span class="sep">·</span>
+    <span><b>free</b> during early access — <span data-rel="price">$29</span> once after</span><span class="sep">·</span>
     <span data-rel="minos">macOS 14+</span><span class="sep">·</span>
     <a href="https://buy.ontheverge.app/checkout/buy/07d2b774-678d-478d-8372-a992b4106b56" style="text-decoration:underline; text-underline-offset:3px;">already purchased?</a>
   </div>
@@ -1010,7 +1018,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <div class="craft-cell"><div class="big"><em>yours</em></div><span class="mono-label">data stays on your mac · lossless export</span></div>
       <div class="craft-cell"><div class="big">⌘⇧␣</div><span class="mono-label">dictation on-device · apple intelligence</span></div>
       <div class="craft-cell"><div class="big"><em>siri</em></div><span class="mono-label">shortcuts + app intents built in</span></div>
-      <div class="craft-cell"><div class="big">once</div><span class="mono-label">$9.99 · updates included · no subscription</span></div>
+      <div class="craft-cell"><div class="big">once</div><span class="mono-label"><span data-rel="price">$29</span> · updates included · no subscription</span></div>
     </div>
   </div>
 </section>
@@ -1036,8 +1044,8 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     <div>
       <span class="mono-label"><span class="tick">07</span> — the last item on this page's list</span>
       <h2 class="h-section" style="margin-top:18px;">put verge on your <em class="w">Mac.</em></h2>
-      <div class="dl-price"><span class="n">$9.99</span><span class="per">once. forever. every update included.</span></div>
-      <p style="font-size:14px; color:var(--fg-mute); margin-bottom:30px;">start with 7 days free — the full app, no card, no account.</p>
+      <div class="dl-price"><span class="n">free</span><span class="per">while verge is in early access.</span></div>
+      <p style="font-size:14px; color:var(--fg-mute); margin-bottom:30px;">the whole app, no card, no account. early access runs until <span data-rel="eaEnds">30 November 2026</span> — after that verge is <span data-rel="price">$29</span> once, and never a subscription. <b style="color:var(--fg-dim);">install before then and it stays free for you, permanently.</b></p>
       <div style="display:flex; flex-wrap:wrap; gap:14px;">
         <a class="btn btn--primary" id="dlCta" href="https://github.com/synsur/verge-releases/releases/download/v1.2/verge-1.2.dmg" data-rel="dmg" data-cta="download">
           download for macOS <span class="k">↓ <span data-rel="size">2.4 MB</span></span>
@@ -1047,14 +1055,15 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <div class="trust-row">
         <span data-rel="minos">macOS 14+</span><span class="sep">·</span>
         <span>notarized by Apple</span><span class="sep">·</span>
-        <span>30-day money-back guarantee</span>
+        <!-- post-window: restore "30-day money-back guarantee" -->
+        <span>nothing to cancel</span>
       </div>
     </div>
     <ul class="dl-facts">
-      <li><svg viewBox="0 0 18 18"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>7-day trial, full strength.</b> every feature on, nothing held back. it just works until it politely asks.</span></li>
+      <li><svg viewBox="0 0 18 18"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>here early? it stays free.</b> everyone who installs during early access keeps verge permanently — nothing to renew, nothing to claim, no account to make.</span></li>
       <li><svg viewBox="0 0 18 18"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>your data survives everything.</b> daily local snapshots, lossless export, and nothing ever leaves your machine.</span></li>
       <li><svg viewBox="0 0 18 18"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>updates via Sparkle,</b> signed and instant — no app store between you and the fix.</span></li>
-      <li><svg viewBox="0 0 18 18"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>didn't click with you?</b> 30 days, full refund, no forms, no guilt.</span></li>
+      <li><svg viewBox="0 0 18 18"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>didn't click with you?</b> drag it to the trash, no forms, no guilt — export losslessly first and your data comes with you.</span></li>
     </ul>
   </div>
 
@@ -1068,8 +1077,8 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <div class="a">verge is a <span data-rel="size">2.4 MB</span> native Swift app designed to be always-running: near-zero idle CPU, no web engine, no background sync churn. it's built to be forgotten until you need it.</div>
     </details>
     <details>
-      <summary>what happens when the trial ends? <span class="pm">+</span></summary>
-      <div class="a">the panel locks and asks for a license — <b>your data stays exactly where it is.</b> unlock for $9.99 once, and everything is right where you left it. or export losslessly and walk away, no hard feelings.</div>
+      <summary>what happens when early access ends? <span class="pm">+</span></summary>
+      <div class="a">nothing, if you're already here — <b>everyone who installs during early access keeps verge free permanently.</b> no account to make, nothing to renew, nothing to claim. after <span data-rel="eaEnds">30 November 2026</span>, new installs get 30 days free and then verge is <span data-rel="price">$29</span> once. either way <b>your data stays exactly where it is</b>, and there's a full lossless export if you'd rather walk away.</div>
     </details>
     <details>
       <summary>where does my data live? <span class="pm">+</span></summary>
@@ -1150,6 +1159,8 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   $$('[data-rel="minos"]').forEach(el => { el.textContent = REL.minOS; });
   $$('[data-rel="size"]') .forEach(el => { el.textContent = REL.dmgSize; });
   $$('[data-rel="badge"]').forEach(el => { el.textContent = 'v' + REL.version + ' live'; });
+  $$('[data-rel="price"]') .forEach(el => { el.textContent = REL.price; });
+  $$('[data-rel="eaEnds"]').forEach(el => { el.textContent = REL.earlyAccessEnds; });
 
   /* the JSON-LD in <head> stays static for crawlers that don't run JS —
      warn loudly if it ever drifts away from the constants above */
