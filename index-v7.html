@@ -62,6 +62,14 @@
      The JSON-LD above is deliberately left STATIC so crawlers
      that don't execute JS still read it. stampRelease() below
      warns in the console if the two ever drift apart.
+
+     AT 2.0, in one edit: version -> '2.0', dmgSize -> the built
+     DMG's real size, and minOS -> 'macOS 26+'. Do NOT bump minOS
+     before the 2.0 DMG is actually the download — v1.2 really is
+     macOS 14+ (appcast.xml says minimumSystemVersion 14.0); it's
+     2.0 that raises LSMinimumSystemVersion to 26.0. Mirror the
+     same three values into the JSON-LD above, and add the 2.0
+     entry to appcast.xml with minimumSystemVersion 26.0.
      ========================================================= -->
 <script>
 window.VERGE_RELEASE = {
@@ -1110,6 +1118,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
   <h3>verge is a Mac app.</h3>
   <p>you're not on a Mac right now — send yourself the download link and grab it when you're back at your desk.</p>
   <div class="row">
+    <button class="btn btn--primary" id="sheetShare" style="justify-content:center;" hidden>send it to my Mac</button>
     <a class="btn btn--primary" id="sheetMail" href="#" style="justify-content:center;">email me the link</a>
     <button class="btn btn--ghost" id="sheetCopy" style="justify-content:center;">copy link</button>
   </div>
@@ -1550,6 +1559,25 @@ if (!IS_MAC){
 $('#sheetMail').href = 'mailto:?subject=' + encodeURIComponent('verge — for your Mac') +
   '&body=' + encodeURIComponent('grab verge when you\'re back at your desk:\n\n' + SITE_URL + '\n\ndirect download:\n' + DMG_URL);
 $('#sheetMail').addEventListener('click', () => track('email_link_send', {}));
+
+/* Phones have a native share sheet — AirDrop / Messages / Notes get the link
+   onto the Mac far better than a mailto round-trip, and it needs no backend.
+   Where it exists it becomes the primary action and mail steps down to ghost. */
+if (navigator.share){
+  const share = $('#sheetShare');
+  share.hidden = false;
+  $('#sheetMail').classList.replace('btn--primary', 'btn--ghost');
+  share.addEventListener('click', async () => {
+    try {
+      await navigator.share({
+        title: 'verge',
+        text:  'grab verge when you\'re back at your desk',
+        url:   SITE_URL
+      });
+      track('email_link_share', {});
+    } catch (_) { /* dismissed — not an error */ }
+  });
+}
 $('#sheetCopy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(SITE_URL); $('#sheetCopy').textContent = 'copied ✓'; } catch (_) {}
   track('email_link_copy', {});
