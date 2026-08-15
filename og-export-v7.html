@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>verge — OG card (v7 mark)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+
+  /* v7 tokens */
+  :root{
+    --bg:          #080610;
+    --fg:          #F4F3FA;
+    --fg-dim:      rgba(244,243,250,0.66);
+    --fg-mute:     rgba(244,243,250,0.45);
+    --purple:      #8770FF;
+    --purple-hi:   #A697FF;
+    --sans:  'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --mono:  'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  }
+
+  html,body{ background:#111; }
+
+  /* the exact 1200x630 capture target */
+  #card{
+    position:relative;
+    width:1200px; height:630px;
+    background:var(--bg);
+    overflow:hidden;
+    font-family:var(--sans);
+    color:var(--fg);
+  }
+
+  /* ambient purple bloom, weighted toward the edge where the line lives */
+  #card::before{
+    content:'';
+    position:absolute; inset:0;
+    background:
+      radial-gradient(760px 620px at 88% 50%, rgba(135,112,255,0.22), rgba(135,112,255,0.06) 46%, transparent 72%),
+      radial-gradient(680px 560px at 12% 24%, rgba(107,82,224,0.13), transparent 68%);
+  }
+
+  /* ---- the line: verge's whole idea, living on the right edge ---- */
+  .edge{
+    position:absolute; top:0; right:0;
+    width:10px; height:100%;
+    background:linear-gradient(180deg,
+      rgba(135,112,255,0.30) 0%,
+      rgba(135,112,255,0.95) 22%,
+      rgba(135,112,255,0.95) 74%,
+      rgba(135,112,255,0.30) 100%);
+    box-shadow:
+      0 0 22px 5px rgba(135,112,255,0.42),
+      0 0 62px 14px rgba(135,112,255,0.20);
+  }
+  /* section ticks, echoing the page's per-section marks */
+  .tick{
+    position:absolute; right:14px;
+    width:16px; height:2px; border-radius:1px;
+    background:rgba(244,243,250,0.34);
+  }
+  .tick.on{ background:var(--purple-hi); width:24px; box-shadow:0 0 10px rgba(166,151,255,0.7); }
+
+  /* ---- content ---- */
+  .inner{
+    position:relative;
+    height:100%;
+    padding:84px 96px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    max-width:930px;
+  }
+
+  .brand{ display:flex; align-items:center; gap:18px; }
+  .brand svg{ display:block; }
+  .wordmark{
+    font-size:38px; font-weight:600; letter-spacing:-0.018em;
+    color:var(--fg);
+  }
+
+  h1{
+    font-size:76px;
+    font-weight:400;
+    line-height:1.1;
+    letter-spacing:-0.032em;
+    color:var(--fg);
+  }
+  h1 em{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:400;
+    color:var(--purple-hi);
+    letter-spacing:-0.01em;
+  }
+
+  .meta{
+    display:flex; align-items:center; gap:14px;
+    font-family:var(--mono);
+    font-size:19px; font-weight:400;
+    color:var(--fg-mute);
+    letter-spacing:0.01em;
+  }
+  .meta .sep{ color:rgba(244,243,250,0.22); }
+  .meta .free{ color:var(--purple-hi); }
+</style>
+</head>
+<body>
+
+<div id="card">
+  <div class="edge"></div>
+  <div class="tick"    style="top:96px"></div>
+  <div class="tick on" style="top:206px"></div>
+  <div class="tick"    style="top:316px"></div>
+  <div class="tick"    style="top:426px"></div>
+  <div class="tick"    style="top:520px"></div>
+
+  <div class="inner">
+    <div class="brand">
+      <!-- check + line mark, ported from makeMenuBarIcon() -->
+      <svg width="52" height="52" viewBox="0 0 18 18" aria-hidden="true">
+        <g fill="none" stroke="#8770FF" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/>
+          <path d="M14.4 14.2 L14.4 3.8"/>
+        </g>
+      </svg>
+      <span class="wordmark">verge</span>
+    </div>
+
+    <h1>your tasks live at<br />the <em>edge</em> of your screen</h1>
+
+    <div class="meta">
+      <span>macOS</span>
+      <span class="sep">·</span>
+      <span>$9.99 once</span>
+      <span class="sep">·</span>
+      <span class="free">free for 7 days</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

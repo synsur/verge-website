@@ -19,7 +19,14 @@
 <meta name="twitter:description" content="Not a window you open. An 8-pixel line at the edge of your Mac. Hold a key, say everything — verge sorts and files it. Free for 7 days." />
 <meta name="twitter:image"       content="https://ontheverge.app/og.png" />
 
-<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><g fill="none" stroke="%238770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/><path d="M14.4 14.2 L14.4 3.8"/></g></svg>' />
+<!-- Icons — all generated from the check+line mark (favicons/favicon.svg is the master) -->
+<link rel="icon" href="/favicons/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#080610" />
 
 <script type="application/ld+json">
 {
@@ -46,6 +53,28 @@
 }
 </script>
 
+<!-- =========================================================
+     RELEASE CONSTANTS — the one place to bump at release.
+     Everything in <body> (CTA hrefs, version badge, "macOS N+",
+     download size) re-stamps itself from this on load; the
+     markup keeps correct values inline as a no-JS fallback.
+
+     The JSON-LD above is deliberately left STATIC so crawlers
+     that don't execute JS still read it. stampRelease() below
+     warns in the console if the two ever drift apart.
+     ========================================================= -->
+<script>
+window.VERGE_RELEASE = {
+  version: '1.2',
+  minOS:   'macOS 14+',
+  dmgSize: '2.4 MB',
+  get dmgURL(){
+    return 'https://github.com/synsur/verge-releases/releases/download/v'
+         + this.version + '/verge-' + this.version + '.dmg';
+  }
+};
+</script>
+
 <!-- Analytics (verbatim) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Z0NR13WJ1"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2Z0NR13WJ1');</script>
@@ -54,7 +83,10 @@
 <!-- Fonts: grotesque body + serif whisper + mono instrument labels -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<!-- loaded async: the print-media swap keeps this off the render-blocking path -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
 
 <style>
 /* =========================================================
@@ -68,7 +100,7 @@
 
   --fg:           #F4F3FA;
   --fg-dim:       rgba(244,243,250,0.66);
-  --fg-mute:      rgba(244,243,250,0.45);
+  --fg-mute:      rgba(244,243,250,0.48);  /* 0.48 = 4.60:1 on --bg (WCAG AA) */
   --fg-faint:     rgba(244,243,250,0.26);
   --fg-ghost:     rgba(244,243,250,0.13);
 
@@ -79,6 +111,11 @@
   --purple:       #8770FF;
   --purple-hi:    #A697FF;
   --purple-deep:  #6B52E0;
+  /* filled purple that carries white text — --purple itself is only 3.63:1
+     against #fff, so solid buttons use these instead. Ambient purple
+     (glows, strokes, motes) stays --purple. */
+  --purple-cta:    #6B52E0;   /* 5.37:1 on #fff */
+  --purple-cta-hi: #7259E8;   /* 4.87:1 on #fff — hover stays AA */
   --purple-dim:   rgba(135,112,255,0.13);
   --purple-glow:  rgba(135,112,255,0.34);
 
@@ -310,10 +347,10 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
 .mast-cta{
   font-size:13px; font-weight:700; letter-spacing:-0.01em;
   padding:8px 16px; border-radius:9px;
-  background:var(--purple); color:#fff;
+  background:var(--purple-cta); color:#fff;
   transition:background 0.25s, transform 0.25s;
 }
-.mast-cta:hover{ background:var(--purple-hi); transform:translateY(-1px); }
+.mast-cta:hover{ background:var(--purple-cta-hi); transform:translateY(-1px); }
 
 /* =========================================================
    BUTTONS
@@ -325,15 +362,15 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
   transition:transform 0.3s var(--ease), background 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 .btn--primary{
-  background:var(--purple); color:#fff;
+  background:var(--purple-cta); color:#fff;
   box-shadow:0 2px 24px -4px var(--purple-glow), inset 0 1px 0 rgba(255,255,255,0.18);
 }
-.btn--primary:hover{ background:var(--purple-hi); transform:translateY(-2px); box-shadow:0 8px 34px -4px var(--purple-glow), inset 0 1px 0 rgba(255,255,255,0.18); }
+.btn--primary:hover{ background:var(--purple-cta-hi); transform:translateY(-2px); box-shadow:0 8px 34px -4px var(--purple-glow), inset 0 1px 0 rgba(255,255,255,0.18); }
 .btn--ghost{
   border:1px solid var(--rule-strong); color:var(--fg-dim);
 }
 .btn--ghost:hover{ border-color:var(--purple); color:var(--fg); }
-.btn .k{ font-family:var(--mono); font-size:11px; opacity:0.75; font-weight:500; }
+.btn .k{ font-family:var(--mono); font-size:11px; opacity:0.9; font-weight:500; }
 .trust-row{
   display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px;
   font-size:12.5px; color:var(--fg-mute); margin-top:22px;
@@ -497,7 +534,7 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
   padding:26px 28px; border-radius:16px;
   background:var(--bg-2); border:1px solid var(--rule);
 }
-.bd-card h4{ font-size:17px; font-weight:700; letter-spacing:-0.02em; margin-bottom:8px; text-transform:lowercase; }
+.bd-card h3{ font-size:17px; font-weight:700; letter-spacing:-0.02em; margin-bottom:8px; text-transform:lowercase; }
 .bd-card p{ font-size:14px; color:var(--fg-mute); line-height:1.65; }
 .bd-card p code{ font-family:var(--mono); font-size:11.5px; color:var(--purple-hi); }
 
@@ -535,7 +572,7 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
   transition:border-color 0.4s;
 }
 .rh-card:hover{ border-color:var(--rule-strong); }
-.rh-card h4{ font-size:18px; font-weight:700; letter-spacing:-0.02em; margin:22px 0 10px; text-transform:lowercase; }
+.rh-card h3{ font-size:18px; font-weight:700; letter-spacing:-0.02em; margin:22px 0 10px; text-transform:lowercase; }
 .rh-card p{ font-size:14px; color:var(--fg-mute); line-height:1.65; }
 .rh-visual{ height:86px; display:flex; align-items:center; }
 /* rotation rings */
@@ -667,7 +704,7 @@ footer{
 .foot-cols a{ color:var(--fg-mute); font-size:13px; transition:color 0.25s; }
 .foot-cols a:hover{ color:var(--fg); }
 .foot-cols .col{ display:flex; gap:22px; flex-wrap:wrap; }
-.foot-legal{ margin-top:44px; font-family:var(--mono); font-size:10px; letter-spacing:0.08em; color:var(--fg-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.foot-legal{ margin-top:44px; font-family:var(--mono); font-size:10px; letter-spacing:0.08em; color:var(--fg-mute); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
 
 /* mark draw-in (footer + hero accents) */
 .mark-draw path{ stroke-dasharray:40; stroke-dashoffset:40; }
@@ -764,7 +801,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <a href="#craft">craft</a>
     </nav>
     <div class="mast-right">
-      <span class="build-badge"><span class="live-dot"></span> v1.2 live</span>
+      <span class="build-badge"><span class="live-dot"></span> <span data-rel="badge">v1.2 live</span></span>
       <a href="#download" class="mast-cta" data-cta="masthead">get verge</a>
     </div>
   </div>
@@ -783,16 +820,16 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     move away, and it's gone.
   </p>
   <div class="hero-cta-row reveal" data-d="3">
-    <a class="btn btn--primary" id="heroCta" href="https://github.com/synsur/verge-releases/releases/download/v1.2/verge-1.2.dmg" data-cta="hero">
-      try free for 7 days <span class="k">↓ 2.4 MB</span>
+    <a class="btn btn--primary" id="heroCta" href="https://github.com/synsur/verge-releases/releases/download/v1.2/verge-1.2.dmg" data-rel="dmg" data-cta="hero">
+      try free for 7 days <span class="k">↓ <span data-rel="size">2.4 MB</span></span>
     </a>
     <a class="btn btn--ghost" href="#dictation">watch it listen <span class="k">↓</span></a>
   </div>
   <div class="trust-row reveal" data-d="4">
     <span>no card required</span><span class="sep">·</span>
     <span><b>$9.99</b> once — never a subscription</span><span class="sep">·</span>
-    <span>macOS 14+</span><span class="sep">·</span>
-    <a href="https://buy.ontheverge.app/checkout/buy/07d2b774-678d-478d-8372-a992b4106b56" style="opacity:0.7; text-decoration:underline; text-underline-offset:3px;">already purchased?</a>
+    <span data-rel="minos">macOS 14+</span><span class="sep">·</span>
+    <a href="https://buy.ontheverge.app/checkout/buy/07d2b774-678d-478d-8372-a992b4106b56" style="text-decoration:underline; text-underline-offset:3px;">already purchased?</a>
   </div>
   <div class="hero-edge-hint reveal" data-d="4">
     <span class="edge-hint">psst — the right edge of this page? that's verge. go say hi <span class="arr">→</span></span>
@@ -870,11 +907,11 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
   </div>
   <div class="braindump">
     <div class="bd-card reveal">
-      <h4>brain-dump mode</h4>
+      <h3>brain-dump mode</h3>
       <p>ramble for a minute — verge writes one clean note titled for you, keeps your words as the body, and pulls the actual tasks out of the noise for you to accept or dismiss.</p>
     </div>
     <div class="bd-card reveal" data-d="1">
-      <h4>or just type</h4>
+      <h3>or just type</h3>
       <p><code>⌘⇧T</code> from anywhere — plain english in, structured task out. <code>"ship the deck friday P1"</code> lands dated and prioritized. batch a whole list in one line.</p>
     </div>
   </div>
@@ -913,12 +950,12 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <div class="rh-visual"><div class="rings" id="ringDemo">
         <span class="ring filled"></span><span class="ring filled"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span>
       </div></div>
-      <h4>chores rest when done</h4>
+      <h3>chores rest when done</h3>
       <p>check off a daily and it leaves for the day — no "done" clutter, no re-nagging. its ring fills on the line. at midnight, the rotation quietly resets.</p>
     </div>
     <div class="rh-card reveal" data-d="1">
       <div class="rh-visual"><div class="ramp"><div class="marks"><span>18:00</span><span>20:00</span><span>23:00</span></div></div></div>
-      <h4>evenings apply pressure</h4>
+      <h3>evenings apply pressure</h3>
       <p>as the night runs out, unfinished rings brighten — a gentle gradient, never a red badge. verge nudges with light, not guilt.</p>
     </div>
     <div class="rh-card reveal" data-d="2">
@@ -926,7 +963,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
         <button class="snd" id="sndCapture"><span class="ic">●</span> hear capture</button>
         <button class="snd" id="sndComplete"><span class="ic">✓</span> hear complete</button>
       </div></div>
-      <h4>it sounds like water</h4>
+      <h3>it sounds like water</h3>
       <p>a droplet when a thought lands. a low resolved tone when something's done — finish a streak and the pitch climbs. synthesized live, never a sample. off switch included.</p>
     </div>
   </div>
@@ -994,13 +1031,13 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <div class="dl-price"><span class="n">$9.99</span><span class="per">once. forever. every update included.</span></div>
       <p style="font-size:14px; color:var(--fg-mute); margin-bottom:30px;">start with 7 days free — the full app, no card, no account.</p>
       <div style="display:flex; flex-wrap:wrap; gap:14px;">
-        <a class="btn btn--primary" id="dlCta" href="https://github.com/synsur/verge-releases/releases/download/v1.2/verge-1.2.dmg" data-cta="download">
-          download for macOS <span class="k">↓ 2.4 MB</span>
+        <a class="btn btn--primary" id="dlCta" href="https://github.com/synsur/verge-releases/releases/download/v1.2/verge-1.2.dmg" data-rel="dmg" data-cta="download">
+          download for macOS <span class="k">↓ <span data-rel="size">2.4 MB</span></span>
         </a>
         <button class="btn btn--ghost" id="emailLinkBtn" hidden>email me the link <span class="k">→</span></button>
       </div>
       <div class="trust-row">
-        <span>macOS 14+</span><span class="sep">·</span>
+        <span data-rel="minos">macOS 14+</span><span class="sep">·</span>
         <span>notarized by Apple</span><span class="sep">·</span>
         <span>30-day money-back guarantee</span>
       </div>
@@ -1020,7 +1057,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     </details>
     <details>
       <summary>will it slow down my Mac? <span class="pm">+</span></summary>
-      <div class="a">verge is a 2.4 MB native Swift app designed to be always-running: near-zero idle CPU, no web engine, no background sync churn. it's built to be forgotten until you need it.</div>
+      <div class="a">verge is a <span data-rel="size">2.4 MB</span> native Swift app designed to be always-running: near-zero idle CPU, no web engine, no background sync churn. it's built to be forgotten until you need it.</div>
     </details>
     <details>
       <summary>what happens when the trial ends? <span class="pm">+</span></summary>
@@ -1085,7 +1122,8 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
 (function(){
 'use strict';
 
-const DMG_URL      = 'https://github.com/synsur/verge-releases/releases/download/v1.2/verge-1.2.dmg';
+const REL          = window.VERGE_RELEASE;
+const DMG_URL      = REL.dmgURL;
 const SITE_URL     = 'https://ontheverge.app/';
 const REDUCED      = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE_POINTER = window.matchMedia('(pointer: fine)').matches;
@@ -1094,6 +1132,30 @@ const IS_MAC       = /Mac/.test(navigator.platform || '') && !('ontouchend' in d
 const $  = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* ---------- release constants → DOM ----------
+   Markup carries correct values inline (no-JS fallback); this re-stamps
+   them from window.VERGE_RELEASE so a version bump is a one-line edit. */
+(function stampRelease(){
+  $$('[data-rel="dmg"]')  .forEach(a  => { a.href = DMG_URL; });
+  $$('[data-rel="minos"]').forEach(el => { el.textContent = REL.minOS; });
+  $$('[data-rel="size"]') .forEach(el => { el.textContent = REL.dmgSize; });
+  $$('[data-rel="badge"]').forEach(el => { el.textContent = 'v' + REL.version + ' live'; });
+
+  /* the JSON-LD in <head> stays static for crawlers that don't run JS —
+     warn loudly if it ever drifts away from the constants above */
+  try {
+    const ld  = JSON.parse($('script[type="application/ld+json"]').textContent);
+    const app = (ld['@graph'] || []).find(n => n['@type'] === 'SoftwareApplication');
+    if (app && (app.softwareVersion !== REL.version ||
+                app.operatingSystem !== REL.minOS   ||
+                app.downloadUrl     !== DMG_URL)) {
+      console.warn('[verge] JSON-LD is out of sync with VERGE_RELEASE — update the <head> block.',
+        { jsonLd:  { version: app.softwareVersion, minOS: app.operatingSystem, dmg: app.downloadUrl },
+          release: { version: REL.version,         minOS: REL.minOS,           dmg: DMG_URL } });
+    }
+  } catch(_){ /* non-fatal */ }
+})();
 
 /* ---------- reveal on scroll ---------- */
 const revealIO = new IntersectionObserver((es) => {

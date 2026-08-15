@@ -6,20 +6,27 @@
      aria-label="verge">
   <title>verge</title>
   <defs>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="2"/>
+    <filter id="bar-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="0.8"/>
     </filter>
     <clipPath id="square-clip">
       <rect x="0" y="0" width="64" height="64" rx="14" ry="14"/>
     </clipPath>
   </defs>
-  <!-- dark background -->
-  <rect x="0" y="0" width="64" height="64" rx="14" ry="14" fill="#161223"/>
-  <!-- glow, clipped to the rounded square -->
+  <!-- dark ground -->
+  <rect x="0" y="0" width="64" height="64" rx="14" ry="14" fill="#141021"/>
+  <!-- check + line mark, ported from makeMenuBarIcon() -->
   <g clip-path="url(#square-clip)">
-    <rect x="50" y="14" width="10" height="36" rx="1"
-          fill="#8770FF" opacity="0.55" filter="url(#glow)"/>
+    <g transform="translate(4.72,4.10) scale(3.1)">
+      <!-- the line breathes: glow behind the bar only -->
+      <path d="M14.4 14.2 L14.4 3.8" fill="none" stroke="#8770FF"
+            stroke-width="2" stroke-linecap="round"
+            opacity="0.5" filter="url(#bar-glow)"/>
+      <g fill="none" stroke="#8770FF" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/>
+        <path d="M14.4 14.2 L14.4 3.8"/>
+      </g>
+    </g>
   </g>
-  <!-- bar -->
-  <rect x="52" y="16" width="7" height="32" rx="1" fill="#8770FF"/>
 </svg>
