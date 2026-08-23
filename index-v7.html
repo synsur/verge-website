@@ -43,12 +43,12 @@
       "description": "verge is an ambient task manager for macOS. It rests as a thin line at the edge of your screen — hold a key and speak, and verge sorts your words into tasks, chores, notes, and projects.",
       "image": "https://ontheverge.app/og.png",
       "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "macOS 14+",
-      "softwareVersion": "1.2",
-      "downloadUrl": "https://github.com/synsur/verge-releases/releases/download/v1.2/verge-1.2.dmg",
+      "operatingSystem": "macOS 26+",
+      "softwareVersion": "2.0",
+      "datePublished": "2026-09-01",
       "offers": { "@type": "Offer", "url": "https://ontheverge.app/",
-        "price": "29.00", "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock" } }
+        "price": "0.00", "priceCurrency": "USD",
+        "availability": "https://schema.org/PreOrder" } }
   ]
 }
 </script>
@@ -63,19 +63,32 @@
      that don't execute JS still read it. stampRelease() below
      warns in the console if the two ever drift apart.
 
-     AT 2.0, in one edit: version -> '2.0', dmgSize -> the built
-     DMG's real size, and minOS -> 'macOS 26+'. Do NOT bump minOS
-     before the 2.0 DMG is actually the download — v1.2 really is
-     macOS 14+ (appcast.xml says minimumSystemVersion 14.0); it's
-     2.0 that raises LSMinimumSystemVersion to 26.0. Mirror the
-     same three values into the JSON-LD above, and add the 2.0
-     entry to appcast.xml with minimumSystemVersion 26.0.
+     The page is currently PRE-LAUNCH: it announces 2.0 and states a
+     ship date where the download goes, so version/minOS describe the
+     coming release rather than a file you can fetch. That's why they
+     read 2.0 / macOS 26+ while the newest DMG in the wild is 1.2.
+
+     ON SHIP DAY, once the notarized DMG exists:
+       1. preLaunch -> false, dmgSize -> the built DMG's real size
+       2. un-comment the two blocks marked "AT LAUNCH" in the body
+          (hero CTA, download card) and delete the .ship-badge stand-ins
+       3. masthead CTA label back to "get verge"
+       4. mirror version / minOS / downloadUrl into the JSON-LD above,
+          swap availability PreOrder -> InStock, drop datePublished
+       5. add the 2.0 entry to appcast.xml (minimumSystemVersion 26.0)
      ========================================================= -->
 <script>
 window.VERGE_RELEASE = {
-  version: '1.2',
-  minOS:   'macOS 14+',
-  dmgSize: '2.4 MB',
+  /* PRE-LAUNCH. No DMG exists yet, so the page states a ship date where the
+     download goes. AT LAUNCH: preLaunch -> false, dmgSize -> the built DMG's
+     real size, restore the two CTA anchors marked "AT LAUNCH" in the body,
+     and mirror version/minOS/downloadUrl back into the JSON-LD above. */
+  preLaunch: true,
+  shipDate:      '1 September 2026',
+  shipDateShort: '1 sep',
+  version: '2.0',
+  minOS:   'macOS 26+',
+  dmgSize: '~2.4 MB',
   /* Pricing — see MONETIZATION.md in the app repo. verge is free during the
      2.0 early-access window and $29 one-time afterwards. `earlyAccessEnds` is
      quoted on the page: a vague window is what turns the transition from a
@@ -360,6 +373,18 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
   box-shadow:0 0 7px var(--purple-glow); display:inline-block;
   animation:breath 3s ease-in-out infinite;
 }
+/* pre-launch stand-in for the download button: deliberately NOT button-shaped,
+   so nothing on the page looks clickable while there's nothing to click. */
+.ship-badge{
+  display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--mono); font-size:13px; letter-spacing:0.02em;
+  color:var(--fg-dim); padding:13px 18px;
+  border:1px dashed var(--fg-ghost); border-radius:10px;
+  background:var(--purple-dim);
+}
+.ship-badge b{ color:var(--fg); font-weight:500; }
+.ship-block{ display:flex; flex-direction:column; gap:12px; align-items:flex-start; }
+.ship-note{ font-size:13px; color:var(--fg-mute); margin:0; }
 .mast-cta{
   font-size:13px; font-weight:700; letter-spacing:-0.01em;
   padding:8px 16px; border-radius:9px;
@@ -817,8 +842,9 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <a href="#craft">craft</a>
     </nav>
     <div class="mast-right">
-      <span class="build-badge"><span class="live-dot"></span> <span data-rel="badge">v1.2 live</span></span>
-      <a href="#download" class="mast-cta" data-cta="masthead">get verge</a>
+      <span class="build-badge"><span class="live-dot"></span> <span data-rel="badge">2.0 · 1 sep</span></span>
+      <!-- AT LAUNCH: label back to "get verge" -->
+      <a href="#download" class="mast-cta" data-cta="masthead">coming 1 sep</a>
     </div>
   </div>
 </header>
@@ -836,9 +862,11 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     move away, and it's gone.
   </p>
   <div class="hero-cta-row reveal" data-d="3">
-    <a class="btn btn--primary" id="heroCta" href="https://github.com/synsur/verge-releases/releases/download/v1.2/verge-1.2.dmg" data-rel="dmg" data-cta="hero">
+    <!-- AT LAUNCH: restore the download anchor —
+    <a class="btn btn--primary" id="heroCta" href="https://github.com/synsur/verge-releases/releases/download/v2.0/verge-2.0.dmg" data-rel="dmg" data-cta="hero">
       download free <span class="k">↓ <span data-rel="size">2.4 MB</span></span>
-    </a>
+    </a> -->
+    <span class="ship-badge"><span class="live-dot"></span>ships <b data-rel="shipDate">1 September 2026</b></span>
     <a class="btn btn--ghost" href="#dictation">watch it listen <span class="k">↓</span></a>
   </div>
   <div class="trust-row reveal" data-d="4">
@@ -1046,11 +1074,16 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <h2 class="h-section" style="margin-top:18px;">put verge on your <em class="w">Mac.</em></h2>
       <div class="dl-price"><span class="n">free</span><span class="per">while verge is in early access.</span></div>
       <p style="font-size:14px; color:var(--fg-mute); margin-bottom:30px;">the whole app, no card, no account. early access runs until <span data-rel="eaEnds">31 December 2026</span> — after that verge is <span data-rel="price">$29</span> once, and never a subscription. <b style="color:var(--fg-dim);">install before then and it stays free for you, permanently.</b></p>
+      <!-- AT LAUNCH: restore the download row —
       <div style="display:flex; flex-wrap:wrap; gap:14px;">
-        <a class="btn btn--primary" id="dlCta" href="https://github.com/synsur/verge-releases/releases/download/v1.2/verge-1.2.dmg" data-rel="dmg" data-cta="download">
+        <a class="btn btn--primary" id="dlCta" href="https://github.com/synsur/verge-releases/releases/download/v2.0/verge-2.0.dmg" data-rel="dmg" data-cta="download">
           download for macOS <span class="k">↓ <span data-rel="size">2.4 MB</span></span>
         </a>
         <button class="btn btn--ghost" id="emailLinkBtn" hidden>email me the link <span class="k">→</span></button>
+      </div> -->
+      <div class="ship-block">
+        <span class="ship-badge"><span class="live-dot"></span>ships <b data-rel="shipDate">1 September 2026</b></span>
+        <p class="ship-note">no signup, no waitlist — the download appears here that morning.</p>
       </div>
       <div class="trust-row">
         <span data-rel="minos">macOS 14+</span><span class="sep">·</span>
@@ -1159,10 +1192,14 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
    Markup carries correct values inline (no-JS fallback); this re-stamps
    them from window.VERGE_RELEASE so a version bump is a one-line edit. */
 (function stampRelease(){
-  $$('[data-rel="dmg"]')  .forEach(a  => { a.href = DMG_URL; });
+  if (!REL.preLaunch) $$('[data-rel="dmg"]').forEach(a => { a.href = DMG_URL; });
   $$('[data-rel="minos"]').forEach(el => { el.textContent = REL.minOS; });
   $$('[data-rel="size"]') .forEach(el => { el.textContent = REL.dmgSize; });
-  $$('[data-rel="badge"]').forEach(el => { el.textContent = 'v' + REL.version + ' live'; });
+  $$('[data-rel="shipDate"]').forEach(el => { el.textContent = REL.shipDate; });
+  $$('[data-rel="badge"]').forEach(el => {
+    el.textContent = REL.preLaunch ? REL.version + ' · ' + REL.shipDateShort
+                                   : 'v' + REL.version + ' live';
+  });
   $$('[data-rel="price"]') .forEach(el => { el.textContent = REL.price; });
   $$('[data-rel="eaEnds"]').forEach(el => { el.textContent = REL.earlyAccessEnds; });
 
@@ -1171,9 +1208,9 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   try {
     const ld  = JSON.parse($('script[type="application/ld+json"]').textContent);
     const app = (ld['@graph'] || []).find(n => n['@type'] === 'SoftwareApplication');
+    const dmgDrifted = REL.preLaunch ? !!app.downloadUrl : app.downloadUrl !== DMG_URL;
     if (app && (app.softwareVersion !== REL.version ||
-                app.operatingSystem !== REL.minOS   ||
-                app.downloadUrl     !== DMG_URL)) {
+                app.operatingSystem !== REL.minOS   || dmgDrifted)) {
       console.warn('[verge] JSON-LD is out of sync with VERGE_RELEASE — update the <head> block.',
         { jsonLd:  { version: app.softwareVersion, minOS: app.operatingSystem, dmg: app.downloadUrl },
           release: { version: REL.version,         minOS: REL.minOS,           dmg: DMG_URL } });
@@ -1326,7 +1363,18 @@ function onScroll(){
     fill.style.height = (clamp(scrollY / Math.max(docH, 1), 0, 1) * 100) + '%';
     const probe = scrollY + innerHeight * 0.42;
     secEls.forEach((el, i) => {
-      if (SECTIONS[i] === 'download') return;
+      // Pre-launch the last P1 can't be completed by a download click, so
+      // reaching the section is what checks it off — the page's own list still
+      // resolves rather than ending on a permanently urgent row.
+      if (SECTIONS[i] === 'download'){
+        /* 0.35, not the 0.78 the other sections use: this is the last section
+           on the page, so a late threshold is only just reachable at the very
+           bottom on a tall viewport and not at all on a short one — leaving
+           the final P1 permanently urgent on the page whose whole trick is
+           that its list completes as you read. */
+        if (REL.preLaunch && probe > el.offsetTop + el.offsetHeight * 0.35) completeDownload();
+        return;
+      }
       if (probe > el.offsetTop + el.offsetHeight * 0.78) completeSection(SECTIONS[i]);
     });
   });
@@ -1555,6 +1603,10 @@ function track(name, params){
   try { if (window.gtag) gtag('event', name, params || {}); } catch (_) {}
   try { if (window.rdt)  rdt('track', 'Custom', { customEventName: name }); } catch (_) {}
 }
+/* Pre-launch there is no DMG and no link worth mailing to a Mac, so the whole
+   funnel — download tracking, the non-Mac sheet, the share/copy actions —
+   stays unwired rather than firing events for a file that doesn't exist. */
+if (!REL.preLaunch){
 $$('a[data-cta]').forEach(a => a.addEventListener('click', (e) => {
   if (a.dataset.cta === 'masthead') return;                    /* anchor only */
   if (!IS_MAC){
@@ -1599,6 +1651,7 @@ $('#sheetCopy').addEventListener('click', async () => {
 });
 $('#sheetClose').addEventListener('click', () => sheet.close());
 sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+}
 
 $('#year').textContent = new Date().getFullYear();
 })();
