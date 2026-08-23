@@ -76,6 +76,11 @@
        4. mirror version / minOS / downloadUrl into the JSON-LD above,
           swap availability PreOrder -> InStock, drop datePublished
        5. add the 2.0 entry to appcast.xml (minimumSystemVersion 26.0)
+       6. the craft grid's "2.4 mb" is a hand-typed display number, NOT
+          stamped from dmgSize — update it by hand or it will quietly
+          keep quoting 1.2's binary size
+       7. restore the FILM section (commented out below) once the real
+          capture is cut in
      ========================================================= -->
 <script>
 window.VERGE_RELEASE = {
@@ -1013,7 +1018,18 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
   </div>
 </section>
 
-<!-- ============ 6 · FILM ============ -->
+<!-- ============ 6 · FILM ============
+     PULLED until the real capture is cut in. The slot held verge-demo.mp4,
+     an April placeholder, under a label reading "recorded on a real mac" —
+     which it wasn't. An empty slot is better than a claim the footage
+     doesn't support, on a page whose whole argument is that the product is
+     shown rather than described.
+
+     TO RESTORE: un-comment, drop the new file in as the <video src>, and
+     check the label still tells the truth about what's on screen. The
+     section carries no ep-row, tick or scrollspy entry (it isn't in
+     SECTIONS), so nothing else needs touching either way.
+
 <section class="section" id="film">
   <div class="section-head" style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; max-width:none;">
     <h2 class="h-section reveal" style="margin:0;">a day with verge, <em class="w">compressed.</em></h2>
@@ -1027,6 +1043,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     <video src="verge-demo.mp4" autoplay muted loop playsinline preload="metadata"></video>
   </div>
 </section>
+     ============================================ -->
 
 <!-- ============ 7 · CRAFT ============ -->
 <section class="section craft" id="craft" style="max-width:none; padding-left:0; padding-right:calc(var(--edge-w) + 0px);">
