@@ -81,6 +81,8 @@
           keep quoting 1.2's binary size
        7. restore the FILM section (commented out below) once the real
           capture is cut in
+       8. hero's "watch it listen" back to btn--ghost, and the footer
+          nav item back to "download" — both marked "AT LAUNCH"
      ========================================================= -->
 <script>
 window.VERGE_RELEASE = {
@@ -792,6 +794,33 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
   .hero{ min-height:88svh; }
   .hero-edge-hint{ display:none; }
 }
+/* ── phones ────────────────────────────────────────────────────────
+   Section padding is built for a wide column: at 390px, 101px top AND
+   bottom reads as a third of a screen of nothing between every section.
+   The stages keep their heights — the dictation stage's apparent
+   emptiness is reserved space that fills as the loop files its cards,
+   and taking it away would make the page jump. */
+@media (max-width: 600px){
+  .section{ padding:clamp(56px,8vh,80px) var(--gutter); }
+  .section-head{ margin-bottom:clamp(28px,4vh,44px); }
+
+  /* legend and hint are both pinned to the bottom corners and collide
+     on a narrow stage — stack the hint above the legend instead */
+  .current-hint{ right:auto; left:24px; bottom:96px; }
+
+  /* the · separators are flex items, so they wrap like words and strand
+     a dot at the end of a line. Spacing separates the items instead. */
+  .trust-row .sep{ display:none; }
+  .trust-row{ gap:6px 18px; }
+}
+@media (max-width: 560px){
+  /* the badge and the CTA say the same thing 200px apart */
+  .build-badge{ display:none; }
+}
+@media (max-width: 480px){
+  /* two columns is right for the numbers; the labels just need to wrap less */
+  .craft-cell .mono-label{ font-size:9.5px; letter-spacing:0.08em; }
+}
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto; }
   *,*::before,*::after{ animation-duration:0.001s !important; animation-iteration-count:1 !important; transition-duration:0.001s !important; }
@@ -872,7 +901,8 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       download free <span class="k">↓ <span data-rel="size">2.4 MB</span></span>
     </a> -->
     <span class="ship-badge"><span class="live-dot"></span>ships <b data-rel="shipDate">1 September 2026</b></span>
-    <a class="btn btn--ghost" href="#dictation">watch it listen <span class="k">↓</span></a>
+    <!-- AT LAUNCH: back to btn--ghost, the download becomes primary -->
+    <a class="btn btn--primary" href="#dictation">watch it listen <span class="k">↓</span></a>
   </div>
   <div class="trust-row reveal" data-d="4">
     <span>no card required</span><span class="sep">·</span>
@@ -1154,14 +1184,15 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
   <div class="foot-inner">
     <div class="foot-mark">
       <svg class="mark-draw" id="footMark" viewBox="0 0 18 18" aria-label="verge mark"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/><path d="M14.4 14.2 L14.4 3.8"/></g></svg>
-      <span class="tag">stay on the verge.</span>
+      <span class="tag">on the verge.</span>
     </div>
     <div class="foot-cols">
       <div class="col">
         <a href="#line">the line</a>
         <a href="#dictation">dictation</a>
         <a href="#current">the current</a>
-        <a href="#download">download</a>
+        <!-- AT LAUNCH: label back to "download" -->
+        <a href="#download">ships 1 sep</a>
       </div>
       <div class="col">
         <a href="mailto:support@ontheverge.app">support@ontheverge.app</a>
@@ -1668,6 +1699,12 @@ $('#sheetCopy').addEventListener('click', async () => {
 });
 $('#sheetClose').addEventListener('click', () => sheet.close());
 sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+}
+
+/* the canvas listens for click, which fires on tap — only the word is wrong */
+if (window.matchMedia('(hover: none), (pointer: coarse)').matches){
+  const hint = $('#currentHint');
+  if (hint) hint.textContent = 'tap anywhere to finish one';
 }
 
 $('#year').textContent = new Date().getFullYear();
