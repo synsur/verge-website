@@ -821,6 +821,16 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
   /* two columns is right for the numbers; the labels just need to wrap less */
   .craft-cell .mono-label{ font-size:9.5px; letter-spacing:0.08em; }
 }
+@media (pointer: coarse){
+  /* iOS draws its own scroll indicator flush to the right edge — directly
+     over the progress fill, and only while you're scrolling, which is
+     exactly when the fill is worth watching. Safari 18.2+ honours
+     scrollbar-width on the document scroller; older versions ignore it and
+     the overlap stays. Scoped to coarse pointers so desktop keeps its
+     scrollbar. */
+  html{ scrollbar-width:none; }
+  html::-webkit-scrollbar{ display:none; }
+}
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto; }
   *,*::before,*::after{ animation-duration:0.001s !important; animation-iteration-count:1 !important; transition-duration:0.001s !important; }
