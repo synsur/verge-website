@@ -7,36 +7,31 @@
         <language>en</language>
 
         <!-- ============================================================
-             verge 2.0 — DRAFT, do not publish until the DMG exists.
-
-             Fill in at release:
-               pubDate    — actual release date
-               edSignature — ./bin/sign_update build/verge-2.0.dmg
-                             (Sparkle's tool, using the private key already in
-                             the login keychain; the matching SUPublicEDKey is
-                             in Info.plist)
-               length     — stat -f%z build/verge-2.0.dmg
+             verge 2.0 — LIVE since 2026-08-30.
 
              minimumSystemVersion is 26.0 here and MUST stay 14.0 on the 1.x
              items below. That difference is deliberate: Sparkle uses it to
              withhold 2.0 from anyone on Sonoma or Sequoia, who would otherwise
              be offered an update their Mac cannot run.
+
+             edSignature and length were taken from the notarized artifact that
+             is actually hosted at the enclosure URL — regenerate BOTH from the
+             same file if the DMG is ever rebuilt, since a rebuild changes the
+             bytes and Sparkle will reject a signature that no longer matches.
              ============================================================ -->
-        <!--
         <item>
             <title>verge 2.0</title>
-            <pubDate>PUB_DATE_HERE</pubDate>
+            <pubDate>Sun, 30 Aug 2026 00:00:00 +0000</pubDate>
             <sparkle:version>5</sparkle:version>
             <sparkle:shortVersionString>2.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <enclosure
                 url="https://github.com/synsur/verge-releases/releases/download/v2.0/verge-2.0.dmg"
-                sparkle:edSignature="ED_SIGNATURE_HERE"
-                length="BYTE_LENGTH_HERE"
+                sparkle:edSignature="clNLWpq0adbjgvjFv2i4k1F67uquBRNLVIKD57LzRwf9lWQ9AWkH1L+x6dFbropczIoU1czweHFbq84o8pTvCQ=="
+                length="3227106"
                 type="application/octet-stream"
             />
         </item>
-        -->
 
         <item>
             <title>verge 1.2</title>

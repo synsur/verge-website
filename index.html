@@ -45,10 +45,10 @@
       "applicationCategory": "ProductivityApplication",
       "operatingSystem": "macOS 26+",
       "softwareVersion": "2.0",
-      "datePublished": "2026-09-01",
+      "downloadUrl": "https://github.com/synsur/verge-releases/releases/download/v2.0/verge-2.0.dmg",
       "offers": { "@type": "Offer", "url": "https://ontheverge.app/",
         "price": "0.00", "priceCurrency": "USD",
-        "availability": "https://schema.org/PreOrder" } }
+        "availability": "https://schema.org/InStock" } }
   ]
 }
 </script>
@@ -63,39 +63,40 @@
      that don't execute JS still read it. stampRelease() below
      warns in the console if the two ever drift apart.
 
-     The page is currently PRE-LAUNCH: it announces 2.0 and states a
-     ship date where the download goes, so version/minOS describe the
-     coming release rather than a file you can fetch. That's why they
-     read 2.0 / macOS 26+ while the newest DMG in the wild is 1.2.
+     LAUNCHED 2026-08-30. The notarized 2.0 DMG is hosted on the v2.0
+     GitHub release, appcast.xml serves it, and every download path on
+     this page is wired to it.
 
-     ON SHIP DAY, once the notarized DMG exists:
-       1. preLaunch -> false, dmgSize -> the built DMG's real size
-       2. un-comment the two blocks marked "AT LAUNCH" in the body
-          (hero CTA, download card) and delete the .ship-badge stand-ins
-       3. masthead CTA label back to "get verge"
-       4. mirror version / minOS / downloadUrl into the JSON-LD above,
-          swap availability PreOrder -> InStock, drop datePublished
-       5. add the 2.0 entry to appcast.xml (minimumSystemVersion 26.0)
-       6. the craft grid's "2.4 mb" is a hand-typed display number, NOT
-          stamped from dmgSize — update it by hand or it will quietly
-          keep quoting 1.2's binary size
-       7. restore the FILM section (commented out below) once the real
-          capture is cut in
-       8. hero's "watch it listen" back to btn--ghost, and the footer
-          nav item back to "download" — both marked "AT LAUNCH"
+     Done on ship day: preLaunch -> false; dmgSize -> ~3.2 MB; hero and
+     download-card CTAs un-commented and the .ship-badge stand-ins
+     removed; masthead label -> "get verge"; footer nav -> "download";
+     hero's "watch it listen" back to btn--ghost; JSON-LD carries
+     downloadUrl with availability InStock and datePublished dropped;
+     appcast 2.0 entry live at minimumSystemVersion 26.0.
+
+     Item 6 of the old checklist was wrong and is retired: the craft
+     grid's size carries data-rel="size" and re-stamps from dmgSize like
+     every other occurrence. Only the constant needs changing — though
+     the static literals are kept in sync for crawlers that don't run JS.
+
+     STILL OPEN:
+       - restore the FILM section (commented out below) once the real
+         capture is shot and cut in. Deliberately absent rather than
+         showing the April placeholder.
+       - post-window (Jan 2027): swap the download card and FAQ back to
+         purchase copy and restore the two money-back-guarantee lines.
      ========================================================= -->
 <script>
 window.VERGE_RELEASE = {
-  /* PRE-LAUNCH. No DMG exists yet, so the page states a ship date where the
-     download goes. AT LAUNCH: preLaunch -> false, dmgSize -> the built DMG's
-     real size, restore the two CTA anchors marked "AT LAUNCH" in the body,
-     and mirror version/minOS/downloadUrl back into the JSON-LD above. */
-  preLaunch: true,
+  /* LIVE since 2026-08-30. The notarized 2.0 DMG is hosted on the v2.0 GitHub
+     release and the appcast serves it. To return the page to a pre-launch
+     state, set preLaunch back to true and re-comment the two CTA anchors. */
+  preLaunch: false,
   shipDate:      '1 September 2026',
   shipDateShort: '1 sep',
   version: '2.0',
   minOS:   'macOS 26+',
-  dmgSize: '~2.4 MB',
+  dmgSize: '~3.2 MB',
   /* Pricing — see MONETIZATION.md in the app repo. verge is free during the
      2.0 early-access window and $29 one-time afterwards. `earlyAccessEnds` is
      quoted on the page: a vague window is what turns the transition from a
@@ -887,8 +888,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     </nav>
     <div class="mast-right">
       <span class="build-badge"><span class="live-dot"></span> <span data-rel="badge">2.0 · 1 sep</span></span>
-      <!-- AT LAUNCH: label back to "get verge" -->
-      <a href="#download" class="mast-cta" data-cta="masthead">coming 1 sep</a>
+      <a href="#download" class="mast-cta" data-cta="masthead">get verge</a>
     </div>
   </div>
 </header>
@@ -906,13 +906,10 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     move away, and it's gone.
   </p>
   <div class="hero-cta-row reveal" data-d="3">
-    <!-- AT LAUNCH: restore the download anchor —
     <a class="btn btn--primary" id="heroCta" href="https://github.com/synsur/verge-releases/releases/download/v2.0/verge-2.0.dmg" data-rel="dmg" data-cta="hero">
-      download free <span class="k">↓ <span data-rel="size">2.4 MB</span></span>
-    </a> -->
-    <span class="ship-badge"><span class="live-dot"></span>ships <b data-rel="shipDate">1 September 2026</b></span>
-    <!-- AT LAUNCH: back to btn--ghost, the download becomes primary -->
-    <a class="btn btn--primary" href="#dictation">watch it listen <span class="k">↓</span></a>
+      download free <span class="k">↓ <span data-rel="size">3.2 MB</span></span>
+    </a>
+    <a class="btn btn--ghost" href="#dictation">watch it listen <span class="k">↓</span></a>
   </div>
   <div class="trust-row reveal" data-d="4">
     <span>no card required</span><span class="sep">·</span>
@@ -1131,16 +1128,11 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <h2 class="h-section" style="margin-top:18px;">put verge on your <em class="w">Mac.</em></h2>
       <div class="dl-price"><span class="n">free</span><span class="per">while verge is in early access.</span></div>
       <p style="font-size:14px; color:var(--fg-mute); margin-bottom:30px;">the whole app, no card, no account. early access runs until <span data-rel="eaEnds">31 December 2026</span>. after that verge is <span data-rel="price">$29</span> once, and never a subscription. <b style="color:var(--fg-dim);">install before then and it stays free for you, permanently.</b></p>
-      <!-- AT LAUNCH: restore the download row —
       <div style="display:flex; flex-wrap:wrap; gap:14px;">
         <a class="btn btn--primary" id="dlCta" href="https://github.com/synsur/verge-releases/releases/download/v2.0/verge-2.0.dmg" data-rel="dmg" data-cta="download">
-          download for macOS <span class="k">↓ <span data-rel="size">2.4 MB</span></span>
+          download for macOS <span class="k">↓ <span data-rel="size">3.2 MB</span></span>
         </a>
         <button class="btn btn--ghost" id="emailLinkBtn" hidden>email me the link <span class="k">→</span></button>
-      </div> -->
-      <div class="ship-block">
-        <span class="ship-badge"><span class="live-dot"></span>ships <b data-rel="shipDate">1 September 2026</b></span>
-        <p class="ship-note">no signup, no waitlist. the download appears here that morning.</p>
       </div>
       <div class="trust-row">
         <span data-rel="minos">macOS 26+</span><span class="sep">·</span>
@@ -1164,7 +1156,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     </details>
     <details>
       <summary>will it slow down my Mac? <span class="pm">+</span></summary>
-      <div class="a">verge is a <span data-rel="size">2.4 MB</span> native Swift app designed to be always-running: near-zero idle CPU, no web engine, no background sync churn. it's built to be forgotten until you need it.</div>
+      <div class="a">verge is a <span data-rel="size">3.2 MB</span> native Swift app designed to be always-running: near-zero idle CPU, no web engine, no background sync churn. it's built to be forgotten until you need it.</div>
     </details>
     <details>
       <summary>what happens when early access ends? <span class="pm">+</span></summary>
@@ -1201,8 +1193,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
         <a href="#line">the line</a>
         <a href="#dictation">dictation</a>
         <a href="#current">the current</a>
-        <!-- AT LAUNCH: label back to "download" -->
-        <a href="#download">ships 1 sep</a>
+        <a href="#download">download</a>
       </div>
       <div class="col">
         <a href="mailto:support@ontheverge.app">support@ontheverge.app</a>
