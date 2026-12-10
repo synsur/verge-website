@@ -1,0 +1,40 @@
+# macOS & tooling
+.DS_Store
+.claude/
+.playwright-mcp/
+
+# Pre-launch / scheduled page drafts (never published until moved to webroot)
+drafts/
+
+# Legacy design exports, screenshots, and unshipped HTML mockups in repo root
+icon-export.html
+logo-export.html
+panel-export.html
+index-backup.html
+index-proposed.html
+index-v2-editorial.html
+index-v3-brutalist.html
+index-v4-warmdark.html
+index-v5-organic.html
+index-v6-techy.html
+reddit-thumbnail-*.html
+heros2/
+verge assets/
+verge hero banners/
+*.zip
+*.psd
+proposed-*.png
+verge-desktop-*.png
+verge-footer.png
+verge-fullpage.png
+verge-hero.png
+verge-icon-*.png
+verge-lemonsqueezy-product.png
+verge-mobile-hero.png
+verge-panel-clean.png
+verge-quickadd.png
+verge-reddit-*.png
+verge-reddit-*.jpg
+verge-redesign-prompt.md
+verge-section*.png
+verge-wordmark.png

@@ -1,0 +1,23 @@
+# verge
+
+> verge is a to-do list app for Mac that stays on screen. It rests as a slim line at the edge of your display, above your other windows, and opens when you move the pointer to it. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account.
+
+verge is made by Vickio Labs Inc. Support: support@ontheverge.app
+
+## Facts
+- Category: Always-visible to-do list for Mac (verge for Mac).
+- Price: $29 once, no subscription. Launch price $19 from 1 January to 2 February 2027 (23:59 PT / 3 Feb 08:00 UTC).
+- Early access: Free until 31 December 2026 at 4 pm PT (midnight UTC). Anyone who installs before then keeps verge free permanently.
+- Free trial: 14 days from first launch, no card, for installs from 1 January 2027. After expiry, tasks stay readable and exportable as lossless JSON.
+- Refund & seats: 30-day no-questions refund. One license covers up to 3 Macs and includes all 2.x updates.
+- System requirements: macOS 26 or later (universal binary for Apple silicon and Intel). Voice capture needs Apple silicon with Apple Intelligence enabled; typing works on every supported Mac.
+- Architecture & size: Native Swift and AppKit, about 3.2 MB.
+- Privacy & storage: Stored locally on your Mac. No account, no cloud server, no app telemetry. 14 days of automatic local backups and lossless JSON export.
+- Distribution: Direct download notarized by Apple, automatic updates via Sparkle, not on the Mac App Store. Payments and license keys handled by Polar.
+- Latest release: verge 2.0 (released 30 August 2026).
+
+## Pages
+- [verge home and FAQ](https://ontheverge.app/)
+- [Download the latest version (DMG)](https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg)
+- [Privacy policy](https://ontheverge.app/privacy.html)
+- [Terms and license](https://ontheverge.app/terms.html)

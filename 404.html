@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, follow" />
+<title>Page not found — verge</title>
+<link rel="icon" href="/favicons/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" />
+<meta name="theme-color" content="#080610" />
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-latin.woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts.css" />
+<!-- Plausible: replace src with your dashboard site-specific pa-XXXX.js snippet when configured -->
+<script defer data-domain="ontheverge.app" src="https://plausible.io/js/script.tagged-events.js"></script>
+<script>window.plausible = window.plausible || function(){ (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
+<script src="/js/release.js"></script>
+<style>
+  :root{
+    --bg:#080610; --bg-2:#0D0A18; --fg:#F4F3FA;
+    --fg-dim:rgba(244,243,250,0.72); --fg-mute:rgba(244,243,250,0.52);
+    --rule:rgba(244,243,250,0.09); --purple:#8770FF; --purple-hi:#A697FF;
+    --purple-cta:#6B52E0; --purple-cta-hi:#7259E8;
+    --sans:'Hanken Grotesk','Hanken Fallback',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'JetBrains Mono','JetBrains Fallback',ui-monospace,'SF Mono',monospace;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ min-height:100%; background:var(--bg); color:var(--fg); font-family:var(--sans); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  body{ display:grid; place-items:center; padding:28px; }
+  main{ max-width:480px; width:100%; background:var(--bg-2); border:1px solid var(--rule); border-radius:20px; padding:38px 32px; }
+  .code{ font-family:var(--mono); font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--purple-hi); margin-bottom:14px; }
+  h1{ font-size:32px; font-weight:800; letter-spacing:-0.035em; line-height:1.08; margin-bottom:14px; text-transform:lowercase; }
+  p{ font-size:15px; color:var(--fg-dim); margin-bottom:24px; }
+  .actions{ display:flex; flex-wrap:wrap; gap:12px; }
+  .btn{ display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:10px; font-weight:700; font-size:14px; text-decoration:none; }
+  .btn--primary{ background:var(--purple-cta); color:#fff; }
+  .btn--primary:hover{ background:var(--purple-cta-hi); }
+  .btn--ghost{ border:1px solid var(--rule); color:var(--fg-dim); }
+  .btn--ghost:hover{ border-color:var(--purple); color:var(--fg); }
+</style>
+</head>
+<body>
+  <main>
+    <div class="code">404 · page not found</div>
+    <h1>that page isn't here.</h1>
+    <p>The link you followed may be outdated or removed. You can head back to the verge homepage or download the latest macOS release directly.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="/">Go to verge home</a>
+      <a class="btn btn--ghost" href="/#download">Download for Mac ↓</a>
+    </div>
+  </main>
+  <script src="/js/site.js"></script>
+</body>
+</html>

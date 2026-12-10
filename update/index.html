@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Update verge to activate a license</title>
+<link rel="icon" href="/favicons/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" />
+<meta name="theme-color" content="#080610" />
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-latin.woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts.css" />
+<!-- Plausible: replace src with dashboard pa-XXXX.js snippet when created -->
+<script defer data-domain="ontheverge.app" src="https://plausible.io/js/script.tagged-events.js"></script>
+<script>window.plausible = window.plausible || function(){ (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
+<script src="/js/release.js"></script>
+<style>
+  :root{
+    --bg:#080610; --bg-2:#0D0A18; --fg:#F4F3FA;
+    --fg-dim:rgba(244,243,250,0.72); --fg-mute:rgba(244,243,250,0.54);
+    --rule:rgba(244,243,250,0.09); --purple:#8770FF; --purple-hi:#A697FF;
+    --purple-cta:#6B52E0; --purple-cta-hi:#7259E8;
+    --sans:'Hanken Grotesk','Hanken Fallback',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'JetBrains Mono','JetBrains Fallback',ui-monospace,'SF Mono',monospace;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ min-height:100%; background:var(--bg); color:var(--fg); font-family:var(--sans); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  body{ display:grid; place-items:center; padding:28px; }
+  main{ max-width:520px; width:100%; background:var(--bg-2); border:1px solid var(--rule); border-radius:20px; padding:36px 32px; }
+  svg{ width:26px; height:26px; margin-bottom:18px; }
+  h1{ font-size:28px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; margin-bottom:14px; text-transform:lowercase; }
+  p{ font-size:15px; color:var(--fg-dim); margin-bottom:16px; }
+  ol{ padding-left:20px; margin:16px 0 26px; color:var(--fg-dim); font-size:14.5px; }
+  ol li{ margin-bottom:8px; }
+  .cta{ display:inline-flex; align-items:center; gap:8px; padding:13px 22px; border-radius:11px; background:var(--purple-cta); color:#fff; font-weight:700; font-size:14.5px; text-decoration:none; }
+  .cta:hover{ background:var(--purple-cta-hi); }
+  .links{ margin-top:24px; padding-top:18px; border-top:1px solid var(--rule); font-family:var(--mono); font-size:11px; color:var(--fg-mute); display:flex; flex-wrap:wrap; gap:14px; }
+  .links a{ color:var(--purple-hi); }
+</style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/><path d="M14.4 14.2 L14.4 3.8"/></g></svg>
+    <h1>update verge first.</h1>
+    <p>You opened this link from an older build of verge (1.x or 2.0). Licensing moved from Lemon Squeezy to Polar, so older copies cannot activate new license keys.</p>
+    <ol>
+      <li>Download the latest verge below (or click <b>Check for Updates…</b> in your menu bar).</li>
+      <li>Drag <b>verge.app</b> into Applications to replace the old version — all of your tasks and notes stay right where they are.</li>
+      <li>Launch verge and buy or enter your license key from the menu bar.</li>
+    </ol>
+    <a class="cta" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg" data-rel="dmg" data-cta="update_page"><span data-cta-label>Download latest verge</span> ↓</a>
+    <div class="links">
+      <a href="/">ontheverge.app</a>
+      <a href="mailto:support@ontheverge.app" data-rel="portal" data-portal-hide-unset hidden>Lost your key?</a>
+      <a href="mailto:support@ontheverge.app">support@ontheverge.app</a>
+    </div>
+  </main>
+  <script src="/js/site.js"></script>
+</body>
+</html>

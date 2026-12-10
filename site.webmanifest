@@ -1,7 +1,7 @@
 {
   "name": "verge",
   "short_name": "verge",
-  "description": "An ambient task manager for macOS. An 8-pixel line at the edge of your screen with your whole day resting inside it.",
+  "description": "verge is a to-do list app for Mac that stays on screen. Pay once, never a subscription.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

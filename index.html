@@ -3,23 +3,29 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="verge — an ambient task manager for macOS. An 8-pixel line at the edge of your screen with your whole day resting inside it. Speak your mind, verge files it. Free during early access, $29 once after — never a subscription." />
-<title>verge · your tasks live at the edge of your screen</title>
+<meta name="description" content="verge is the always-visible to-do list for Mac: it rests at the edge of your screen and opens when you reach for it. $29 once, no subscription, no account." />
+<title>verge — the always-visible to-do list for Mac</title>
 <link rel="canonical" href="https://ontheverge.app/" />
 
 <!-- Open Graph -->
-<meta property="og:type"        content="website" />
-<meta property="og:url"         content="https://ontheverge.app/" />
-<meta property="og:title"       content="verge · your tasks live at the edge of your screen" />
-<meta property="og:description" content="Not a window you open. An 8-pixel line at the edge of your Mac. Hold a key, say everything on your mind — verge sorts and files it. Free while it’s in early access." />
-<meta property="og:image"       content="https://ontheverge.app/og.png" />
+<meta property="og:type"         content="website" />
+<meta property="og:site_name"    content="verge" />
+<meta property="og:locale"       content="en_US" />
+<meta property="og:url"          content="https://ontheverge.app/" />
+<meta property="og:title"        content="verge — the always-visible to-do list for Mac" />
+<meta property="og:description"  content="verge is the always-visible to-do list for Mac: it rests at the edge of your screen and opens when you reach for it. $29 once, no subscription, no account." />
+<meta property="og:image"        content="https://ontheverge.app/og-v2.png" />
+<meta property="og:image:width"  content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt"    content="verge — the to-do list that never closes, resting at the edge of a Mac screen" />
 <!-- Twitter Card -->
 <meta name="twitter:card"        content="summary_large_image" />
-<meta name="twitter:title"       content="verge · your tasks live at the edge of your screen" />
-<meta name="twitter:description" content="Not a window you open. An 8-pixel line at the edge of your Mac. Hold a key, say everything — verge sorts and files it. Free while it’s in early access." />
-<meta name="twitter:image"       content="https://ontheverge.app/og.png" />
+<meta name="twitter:title"       content="verge — the always-visible to-do list for Mac" />
+<meta name="twitter:description" content="verge is the always-visible to-do list for Mac: it rests at the edge of your screen and opens when you reach for it. $29 once, no subscription, no account." />
+<meta name="twitter:image"       content="https://ontheverge.app/og-v2.png" />
+<meta name="twitter:image:alt"   content="verge — the to-do list that never closes, resting at the edge of a Mac screen" />
 
-<!-- Icons — all generated from the check+line mark (favicons/favicon.svg is the master) -->
+<!-- Icons -->
 <link rel="icon" href="/favicons/favicon.ico" sizes="any" />
 <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32.png" />
@@ -28,102 +34,219 @@
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="theme-color" content="#080610" />
 
-<script type="application/ld+json">
+<!-- Self-hosted latin-subset WOFF2 fonts (zero Google Fonts requests, zero CLS) -->
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-latin.woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts.css" />
+
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- Structured Data: Site & SoftwareApplication (synced with /js/release.js, Pricing.swift, and appcast.xml) -->
+<script type="application/ld+json" id="vergeJsonLd">
 {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": "https://ontheverge.app/#organization",
-      "name": "verge", "url": "https://ontheverge.app/",
-      "logo": "https://ontheverge.app/verge-logos/verge-logo-512.png" },
-    { "@type": "WebSite", "@id": "https://ontheverge.app/#website",
-      "name": "verge", "url": "https://ontheverge.app/",
-      "publisher": { "@id": "https://ontheverge.app/#organization" } },
-    { "@type": "SoftwareApplication", "@id": "https://ontheverge.app/#software",
-      "name": "verge", "url": "https://ontheverge.app/",
-      "description": "verge is an ambient task manager for macOS. It rests as a thin line at the edge of your screen. hold a key and speak, and verge sorts your words into tasks, chores, notes, and projects.",
-      "image": "https://ontheverge.app/og.png",
-      "applicationCategory": "ProductivityApplication",
+    {
+      "@type": "Organization",
+      "@id": "https://ontheverge.app/#organization",
+      "name": "Vickio Labs Inc.",
+      "url": "https://ontheverge.app/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ontheverge.app/favicons/favicon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "support@ontheverge.app",
+      "sameAs": [
+        "https://github.com/synsur/verge-releases"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ontheverge.app/#website",
+      "url": "https://ontheverge.app/",
+      "name": "verge",
+      "alternateName": "verge for Mac",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://ontheverge.app/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ontheverge.app/#webpage",
+      "url": "https://ontheverge.app/",
+      "name": "verge — the always-visible to-do list for Mac",
+      "description": "verge is the always-visible to-do list for Mac: it rests at the edge of your screen and opens when you reach for it. $29 once, no subscription, no account.",
+      "isPartOf": {
+        "@id": "https://ontheverge.app/#website"
+      },
+      "about": {
+        "@id": "https://ontheverge.app/#software"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ontheverge.app/og-v2.png",
+        "width": 1200,
+        "height": 630
+      },
+      "dateModified": "2026-12-13",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://ontheverge.app/#software",
+      "name": "verge",
+      "alternateName": "verge for Mac",
+      "description": "verge is a to-do list app for Mac that stays on screen. It rests as a slim line at the edge of your display, above your other windows, and opens when you move the pointer to it. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account.",
+      "url": "https://ontheverge.app/",
+      "image": "https://ontheverge.app/og-v2.png",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "To-do list",
       "operatingSystem": "macOS 26+",
       "softwareVersion": "2.0",
-      "downloadUrl": "https://github.com/synsur/verge-releases/releases/download/v2.0/verge-2.0.dmg",
-      "offers": { "@type": "Offer", "url": "https://ontheverge.app/",
-        "price": "0.00", "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock" } }
+      "softwareRequirements": "macOS 26 or later, Apple silicon or Intel. Voice capture needs Apple silicon with Apple Intelligence.",
+      "fileSize": "3.2 MB",
+      "downloadUrl": "https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg",
+      "releaseNotes": "https://github.com/synsur/verge-releases/releases/tag/v2.0",
+      "featureList": [
+        "Rests as a slim line at the screen edge, above other windows",
+        "Opens when the pointer reaches the line, or with a keyboard shortcut",
+        "Natural-language dates when adding tasks",
+        "Voice capture on Apple silicon Macs with Apple Intelligence",
+        "14 days of automatic local backups and JSON export",
+        "No account: tasks are stored on your Mac"
+      ],
+      "publisher": {
+        "@id": "https://ontheverge.app/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://ontheverge.app/buy/",
+        "price": "29.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "29.00",
+            "priceCurrency": "USD",
+            "priceType": "https://schema.org/ListPrice"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "19.00",
+            "priceCurrency": "USD",
+            "priceType": "https://schema.org/SalePrice",
+            "validFrom": "2027-01-01T00:00:00Z",
+            "validThrough": "2027-02-03T08:00:00Z"
+          }
+        ]
+      }
+    }
   ]
 }
 </script>
 
-<!-- =========================================================
-     RELEASE CONSTANTS — the one place to bump at release.
-     Everything in <body> (CTA hrefs, version badge, "macOS N+",
-     download size) re-stamps itself from this on load; the
-     markup keeps correct values inline as a no-JS fallback.
-
-     The JSON-LD above is deliberately left STATIC so crawlers
-     that don't execute JS still read it. stampRelease() below
-     warns in the console if the two ever drift apart.
-
-     LAUNCHED 2026-08-30. The notarized 2.0 DMG is hosted on the v2.0
-     GitHub release, appcast.xml serves it, and every download path on
-     this page is wired to it.
-
-     Done on ship day: preLaunch -> false; dmgSize -> ~3.2 MB; hero and
-     download-card CTAs un-commented and the .ship-badge stand-ins
-     removed; masthead label -> "get verge"; footer nav -> "download";
-     hero's "watch it listen" back to btn--ghost; JSON-LD carries
-     downloadUrl with availability InStock and datePublished dropped;
-     appcast 2.0 entry live at minimumSystemVersion 26.0.
-
-     Item 6 of the old checklist was wrong and is retired: the craft
-     grid's size carries data-rel="size" and re-stamps from dmgSize like
-     every other occurrence. Only the constant needs changing — though
-     the static literals are kept in sync for crawlers that don't run JS.
-
-     STILL OPEN:
-       - restore the FILM section (commented out below) once the real
-         capture is shot and cut in. Deliberately absent rather than
-         showing the April placeholder.
-       - post-window (Jan 2027): swap the download card and FAQ back to
-         purchase copy and restore the two money-back-guarantee lines.
-     ========================================================= -->
-<script>
-window.VERGE_RELEASE = {
-  /* LIVE since 2026-08-30. The notarized 2.0 DMG is hosted on the v2.0 GitHub
-     release and the appcast serves it. To return the page to a pre-launch
-     state, set preLaunch back to true and re-comment the two CTA anchors. */
-  preLaunch: false,
-  shipDate:      '1 September 2026',
-  shipDateShort: '1 sep',
-  version: '2.0',
-  minOS:   'macOS 26+',
-  dmgSize: '~3.2 MB',
-  /* Pricing — see MONETIZATION.md in the app repo. verge is free during the
-     2.0 early-access window and $29 one-time afterwards. `earlyAccessEnds` is
-     quoted on the page: a vague window is what turns the transition from a
-     graduation into a bait-and-switch, so it must be a real date at launch.
-     When the window closes, swap the download card and FAQ back to purchase
-     copy — the price itself re-stamps from here. */
-  price:           '$29',
-  earlyAccessEnds: '31 December 2026',
-  get dmgURL(){
-    return 'https://github.com/synsur/verge-releases/releases/download/v'
-         + this.version + '/verge-' + this.version + '.dmg';
-  }
-};
+<!-- Structured Data: FAQPage (mirrors visible #faq Q&As verbatim for AI/answer engines) -->
+<script type="application/ld+json" id="vergeFaqJsonLd">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://ontheverge.app/#faq",
+  "isPartOf": {
+    "@id": "https://ontheverge.app/#webpage"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is verge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "verge is a to-do list app for Mac that stays on screen. It rests as a slim line at the edge of your display, above your other windows, and opens when you move the pointer to it. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does verge cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "verge costs $29 once, with no subscription. From 1 January to 2 February 2027 the launch price is $19. Every license covers 3 Macs and includes a 30-day refund. Early access is free until 31 December 2026 at 4 pm PT, and anyone who installs before then keeps verge free permanently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I installed verge before 31 December 2026. Do I have to pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You keep verge free permanently. Anyone who installs and opens verge before 31 December 2026 at 4 pm PT (midnight UTC) never pays: no card, no account, nothing to renew. If a clean reinstall of macOS removes your free access, email support@ontheverge.app and we'll send a free license key."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free trial?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, from 1 January 2027. New installs get 14 days free, with no card and no account; the trial starts automatically on first launch. When it ends, your tasks stay readable but editing needs a license ($29 once). Anyone who installed before 31 December 2026 at 4 pm PT never needs one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is verge different from Things 3, Apple Reminders and Todoist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They're apps you open; verge stays on screen. Things 3 ($49.99 on Mac) and Todoist (Pro $60 a year) live in windows you switch to, and Apple Reminders' desktop widgets sit behind your open windows. verge rests as a line at the screen edge above your apps, costs $29 once and needs no account. It has no iPhone app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does verge have an iPhone app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. verge is a Mac app, and your tasks are stored on your Mac. If you need your list on your iPhone too, Apple Reminders is free and syncs through iCloud; showing your Reminders lists inside verge is planned for verge 2.2. Until then, verge suits lists you work through at your desk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my data stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On your Mac. verge has no account and no servers: tasks live in a local database, with 14 days of automatic backups and a JSON export. The app sends no analytics. It goes online only to check for updates and, if you buy, to activate or check your license."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is verge on the Mac App Store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. verge is sold directly by its developer, Vickio Labs Inc.: you download a disk image notarized by Apple, updates arrive inside the app, and Polar handles checkout, tax and refunds. You don't need an Apple Account to buy, and one license covers 3 Macs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Macs does verge run on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any Mac with macOS 26 or later, Apple silicon or Intel: verge is a universal app. Voice capture, where you speak your tasks and verge turns them into a list, needs an Apple silicon Mac with Apple Intelligence turned on. Typing and every other feature work on every supported Mac."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is verge good for ADHD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "verge isn't built as an ADHD tool and makes no health claims. It solves one specific problem: tasks you can't see get forgotten. verge keeps your list on screen while you work, so there's no app to remember to open and nothing hidden behind other windows."
+      }
+    }
+  ]
+}
 </script>
 
-<!-- Analytics (verbatim) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2Z0NR13WJ1"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2Z0NR13WJ1');</script>
-<script>!function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js?pixel_id=a2_it4r4lmrc6jc",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);rdt('init','a2_it4r4lmrc6jc');rdt('track','PageVisit');</script>
-
-<!-- Fonts: grotesque body + serif whisper + mono instrument labels -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<!-- loaded async: the print-media swap keeps this off the render-blocking path -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
+<!-- Cookieless, privacy-first analytics (Plausible). Zero GA4, zero ad pixels.
+     Replace src with your dashboard site-specific pa-XXXX.js snippet when created. -->
+<script defer data-domain="ontheverge.app" src="https://plausible.io/js/script.tagged-events.js"></script>
+<script>window.plausible = window.plausible || function(){ (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
+<script src="/js/release.js"></script>
 
 <style>
 /* =========================================================
@@ -136,51 +259,43 @@ window.VERGE_RELEASE = {
   --bg-4:         #1B1630;
 
   --fg:           #F4F3FA;
-  --fg-dim:       rgba(244,243,250,0.66);
-  --fg-mute:      rgba(244,243,250,0.48);  /* 0.48 = 4.60:1 on --bg (WCAG AA) */
-  --fg-faint:     rgba(244,243,250,0.26);
-  --fg-ghost:     rgba(244,243,250,0.13);
+  --fg-dim:       rgba(244,243,250,0.72);
+  --fg-mute:      rgba(244,243,250,0.54);
+  --fg-faint:     rgba(244,243,250,0.32);
+  --fg-ghost:     rgba(244,243,250,0.14);
 
-  --rule:         rgba(244,243,250,0.06);
-  --rule-med:     rgba(244,243,250,0.10);
-  --rule-strong:  rgba(244,243,250,0.16);
+  --rule:         rgba(244,243,250,0.07);
+  --rule-med:     rgba(244,243,250,0.11);
+  --rule-strong:  rgba(244,243,250,0.18);
 
   --purple:       #8770FF;
   --purple-hi:    #A697FF;
   --purple-deep:  #6B52E0;
-  /* filled purple that carries white text — --purple itself is only 3.63:1
-     against #fff, so solid buttons use these instead. Ambient purple
-     (glows, strokes, motes) stays --purple. */
-  --purple-cta:    #6B52E0;   /* 5.37:1 on #fff */
-  --purple-cta-hi: #7259E8;   /* 4.87:1 on #fff — hover stays AA */
+  --purple-cta:   #6B52E0;
+  --purple-cta-hi:#7259E8;
   --purple-dim:   rgba(135,112,255,0.13);
   --purple-glow:  rgba(135,112,255,0.34);
 
-  --warm:         #FF9F6E;   /* overdue / urgency — exclusive */
+  --warm:         #FF9F6E;
   --warm-glow:    rgba(255,138,92,0.30);
-  --rose:         #FF7A9C;
   --teal:         #5ED3C0;
   --gold:         #E8C171;
   --sky:          #6FB4FF;
 
-  --glass:        rgba(20,16,33,0.72);
-  --glass-hi:     rgba(30,25,50,0.80);
+  --glass:        rgba(20,16,33,0.78);
+  --glass-hi:     rgba(30,25,50,0.84);
 
-  --sans:  'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --serif: 'Instrument Serif', Georgia, serif;
-  --mono:  'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  --sans:  'Hanken Grotesk','Hanken Fallback',-apple-system,BlinkMacSystemFont,sans-serif;
+  --serif: 'Instrument Serif','Instrument Fallback',Georgia,serif;
+  --mono:  'JetBrains Mono','JetBrains Fallback',ui-monospace,'SF Mono',monospace;
 
   --max:     1200px;
   --gutter:  clamp(22px, 5vw, 64px);
-  --edge-w:  8px;      /* the line at rest */
+  --edge-w:  8px;
 
   --ease:     cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* =========================================================
-   RESET + BASE
-   ========================================================= */
 *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
 html{ scroll-behavior:smooth; }
 html,body{ background:var(--bg); color:var(--fg); }
@@ -199,20 +314,13 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 ::selection{ background:var(--purple); color:var(--bg); }
 :focus-visible{ outline:2px solid var(--purple); outline-offset:3px; border-radius:4px; }
 
-/* atmosphere: grain + aurora */
-body::before{
-  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  opacity:0.05; mix-blend-mode:overlay;
-}
+/* Pure gradient aurora (zero CSS blur filter pass) */
 .aurora{
   position:absolute; pointer-events:none; z-index:0;
-  width:min(900px,90vw); aspect-ratio:1.4;
-  background:radial-gradient(ellipse at center, var(--purple-dim) 0%, transparent 62%);
-  filter:blur(40px);
+  width:min(920px,92vw); aspect-ratio:1.4;
+  background:radial-gradient(ellipse at center, rgba(135,112,255,0.16) 0%, rgba(135,112,255,0.04) 45%, transparent 72%);
 }
 
-/* type utilities */
 .mono-label{
   font-family:var(--mono); font-size:10.5px; font-weight:500;
   letter-spacing:0.16em; text-transform:uppercase; color:var(--fg-mute);
@@ -225,27 +333,27 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
   color:var(--fg); text-transform:lowercase;
 }
 .h-section{
-  font-size:clamp(34px, 4.6vw, 58px);
-  font-weight:800; letter-spacing:-0.038em; line-height:1.03;
+  font-size:clamp(34px, 4.6vw, 56px);
+  font-weight:800; letter-spacing:-0.038em; line-height:1.04;
   text-transform:lowercase;
 }
 .lede{ font-size:clamp(16px,1.6vw,19px); color:var(--fg-dim); font-weight:400; }
 
-/* reveal-on-scroll */
-.reveal{ opacity:0; transform:translateY(22px); transition:opacity 0.9s var(--ease), transform 0.9s var(--ease); }
-.reveal.in{ opacity:1; transform:none; }
-.reveal[data-d="1"]{ transition-delay:0.08s; } .reveal[data-d="2"]{ transition-delay:0.16s; }
-.reveal[data-d="3"]{ transition-delay:0.24s; } .reveal[data-d="4"]{ transition-delay:0.32s; }
+/* Below-the-fold progressive reveal (hero NEVER uses .reveal so LCP paints immediately) */
+html.js .reveal{ opacity:0; transform:translateY(20px); transition:opacity 0.75s var(--ease), transform 0.75s var(--ease); }
+html.js .reveal.in{ opacity:1; transform:none; }
+html.js .reveal[data-d="1"]{ transition-delay:0.06s; }
+html.js .reveal[data-d="2"]{ transition-delay:0.12s; }
+html.js .reveal[data-d="3"]{ transition-delay:0.18s; }
 
 /* =========================================================
-   THE LIVE EDGE — sliver + panel replica (the thesis)
+   THE LIVE EDGE — desktop sliver + panel replica
    ========================================================= */
 #edge{ position:fixed; top:0; right:0; bottom:0; z-index:90; }
-
 #edgeSliver{
   position:absolute; top:0; right:0; bottom:0; width:var(--edge-w);
-  background:linear-gradient(to left, rgba(135,112,255,0.16), rgba(135,112,255,0.05));
-  border-left:1px solid rgba(135,112,255,0.14);
+  background:linear-gradient(to left, rgba(135,112,255,0.18), rgba(135,112,255,0.05));
+  border-left:1px solid rgba(135,112,255,0.16);
   backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
   cursor:pointer;
 }
@@ -271,12 +379,11 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
 #edge.breathing #edgeBreath{ animation:breath 4.2s ease-in-out infinite; }
 @keyframes breath{ 0%,100%{opacity:0.12;} 50%{opacity:0.75;} }
 
-/* panel replica */
 #edgePanel{
   position:absolute; top:50%; right:0; transform:translate(calc(100% + 2px), -50%);
   width:284px; max-height:82vh; overflow:hidden;
   background:var(--glass);
-  backdrop-filter:blur(28px) saturate(1.5); -webkit-backdrop-filter:blur(28px) saturate(1.5);
+  backdrop-filter:blur(24px) saturate(1.4); -webkit-backdrop-filter:blur(24px) saturate(1.4);
   border:1px solid rgba(244,243,250,0.09); border-right:none;
   border-radius:16px 0 0 16px;
   box-shadow:-24px 0 80px rgba(0,0,0,0.55), inset 0 1px 0 rgba(244,243,250,0.05);
@@ -340,7 +447,6 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
 .ep-note .body b{ font-weight:700; color:var(--fg); }
 .ep-note .body code{ font-family:var(--mono); font-size:9.5px; color:var(--purple-hi); }
 
-/* hero pointer to the edge */
 .edge-hint{
   display:inline-flex; align-items:center; gap:10px;
   font-family:var(--mono); font-size:11px; letter-spacing:0.08em;
@@ -355,7 +461,7 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
 .masthead{
   position:fixed; top:0; left:0; right:var(--edge-w); z-index:80;
   backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
-  background:rgba(8,6,16,0.62);
+  background:rgba(8,6,16,0.72);
   border-bottom:1px solid var(--rule);
 }
 .masthead-inner{
@@ -381,18 +487,6 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
   box-shadow:0 0 7px var(--purple-glow); display:inline-block;
   animation:breath 3s ease-in-out infinite;
 }
-/* pre-launch stand-in for the download button: deliberately NOT button-shaped,
-   so nothing on the page looks clickable while there's nothing to click. */
-.ship-badge{
-  display:inline-flex; align-items:center; gap:9px;
-  font-family:var(--mono); font-size:13px; letter-spacing:0.02em;
-  color:var(--fg-dim); padding:13px 18px;
-  border:1px dashed var(--fg-ghost); border-radius:10px;
-  background:var(--purple-dim);
-}
-.ship-badge b{ color:var(--fg); font-weight:500; }
-.ship-block{ display:flex; flex-direction:column; gap:12px; align-items:flex-start; }
-.ship-note{ font-size:13px; color:var(--fg-mute); margin:0; }
 .mast-cta{
   font-size:13px; font-weight:700; letter-spacing:-0.01em;
   padding:8px 16px; border-radius:9px;
@@ -402,7 +496,7 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
 .mast-cta:hover{ background:var(--purple-cta-hi); transform:translateY(-1px); }
 
 /* =========================================================
-   BUTTONS
+   BUTTONS & TRUST ROW
    ========================================================= */
 .btn{
   display:inline-flex; align-items:center; gap:10px;
@@ -421,34 +515,53 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
 .btn--ghost:hover{ border-color:var(--purple); color:var(--fg); }
 .btn .k{ font-family:var(--mono); font-size:11px; opacity:0.9; font-weight:500; }
 .trust-row{
-  display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px;
-  font-size:12.5px; color:var(--fg-mute); margin-top:22px;
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px;
+  font-size:12.5px; color:var(--fg-mute); margin-top:20px;
 }
 .trust-row b{ color:var(--fg-dim); font-weight:700; }
 .trust-row .sep{ color:var(--fg-ghost); }
+.sys-note{
+  margin-top:10px; font-family:var(--mono); font-size:11px; color:var(--fg-mute);
+}
+
+/* Post-download 3-step install reveal */
+.install-drawer{
+  margin-top:20px; padding:18px 22px; border-radius:14px; max-width:600px;
+  background:var(--bg-2); border:1px solid rgba(135,112,255,0.28);
+}
+.install-drawer .head{
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;
+  font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--purple-hi);
+}
+.install-drawer .close-btn{
+  min-width:44px; min-height:44px; margin:-10px -10px -10px 0;
+  display:inline-grid; place-items:center; color:var(--fg-mute);
+}
+.install-drawer ol{ padding-left:18px; font-size:13.5px; color:var(--fg-dim); display:flex; flex-direction:column; gap:6px; }
+.install-drawer code{ font-family:var(--mono); font-size:11.5px; color:var(--purple-hi); }
 
 /* =========================================================
-   1 · HERO
+   1 · HERO (zero opacity:0 delay for instant LCP)
    ========================================================= */
 .hero{
-  position:relative; min-height:100svh;
+  position:relative;
   display:flex; flex-direction:column; justify-content:center;
-  padding:130px var(--gutter) 90px;
+  padding:126px var(--gutter) 54px;
   max-width:var(--max); margin:0 auto;
 }
 .hero .aurora{ top:-10%; left:-16%; }
-.hero-kicker{ margin-bottom:30px; }
+.hero-kicker{ margin-bottom:24px; }
 .hero-h1{
-  font-size:clamp(46px, 8.2vw, 112px);
-  max-width:11ch;
+  font-size:clamp(44px, 7.6vw, 102px);
+  max-width:12ch;
 }
 .hero-lede{
-  max-width:540px; margin-top:34px;
-  font-size:clamp(16px,1.7vw,19.5px); color:var(--fg-dim);
+  max-width:580px; margin-top:28px;
+  font-size:clamp(16.5px,1.75vw,20px); color:var(--fg-dim);
 }
 .hero-lede b{ color:var(--fg); font-weight:600; }
-.hero-cta-row{ display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:42px; }
-.hero-edge-hint{ margin-top:56px; }
+.hero-cta-row{ display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:34px; }
+.hero-edge-hint{ margin-top:28px; }
 
 /* =========================================================
    SECTION SHELL
@@ -456,24 +569,46 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
 .section{
   position:relative;
   max-width:var(--max); margin:0 auto;
-  padding:clamp(90px,12vh,170px) var(--gutter);
+  padding:clamp(76px,9vh,132px) var(--gutter);
 }
-.section-head{ max-width:720px; margin-bottom:clamp(40px,6vh,72px); }
-.section-head .mono-label{ display:block; margin-bottom:18px; }
-.section-head .sub{ margin-top:20px; max-width:560px; }
+.section-head{ max-width:740px; margin-bottom:clamp(34px,5vh,58px); }
+.section-head .mono-label{ display:block; margin-bottom:16px; }
+.section-head .sub{ margin-top:18px; max-width:580px; }
 
 /* =========================================================
-   2 · THE LINE — annotated instrument diagram
+   2 · POSITIONING + DEFINITION BLOCK + THE LINE
    ========================================================= */
+.thesis-banner{
+  padding:32px 36px; border-radius:18px;
+  background:linear-gradient(135deg, var(--bg-2), var(--bg-3));
+  border:1px solid var(--rule-med);
+  margin-bottom:22px;
+}
+.thesis-banner p{
+  font-size:clamp(22px,2.8vw,34px); font-weight:700; letter-spacing:-0.03em; line-height:1.25;
+}
+.thesis-banner p em{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--purple-hi); }
+
+.definition-box{
+  padding:24px 28px; border-radius:16px;
+  background:var(--bg-2); border:1px solid var(--rule);
+  margin-bottom:44px;
+}
+.definition-box h2{
+  font-family:var(--mono); font-size:11px; font-weight:600;
+  letter-spacing:0.14em; text-transform:uppercase; color:var(--purple-hi);
+  margin-bottom:10px;
+}
+.definition-box p{ font-size:15.5px; color:var(--fg-dim); line-height:1.65; max-width:760px; }
+
 .line-stage{
-  position:relative; height:520px;
+  position:relative; height:480px;
   background:linear-gradient(135deg, var(--bg-2), var(--bg-3));
   border:1px solid var(--rule); border-radius:20px;
   overflow:hidden;
 }
 .line-stage .aurora{ top:10%; right:-30%; opacity:0.7; }
 .line-wall{ position:absolute; inset:0; }
-/* the enlarged line replica, right side of stage */
 .lr{ position:absolute; top:0; right:0; bottom:0; width:14px;
   background:linear-gradient(to left, rgba(135,112,255,0.20), rgba(135,112,255,0.05));
   border-left:1px solid rgba(135,112,255,0.22);
@@ -491,7 +626,6 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
   background:linear-gradient(to left, var(--warm-glow), transparent);
   animation:breath 4.2s ease-in-out infinite;
 }
-/* annotation callouts */
 .annot{
   position:absolute;
   font-family:var(--mono); font-size:10.5px; letter-spacing:0.1em;
@@ -502,23 +636,34 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
 .annot .l{ height:1px; width:clamp(30px,6vw,110px); background:var(--rule-strong); }
 .annot .v{ color:var(--fg-dim); }
 .annot .dot{ width:4px; height:4px; border-radius:50%; background:var(--purple); box-shadow:0 0 6px var(--purple-glow); }
+.line-legend{
+  display:none; list-style:none; margin-top:16px;
+  grid-template-columns:1fr; gap:8px;
+}
+.line-legend li{
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--mono); font-size:11px; letter-spacing:0.06em; color:var(--fg-dim);
+  padding:10px 14px; border-radius:10px; background:var(--bg-2); border:1px solid var(--rule);
+}
+.line-legend .dot{ width:6px; height:6px; border-radius:50%; background:var(--purple); flex-shrink:0; }
+.line-legend .dot.warm{ background:var(--warm); }
 .line-caption{
-  margin-top:26px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  margin-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
 }
 
 /* =========================================================
-   3 · DICTATION — the killer demo
+   3 · CAPTURE — TYPE + ON-DEVICE VOICE (BEAT 2)
    ========================================================= */
 .dict-stage{
   position:relative;
   background:linear-gradient(160deg, var(--bg-2), var(--bg-3));
   border:1px solid var(--rule); border-radius:20px;
-  padding:clamp(30px,5vw,64px);
-  min-height:480px;
+  padding:clamp(30px,5vw,60px);
+  min-height:440px;
   display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:clamp(24px,4vw,60px);
   overflow:hidden;
 }
-.dict-left{ display:flex; flex-direction:column; justify-content:center; gap:26px; }
+.dict-left{ display:flex; flex-direction:column; justify-content:center; gap:24px; }
 .dict-key{
   display:inline-flex; align-items:center; gap:8px; align-self:flex-start;
   font-family:var(--mono); font-size:13px; font-weight:600;
@@ -529,7 +674,6 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
   transition:transform 0.2s, box-shadow 0.2s, border-color 0.4s, color 0.4s;
 }
 .dict-key.held{ transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,0.4); border-color:var(--purple); color:var(--purple-hi); }
-/* waveform pill */
 .pill{
   display:inline-flex; align-items:center; gap:12px; align-self:flex-start;
   padding:12px 18px; border-radius:999px;
@@ -542,14 +686,10 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
 }
 .pill.on{ opacity:1; transform:none; }
 .pill .bars{ display:flex; align-items:center; gap:2.5px; height:16px; }
-.pill .bars span{
-  width:2.5px; border-radius:2px; background:var(--purple-hi); height:4px;
-  transition:height 0.12s;
-}
+.pill .bars span{ width:2.5px; border-radius:2px; background:var(--purple-hi); height:4px; transition:height 0.12s; }
 .pill .ptxt{ font-size:13px; color:var(--fg-dim); min-width:0; }
 .pill .ptxt .cur{ color:var(--fg); }
 .pill .stat{ font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--purple-hi); }
-/* filed items column */
 .dict-filed{ display:flex; flex-direction:column; justify-content:center; gap:10px; }
 .filed-card{
   position:relative;
@@ -571,46 +711,18 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
 .filed-toast{
   align-self:flex-end; margin-top:6px;
   font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
-  color:var(--purple-hi);
-  opacity:0; transition:opacity 0.5s;
+  color:var(--purple-hi); opacity:0; transition:opacity 0.5s;
 }
 .filed-toast.on{ opacity:1; }
-/* brain-dump strip */
-.braindump{
-  margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:22px;
-}
-.bd-card{
-  padding:26px 28px; border-radius:16px;
-  background:var(--bg-2); border:1px solid var(--rule);
-}
+.braindump{ margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.bd-card{ padding:26px 28px; border-radius:16px; background:var(--bg-2); border:1px solid var(--rule); }
 .bd-card h3{ font-size:17px; font-weight:700; letter-spacing:-0.02em; margin-bottom:8px; text-transform:lowercase; }
-.bd-card p{ font-size:14px; color:var(--fg-mute); line-height:1.65; }
+.bd-card p{ font-size:14px; color:var(--fg-dim); line-height:1.65; }
 .bd-card p code{ font-family:var(--mono); font-size:11.5px; color:var(--purple-hi); }
+.voice-footnote{ margin-top:16px; font-family:var(--mono); font-size:11px; color:var(--fg-mute); }
 
 /* =========================================================
-   4 · THE CURRENT
-   ========================================================= */
-.current-stage{
-  position:relative; height:440px;
-  border-radius:20px; overflow:hidden;
-  background:radial-gradient(ellipse at 70% 50%, #0E0A1D 0%, var(--bg) 80%);
-  border:1px solid var(--rule);
-}
-#currentCanvas{ width:100%; height:100%; }
-.current-legend{
-  position:absolute; left:24px; bottom:20px;
-  display:flex; flex-direction:column; gap:7px;
-}
-.current-legend .row{ display:flex; align-items:center; gap:9px; font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--fg-mute); }
-.current-legend .swatch{ width:6px; height:6px; border-radius:50%; }
-.current-hint{
-  position:absolute; right:24px; bottom:20px;
-  font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
-  color:var(--fg-faint);
-}
-
-/* =========================================================
-   5 · RHYTHM — chores, evening ramp, sound
+   4 · RHYTHM
    ========================================================= */
 .rhythm-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
 .rh-card{
@@ -622,24 +734,21 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
 }
 .rh-card:hover{ border-color:var(--rule-strong); }
 .rh-card h3{ font-size:18px; font-weight:700; letter-spacing:-0.02em; margin:22px 0 10px; text-transform:lowercase; }
-.rh-card p{ font-size:14px; color:var(--fg-mute); line-height:1.65; }
+.rh-card p{ font-size:14px; color:var(--fg-dim); line-height:1.65; }
 .rh-visual{ height:86px; display:flex; align-items:center; }
-/* rotation rings */
 .rings{ display:flex; gap:12px; }
 .ring{ width:17px; height:17px; border-radius:50%; border:2px solid rgba(244,243,250,0.5); transition:all 0.5s var(--ease); }
 .ring.filled{ background:var(--purple); border-color:var(--purple); box-shadow:0 0 9px var(--purple-glow); }
-/* evening ramp bar */
 .ramp{ position:relative; width:100%; height:34px; border-radius:8px; overflow:hidden;
   background:linear-gradient(to right, rgba(244,243,250,0.03), var(--purple-dim) 75%, var(--purple-glow));
 }
 .ramp .marks{ position:absolute; inset:0; display:flex; justify-content:space-between; padding:0 10px; align-items:flex-end; }
 .ramp .marks span{ font-family:var(--mono); font-size:8.5px; color:var(--fg-faint); padding-bottom:4px; }
-/* sound buttons */
 .sound-row{ display:flex; gap:10px; }
 .snd{
   display:inline-flex; align-items:center; gap:8px;
   font-family:var(--mono); font-size:11px; letter-spacing:0.05em;
-  padding:9px 14px; border-radius:9px;
+  padding:10px 14px; border-radius:9px;
   background:var(--bg-4); border:1px solid var(--rule-med);
   color:var(--fg-dim);
   transition:border-color 0.25s, color 0.25s, transform 0.15s;
@@ -649,120 +758,117 @@ em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--
 .snd .ic{ color:var(--purple-hi); }
 
 /* =========================================================
-   6 · FILM (video slot — placeholder chrome, swap later)
-   ========================================================= */
-.video-shell{
-  border-radius:16px; overflow:hidden;
-  border:1px solid var(--rule-med);
-  box-shadow:0 40px 120px -30px rgba(0,0,0,0.7);
-  background:var(--bg-2);
-}
-.video-shell .chrome{
-  display:flex; align-items:center; gap:12px;
-  padding:11px 16px; border-bottom:1px solid var(--rule);
-  background:var(--bg-3);
-}
-.video-shell .dots{ display:flex; gap:6px; }
-.video-shell .dots span{ width:9px; height:9px; border-radius:50%; background:var(--fg-ghost); }
-.video-shell .title{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; color:var(--fg-mute); }
-
-/* =========================================================
-   7 · CRAFT — spec sheet strip
+   5 · CRAFT + AT-A-GLANCE FACT TABLE
    ========================================================= */
 .craft{ border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
-.craft-grid{
-  display:grid; grid-template-columns:repeat(4,1fr);
-  border-left:1px solid var(--rule);
-}
-.craft-cell{
-  padding:30px 26px 34px;
-  border-right:1px solid var(--rule);
-}
-.craft-cell .big{
-  font-size:clamp(26px,3vw,38px); font-weight:800; letter-spacing:-0.04em;
-  line-height:1; margin-bottom:9px;
-}
+.craft-grid{ display:grid; grid-template-columns:repeat(4,1fr); border-left:1px solid var(--rule); }
+.craft-cell{ padding:30px 26px 34px; border-right:1px solid var(--rule); }
+.craft-cell .big{ font-size:clamp(26px,3vw,38px); font-weight:800; letter-spacing:-0.04em; line-height:1; margin-bottom:9px; }
 .craft-cell .big em{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--purple-hi); }
 .craft-cell .mono-label{ font-size:9.5px; }
 
+.facts-wrap{ margin-top:52px; }
+.facts-wrap h3{
+  font-family:var(--mono); font-size:11px; font-weight:600;
+  letter-spacing:0.14em; text-transform:uppercase; color:var(--purple-hi);
+  margin-bottom:14px;
+}
+.facts-table{
+  width:100%; border-collapse:collapse;
+  background:var(--bg-2); border:1px solid var(--rule); border-radius:14px; overflow:hidden;
+  font-size:14.5px;
+}
+.facts-table th,.facts-table td{
+  text-align:left; padding:13px 18px; border-bottom:1px solid var(--rule); vertical-align:top;
+}
+.facts-table tr:last-child th,.facts-table tr:last-child td{ border-bottom:none; }
+.facts-table th{
+  width:210px; font-family:var(--mono); font-size:11px; font-weight:600;
+  letter-spacing:0.08em; text-transform:uppercase; color:var(--fg-mute);
+}
+.facts-table td{ color:var(--fg-dim); }
+
 /* =========================================================
-   8 · FOUNDER NOTE
+   6 · FOUNDER NOTE
    ========================================================= */
-.founder{ max-width:760px; }
+.founder{ max-width:780px; }
 .founder-quote{
   font-size:clamp(22px,2.9vw,34px); font-weight:500; letter-spacing:-0.025em; line-height:1.35;
   color:var(--fg-dim);
 }
 .founder-quote b{ color:var(--fg); font-weight:700; }
-.founder-sig{ margin-top:30px; display:flex; align-items:center; gap:14px; }
+.founder-sig{ margin-top:28px; display:flex; align-items:center; gap:14px; }
 .founder-sig .rule{ width:44px; height:1px; background:var(--purple); }
 
 /* =========================================================
-   9 · DOWNLOAD + FAQ
+   7 · DOWNLOAD / OFFER + FAQ
    ========================================================= */
 .dl-card{
   position:relative; overflow:hidden;
   border-radius:24px;
   background:linear-gradient(140deg, var(--bg-3), var(--bg-2) 60%);
   border:1px solid var(--rule-med);
-  padding:clamp(40px,6vw,80px);
-  display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(30px,5vw,70px);
+  padding:clamp(34px,6vw,70px);
+  display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(28px,5vw,66px);
   align-items:center;
 }
 .dl-card .aurora{ top:-40%; right:-20%; }
-.dl-price{
-  display:flex; align-items:baseline; gap:12px; margin:26px 0 6px;
-}
-.dl-price .n{ font-size:clamp(44px,5vw,64px); font-weight:800; letter-spacing:-0.05em; }
+.dl-price{ display:flex; align-items:baseline; gap:12px; margin:24px 0 8px; flex-wrap:wrap; }
+.dl-price .n{ font-size:clamp(42px,5vw,62px); font-weight:800; letter-spacing:-0.05em; }
 .dl-price .per{ font-size:14px; color:var(--fg-mute); }
+.dl-price .strike{ font-size:22px; color:var(--fg-faint); text-decoration:line-through; font-weight:600; }
 .dl-facts{ list-style:none; display:flex; flex-direction:column; gap:13px; }
 .dl-facts li{ display:flex; align-items:flex-start; gap:12px; font-size:14.5px; color:var(--fg-dim); }
 .dl-facts li svg{ flex-shrink:0; width:15px; height:15px; margin-top:3px; }
 .dl-facts li b{ color:var(--fg); font-weight:600; }
-.faq{ max-width:760px; margin:70px auto 0; }
-.faq details{
-  border-bottom:1px solid var(--rule);
+
+.faq-section{ max-width:820px; margin:76px auto 0; }
+.faq-section .faq-heading{
+  font-size:clamp(28px,3.8vw,42px); font-weight:800; letter-spacing:-0.035em;
+  text-transform:lowercase; margin-bottom:24px;
 }
+.faq details{ border-bottom:1px solid var(--rule); }
 .faq summary{
   cursor:pointer; list-style:none;
   display:flex; align-items:center; justify-content:space-between; gap:20px;
-  padding:21px 4px;
+  padding:20px 4px;
   font-size:15.5px; font-weight:600; letter-spacing:-0.015em;
   transition:color 0.25s;
 }
 .faq summary:hover{ color:var(--purple-hi); }
 .faq summary::-webkit-details-marker{ display:none; }
-.faq summary .pm{ font-family:var(--mono); color:var(--fg-mute); font-size:14px; transition:transform 0.3s var(--ease); }
+.faq summary .pm{ font-family:var(--mono); color:var(--fg-mute); font-size:14px; transition:transform 0.3s var(--ease); flex-shrink:0; }
 .faq details[open] summary .pm{ transform:rotate(45deg); }
-.faq .a{ padding:0 4px 22px; font-size:14px; color:var(--fg-mute); line-height:1.7; max-width:640px; }
-.faq .a b{ color:var(--fg-dim); }
+.faq .a{ padding:0 4px 22px; font-size:14.5px; color:var(--fg-dim); line-height:1.7; max-width:720px; }
+.faq .a a{ color:var(--purple-hi); text-decoration:underline; text-underline-offset:3px; }
+.page-updated{
+  margin-top:26px; font-family:var(--mono); font-size:11px; letter-spacing:0.08em; color:var(--fg-mute);
+}
 
 /* =========================================================
    FOOTER
    ========================================================= */
-footer{
-  position:relative;
-  border-top:1px solid var(--rule);
-  padding:80px var(--gutter) 46px;
-}
+footer{ position:relative; border-top:1px solid var(--rule); padding:68px var(--gutter) 44px; }
 .foot-inner{ max-width:var(--max); margin:0 auto; }
-.foot-mark{ display:flex; align-items:center; gap:14px; margin-bottom:36px; }
-.foot-mark svg{ width:34px; height:34px; }
+.foot-mark{ display:flex; align-items:center; gap:14px; margin-bottom:28px; }
+.foot-mark svg{ width:32px; height:32px; }
 .foot-mark .tag{ font-family:var(--serif); font-style:italic; font-size:21px; color:var(--fg-dim); }
-.foot-cols{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; }
-.foot-cols a{ color:var(--fg-mute); font-size:13px; transition:color 0.25s; }
+.foot-cols{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px 24px; }
+.foot-cols a{
+  color:var(--fg-mute); font-size:13.5px; transition:color 0.25s;
+  display:inline-flex; align-items:center; min-height:44px; padding:0 2px;
+}
 .foot-cols a:hover{ color:var(--fg); }
-.foot-cols .col{ display:flex; gap:22px; flex-wrap:wrap; }
-.foot-legal{ margin-top:44px; font-family:var(--mono); font-size:10px; letter-spacing:0.08em; color:var(--fg-mute); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.foot-cols .col{ display:flex; gap:8px 22px; flex-wrap:wrap; }
+.foot-legal{ margin-top:32px; font-family:var(--mono); font-size:10px; letter-spacing:0.08em; color:var(--fg-mute); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
 
-/* mark draw-in (footer + hero accents) */
 .mark-draw path{ stroke-dasharray:40; stroke-dashoffset:40; }
 .mark-draw.in path{ animation:draw 0.9s var(--ease) forwards; }
 .mark-draw.in path:nth-child(2){ animation-delay:0.35s; }
 @keyframes draw{ to{ stroke-dashoffset:0; } }
 
 /* =========================================================
-   EMAIL-LINK SHEET (mobile / non-Mac path)
+   PHONE / NON-MAC HANDOFF SHEET
    ========================================================= */
 dialog#linkSheet{
   margin:auto; border:1px solid var(--rule-strong); border-radius:20px;
@@ -771,9 +877,12 @@ dialog#linkSheet{
 }
 dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8px); }
 #linkSheet h3{ font-size:20px; font-weight:800; letter-spacing:-0.03em; margin-bottom:10px; text-transform:lowercase; }
-#linkSheet p{ font-size:13.5px; color:var(--fg-mute); line-height:1.6; margin-bottom:22px; }
+#linkSheet p{ font-size:13.5px; color:var(--fg-dim); line-height:1.6; margin-bottom:22px; }
 #linkSheet .row{ display:flex; flex-direction:column; gap:10px; }
-#linkSheet .close{ position:absolute; top:14px; right:16px; font-size:18px; color:var(--fg-mute); padding:6px; }
+#linkSheet .close{
+  position:absolute; top:8px; right:10px; min-width:44px; min-height:44px;
+  display:grid; place-items:center; font-size:18px; color:var(--fg-mute);
+}
 
 /* =========================================================
    RESPONSIVE + MOTION
@@ -785,69 +894,48 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
   .dict-filed{ min-height:210px; justify-content:flex-start; }
 }
 @media (max-width: 880px){
-  :root{ --edge-w:4px; }
-  #edgePanel, .edge-tick{ display:none; }
+  :root{ --edge-w:0px; }
+  #edge{ display:none; }
   .nav-center{ display:none; }
-  .braindump{ grid-template-columns:1fr; }
-  .dl-card{ grid-template-columns:1fr; }
-  .line-stage{ height:430px; }
-  .annot .l{ width:22px; }
-  .hero{ min-height:88svh; }
+  .braindump, .dl-card{ grid-template-columns:1fr; }
   .hero-edge-hint{ display:none; }
 }
-/* ── phones ────────────────────────────────────────────────────────
-   Section padding is built for a wide column: at 390px, 101px top AND
-   bottom reads as a third of a screen of nothing between every section.
-   The stages keep their heights — the dictation stage's apparent
-   emptiness is reserved space that fills as the loop files its cards,
-   and taking it away would make the page jump. */
+@media (max-width: 680px){
+  .line-stage{ height:220px; }
+  .line-stage .annot{ display:none; }
+  .line-legend{ display:grid; }
+  .facts-table th{ display:block; width:auto; padding:12px 16px 2px; border-bottom:none; }
+  .facts-table td{ display:block; padding:0 16px 12px; }
+}
 @media (max-width: 600px){
-  .section{ padding:clamp(56px,8vh,80px) var(--gutter); }
-  .section-head{ margin-bottom:clamp(28px,4vh,44px); }
-
-  /* legend and hint are both pinned to the bottom corners and collide
-     on a narrow stage — stack the hint above the legend instead */
-  .current-hint{ right:auto; left:24px; bottom:96px; }
-
-  /* the · separators are flex items, so they wrap like words and strand
-     a dot at the end of a line. Spacing separates the items instead. */
+  .section{ padding:clamp(54px,8vh,78px) var(--gutter); }
+  .section-head{ margin-bottom:clamp(26px,4vh,40px); }
   .trust-row .sep{ display:none; }
   .trust-row{ gap:6px 18px; }
 }
 @media (max-width: 560px){
-  /* the badge and the CTA say the same thing 200px apart */
   .build-badge{ display:none; }
 }
-@media (max-width: 480px){
-  /* two columns is right for the numbers; the labels just need to wrap less */
-  .craft-cell .mono-label{ font-size:9.5px; letter-spacing:0.08em; }
-}
 @media (pointer: coarse){
-  /* iOS draws its own scroll indicator flush to the right edge — directly
-     over the progress fill, and only while you're scrolling, which is
-     exactly when the fill is worth watching. Safari 18.2+ honours
-     scrollbar-width on the document scroller; older versions ignore it and
-     the overlap stays. Scoped to coarse pointers so desktop keeps its
-     scrollbar. */
   html{ scrollbar-width:none; }
   html::-webkit-scrollbar{ display:none; }
 }
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior:auto; }
   *,*::before,*::after{ animation-duration:0.001s !important; animation-iteration-count:1 !important; transition-duration:0.001s !important; }
-  .reveal{ opacity:1; transform:none; }
+  html.js .reveal{ opacity:1; transform:none; }
 }
 </style>
 </head>
 <body>
-<!-- ============ THE LIVE EDGE — the site is the product ============ -->
-<div id="edge" aria-label="verge — live at the edge of this page">
+
+<!-- ============ THE LIVE EDGE (desktop interactive preview; decorative for a11y) ============ -->
+<div id="edge" aria-hidden="true">
   <div id="edgeSliver">
     <div id="edgeFill"></div>
     <div id="edgeBreath"></div>
   </div>
-  <!-- ticks injected by JS, one per section -->
-  <aside id="edgePanel" role="complementary" aria-label="verge panel — your progress through this page">
+  <div id="edgePanel">
     <div class="ep-head">
       <div class="ep-brand">
         <svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#A697FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/><path d="M14.4 14.2 L14.4 3.8"/></g></svg>
@@ -857,20 +945,19 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     </div>
     <div class="ep-section">Today</div>
     <div id="epList">
-      <button class="ep-row" data-target="hero"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">see where verge lives</span></button>
-      <button class="ep-row" data-target="line"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">watch it rest</span></button>
-      <button class="ep-row" data-target="dictation"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">say five things at once</span></button>
-      <button class="ep-row" data-target="current"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">meet the current</span></button>
-      <button class="ep-row" data-target="rhythm"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">hear the day end</span></button>
-      <button class="ep-row" data-target="craft"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">check the craft</span></button>
-      <button class="ep-row urgent" data-target="download" id="epDownloadRow"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">put verge on your Mac</span><span class="ep-chip p1">P1</span></button>
+      <button type="button" class="ep-row" data-target="hero" tabindex="-1"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">see where verge lives</span></button>
+      <button type="button" class="ep-row" data-target="line" tabindex="-1"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">watch it rest</span></button>
+      <button type="button" class="ep-row" data-target="dictation" tabindex="-1"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">say four things at once</span></button>
+      <button type="button" class="ep-row" data-target="rhythm" tabindex="-1"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">hear the day end</span></button>
+      <button type="button" class="ep-row" data-target="craft" tabindex="-1"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">check the craft</span></button>
+      <button type="button" class="ep-row urgent" data-target="download" id="epDownloadRow" tabindex="-1"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">put verge on your Mac</span><span class="ep-chip p1">P1</span></button>
     </div>
     <div class="ep-rule"></div>
     <div class="ep-note">
       <span class="pin">📌</span>
-      <div class="body"><b>how verge works</b><br/><code>⌃⌥T</code> type it · <code>⌘⇧␣</code> say it · drift right to wake</div>
+      <div class="body"><b>how verge works</b><br/><code>⌃⌥T</code> quick add · <code>⇧⌘Space</code> speak · reach right to wake</div>
     </div>
-  </aside>
+  </div>
 </div>
 
 <!-- ============ MASTHEAD ============ -->
@@ -881,62 +968,103 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <span class="word">verge</span>
     </a>
     <nav class="nav-center" aria-label="sections">
-      <a href="#line">the line</a>
-      <a href="#dictation">dictation</a>
-      <a href="#current">the current</a>
+      <a href="#line">at rest</a>
+      <a href="#dictation">capture</a>
+      <a href="#rhythm">rhythm</a>
       <a href="#craft">craft</a>
+      <a href="#faq">faq</a>
     </nav>
     <div class="mast-right">
-      <span class="build-badge"><span class="live-dot"></span> <span data-rel="badge">2.0 · 1 sep</span></span>
+      <span class="build-badge"><span class="live-dot"></span> <span data-rel="badge">v2.0</span></span>
       <a href="#download" class="mast-cta" data-cta="masthead">get verge</a>
     </div>
   </div>
 </header>
 
+<main>
 <!-- ============ 1 · HERO ============ -->
 <section class="hero" id="hero">
   <div class="aurora" aria-hidden="true"></div>
-  <div class="hero-kicker reveal">
-    <span class="mono-label"><span class="tick">●</span>&nbsp; an ambient task manager for macOS</span>
+  <div class="hero-kicker">
+    <span class="mono-label"><span class="tick">●</span>&nbsp; the always-visible to-do list for Mac</span>
   </div>
-  <h1 class="h-display hero-h1 reveal" data-d="1">your tasks live at the <em class="w">edge</em> of your screen.</h1>
-  <p class="hero-lede reveal" data-d="2">
-    verge is not a window you open. it's an 8-pixel line resting at the right edge of your Mac —
-    your whole day inside it. <b>drift your cursor right and everything slides out.</b>
-    move away, and it's gone.
+  <h1 class="h-display hero-h1">the to-do list that <em class="w">never</em> closes.</h1>
+  <!--
+    BUILD-MATCHED SUBHEAD — strictly one version on the site at a time:
+    - Live v2.0 (Dec 13): shown below.
+    - Swap on Mon 4 Jan (v2.1.1 with Now chip + full-screen):
+      "Your next task and your next meeting stay on screen — above every app, even full-screen — and the whole list opens when you reach for it."
+  -->
+  <p class="hero-lede">
+    Your tasks rest as a slim line at the edge of your screen and <b>open the moment you reach for them.</b>
+    Type with a shortcut or speak your day, stored locally on your Mac.
   </p>
-  <div class="hero-cta-row reveal" data-d="3">
-    <a class="btn btn--primary" id="heroCta" href="https://github.com/synsur/verge-releases/releases/download/v2.0/verge-2.0.dmg" data-rel="dmg" data-cta="hero">
-      download free <span class="k">↓ <span data-rel="size">3.2 MB</span></span>
+
+  <div class="hero-cta-row">
+    <a class="btn btn--primary" id="heroCta" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg" data-rel="dmg" data-cta="hero">
+      <span id="heroCtaLabel" data-cta-label>Download free for Mac</span> <span class="k">↓ <span data-rel="size">~3.2 MB</span></span>
     </a>
-    <a class="btn btn--ghost" href="#dictation">watch it listen <span class="k">↓</span></a>
+    <a class="btn btn--ghost" id="heroBuyCta" href="/buy/" data-buy-surface="hero" hidden>Buy — $29 once</a>
+    <a class="btn btn--ghost" id="heroSecondaryCta" href="#line">See how it works ↓</a>
   </div>
-  <div class="trust-row reveal" data-d="4">
-    <span>no card required</span><span class="sep">·</span>
-    <span><b>free</b> during early access, <span data-rel="price">$29</span> once after</span><span class="sep">·</span>
-    <span data-rel="minos">macOS 26+</span><span class="sep">·</span>
-    <a href="https://buy.ontheverge.app/checkout/buy/07d2b774-678d-478d-8372-a992b4106b56" style="text-decoration:underline; text-underline-offset:3px;">already purchased?</a>
+
+  <div class="trust-row">
+    <span><b id="heroPricePill"><span data-rel="price">$29</span> once</b></span><span class="sep">·</span>
+    <span>never a subscription</span><span class="sep">·</span>
+    <span>30-day refund</span><span class="sep">·</span>
+    <span data-rel="minos">macOS 26+</span>
+    <a href="mailto:support@ontheverge.app" data-rel="portal" data-portal-hide-unset hidden style="text-decoration:underline; text-underline-offset:3px;">Lost your key?</a>
   </div>
-  <div class="hero-edge-hint reveal" data-d="4">
+  <p class="sys-note">macOS 26 or later (Apple silicon &amp; Intel) · voice sorting needs Apple silicon with Apple Intelligence</p>
+
+  <!-- Post-download 3-step install drawer (revealed on Mac download click; v2.0 steps) -->
+  <div class="install-drawer" id="installDrawer" hidden>
+    <div class="head">
+      <span>downloading verge — 3 quick steps</span>
+      <button type="button" class="close-btn" id="closeInstallDrawer" aria-label="close install instructions">✕</button>
+    </div>
+    <ol>
+      <li>Open the downloaded disk image and drag <b>verge</b> into <b>Applications</b>.</li>
+      <li>Launch verge and pick which edge of your display you want the line to rest on.</li>
+      <li>Press <code>⌃⌥T</code> anywhere to add a task — or hold <code>⇧⌘Space</code> to speak your day.</li>
+    </ol>
+  </div>
+
+  <div class="hero-edge-hint">
     <span class="edge-hint">psst — the right edge of this page? that's verge. go say hi <span class="arr">→</span></span>
   </div>
 </section>
 
-<!-- ============ 2 · THE LINE ============ -->
+<!--
+  VIDEO PROOF SLOT — uncomment once /assets/verge-loop-v1.mp4 (<1 MB H.264) and
+  /assets/verge-loop-v1-poster.webp exist on disk, with explicit poster, width,
+  height, preload="none", and matching VideoObject JSON-LD.
+-->
+
+<!-- ============ 2 · POSITIONING, DEFINITION & AT REST ============ -->
 <section class="section" id="line">
+  <div class="thesis-banner reveal">
+    <p>Every task manager is a place you go. <em>verge is a place you already are.</em></p>
+  </div>
+
+  <div class="definition-box reveal" data-d="1">
+    <h2>What is verge?</h2>
+    <p>verge is a to-do list app for Mac that stays on screen. It rests as a slim line at the edge of your display, above your other windows, and opens when you move the pointer to it. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account.</p>
+  </div>
+
   <div class="section-head">
     <span class="mono-label reveal"><span class="tick">01</span> — at rest</span>
-    <h2 class="h-section reveal" data-d="1">at rest, it's <em class="w">almost</em> nothing.</h2>
+    <h2 class="h-section reveal" data-d="1">always there. <em class="w">never</em> in the way.</h2>
     <p class="lede sub reveal" data-d="2">
-      most of the day, verge is a sliver of glass. but look closer. your whole day is resting inside it.
+      macOS desktop widgets disappear behind your open windows, and windowed apps vanish the moment you switch back to work. verge stays at the edge of your display above your open windows.
     </p>
   </div>
-  <div class="line-stage reveal" data-d="2" aria-label="annotated diagram of the verge line">
+
+  <div class="line-stage reveal" data-d="2" aria-label="diagram of the verge screen-edge line">
     <div class="aurora" aria-hidden="true"></div>
     <div class="line-wall">
-      <!-- enlarged line replica -->
       <div class="lr" aria-hidden="true">
-        <div class="lr-chip"  style="top:7%;"></div>
+        <div class="lr-chip"        style="top:7%;"></div>
         <div class="lr-tick"        style="top:26%;"></div>
         <div class="lr-tick proj"   style="top:33%;"></div>
         <div class="lr-tick"        style="top:41%;"></div>
@@ -947,41 +1075,48 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
         <div class="lr-ring"        style="top:85%;"></div>
         <div class="lr-glow"></div>
       </div>
-      <!-- annotations -->
-      <div class="annot" style="top:9%;  right:40px;"><span>pinned notes ride the line</span><span class="l"></span><span class="dot"></span></div>
+      <div class="annot" style="top:9%;  right:40px;"><span>pinned chips ride the edge</span><span class="l"></span><span class="dot"></span></div>
       <div class="annot" style="top:38%; right:40px;"><span class="v">7:00 → 23:00</span><span>&nbsp;today, as tick marks</span><span class="l"></span><span class="dot"></span></div>
-      <div class="annot" style="top:50%; right:40px;"><span style="color:var(--warm);">something urgent breathes</span><span class="l"></span><span class="dot" style="background:var(--warm); box-shadow:0 0 6px var(--warm-glow);"></span></div>
+      <div class="annot" style="top:50%; right:40px;"><span style="color:var(--warm);">overdue work breathes warm</span><span class="l"></span><span class="dot" style="background:var(--warm); box-shadow:0 0 6px var(--warm-glow);"></span></div>
       <div class="annot" style="top:79%; right:40px;"><span class="v">2 of 3</span><span>&nbsp;daily chores done</span><span class="l"></span><span class="dot"></span></div>
-      <div class="annot" style="top:22%; left:36px;"><span class="dot"></span><span class="l"></span><span class="v">8px</span><span>&nbsp;wide at rest</span></div>
-      <div class="annot" style="top:66%; left:36px;"><span class="dot"></span><span class="l"></span><span class="v">0.5s</span><span>&nbsp;dwell to wake</span></div>
+      <div class="annot" style="top:24%; left:36px;"><span class="dot"></span><span class="l"></span><span class="v">floats on top</span><span>&nbsp;above your open windows</span></div>
+      <div class="annot" style="top:66%; left:36px;"><span class="dot"></span><span class="l"></span><span class="v">0.5s</span><span>&nbsp;dwell prevents accidental wakes</span></div>
     </div>
   </div>
+  <!-- Mobile legend (replaces floating annotations cleanly on <=680px screens) -->
+  <ul class="line-legend" aria-label="edge line anatomy">
+    <li><span class="dot"></span><span>Pinned note chips ride the screen edge</span></li>
+    <li><span class="dot"></span><span>7:00 → 23:00 schedule shown as tick marks</span></li>
+    <li><span class="dot warm"></span><span>Overdue work breathes warm on the edge</span></li>
+    <li><span class="dot"></span><span>Daily chore completion rings fill as you finish</span></li>
+    <li><span class="dot"></span><span>0.5s dwell prevents accidental wakes</span></li>
+  </ul>
   <div class="line-caption">
-    <span class="mono-label">the line · verge at rest · actual size 8px</span>
-    <span class="mono-label">wake it: drift right, or <span class="tick">⌃⌥V</span> to peek</span>
+    <span class="mono-label">pick the left or right display edge in settings</span>
+    <span class="mono-label">wake it: reach the edge, or <span class="tick">⌃⌥V</span> to peek</span>
   </div>
 </section>
 
-<!-- ============ 3 · DICTATION ============ -->
+<!-- ============ 3 · CAPTURE (TYPE + ON-DEVICE VOICE AS BEAT 2) ============ -->
 <section class="section" id="dictation">
   <div class="section-head">
     <span class="mono-label reveal"><span class="tick">02</span> — capture</span>
-    <h2 class="h-section reveal" data-d="1">hold a key. <em class="w">say</em> everything.</h2>
+    <h2 class="h-section reveal" data-d="1">type or <em class="w">say</em> your day.</h2>
     <p class="lede sub reveal" data-d="2">
-      the fastest way to empty your head. hold <b style="color:var(--fg);">⌘⇧space</b> and talk —
-      verge sorts your words into tasks, chores, and notes, files subtasks into the right project,
-      and understands "tomorrow at 3". release the key. done.
+      Hit <b style="color:var(--fg);">⌃⌥T</b> from any app to add a task with natural-language dates.
+      Or hold <b style="color:var(--fg);">⇧⌘Space</b> and say your day — verge files tasks, dates, chores, and project subtasks locally on your Mac.
     </p>
   </div>
+
   <div class="dict-stage reveal" data-d="2">
     <div class="dict-left">
-      <span class="dict-key" id="dictKey">⌘ ⇧ space <span style="opacity:0.5;">— hold</span></span>
+      <span class="dict-key" id="dictKey">⇧ ⌘ space <span style="opacity:0.5;">— hold</span></span>
       <div class="pill" id="dictPill">
         <span class="bars" id="dictBars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
         <span class="ptxt" id="dictTxt">listening…</span>
         <span class="stat" id="dictStat"></span>
       </div>
-      <p style="font-size:13px; color:var(--fg-faint); max-width:380px;" id="dictHint">watch: this loop is the real flow, keystroke to filed.</p>
+      <p style="font-size:13px; color:var(--fg-mute); max-width:380px;" id="dictHint">On-device capture: one breath in, four structured items filed.</p>
     </div>
     <div class="dict-filed" id="dictFiled" aria-live="polite">
       <div class="filed-card" data-i="0"><span class="fc-circle"></span><span class="fc-title">pay rent</span><span class="fc-meta date">TOMORROW</span></div>
@@ -991,44 +1126,24 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <span class="filed-toast" id="dictToast">filed 4 · one to website</span>
     </div>
   </div>
+  <p class="voice-footnote">Voice capture needs Apple silicon with Apple Intelligence turned on. Typing works on every supported Mac.</p>
+
   <div class="braindump">
     <div class="bd-card reveal">
-      <h3>brain-dump mode</h3>
-      <p>ramble for a minute. verge writes one clean note titled for you, keeps your words as the body, and pulls the actual tasks out of the noise for you to accept or dismiss.</p>
+      <h3>keyboard capture from anywhere</h3>
+      <p>Press <code>⌃⌥T</code> for Quick Add with natural dates like "Friday at 3", <code>⌃⌥N</code> for a pinned note, or <code>⌃⌥K</code> to jump anywhere through the Command Palette — without leaving your current window.</p>
     </div>
     <div class="bd-card reveal" data-d="1">
-      <h3>or just type</h3>
-      <p><code>⌃⌥T</code> from anywhere — plain english in, structured task out. <code>"ship the deck friday P1"</code> lands dated and prioritized. batch a whole list in one line.</p>
+      <h3>brain-dump mode</h3>
+      <p>Hold <code>⇧⌘Space</code> and ramble for a minute. verge saves one clean titled note with your exact words as the body, and pulls out concrete tasks for you to accept or skip.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ 4 · THE CURRENT ============ -->
-<section class="section" id="current">
-  <div class="section-head">
-    <span class="mono-label reveal"><span class="tick">03</span> — presence</span>
-    <h2 class="h-section reveal" data-d="1">your week, <em class="w">drifting.</em></h2>
-    <p class="lede sub reveal" data-d="2">
-      at the panel's floor lives the current — every open task a mote of light, drifting toward its
-      deadline at the edge. overdue work presses against the glass and glows warm. finish something,
-      and it sparks.
-    </p>
-  </div>
-  <div class="current-stage reveal" data-d="2">
-    <canvas id="currentCanvas" aria-label="the current — a living visualization of open tasks drifting toward their deadlines"></canvas>
-    <div class="current-legend" aria-hidden="true">
-      <div class="row"><span class="swatch" style="background:var(--fg-dim);"></span> open task</div>
-      <div class="row"><span class="swatch" style="background:var(--teal);"></span> project work</div>
-      <div class="row"><span class="swatch" style="background:var(--warm); box-shadow:0 0 6px var(--warm-glow);"></span> pressing the edge</div>
-    </div>
-    <div class="current-hint" id="currentHint">click anywhere to finish one</div>
-  </div>
-</section>
-
-<!-- ============ 5 · RHYTHM ============ -->
+<!-- ============ 4 · RHYTHM ============ -->
 <section class="section" id="rhythm">
   <div class="section-head">
-    <span class="mono-label reveal"><span class="tick">04</span> — rhythm</span>
+    <span class="mono-label reveal"><span class="tick">03</span> — rhythm</span>
     <h2 class="h-section reveal" data-d="1">it knows the <em class="w">rhythm</em> of a day.</h2>
   </div>
   <div class="rhythm-grid">
@@ -1037,149 +1152,184 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
         <span class="ring filled"></span><span class="ring filled"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span>
       </div></div>
       <h3>chores rest when done</h3>
-      <p>check off a daily and it leaves for the day. no "done" clutter, no re-nagging. its ring fills on the line. at midnight, the rotation quietly resets.</p>
+      <p>Check off a daily and it steps aside until tomorrow — no "done" clutter, no re-nagging. Its ring fills on the line and resets cleanly at midnight.</p>
     </div>
     <div class="rh-card reveal" data-d="1">
       <div class="rh-visual"><div class="ramp"><div class="marks"><span>18:00</span><span>20:00</span><span>23:00</span></div></div></div>
-      <h3>evenings apply pressure</h3>
-      <p>as the night runs out, unfinished rings brighten — a gentle gradient, never a red badge. verge nudges with light, not guilt.</p>
+      <h3>evenings apply gentle pressure</h3>
+      <p>As the night runs out, unfinished rings brighten gently — a quiet visual cue, never a stressful red badge count.</p>
     </div>
     <div class="rh-card reveal" data-d="2">
       <div class="rh-visual"><div class="sound-row">
-        <button class="snd" id="sndCapture"><span class="ic">●</span> hear capture</button>
-        <button class="snd" id="sndComplete"><span class="ic">✓</span> hear complete</button>
+        <button type="button" class="snd" id="sndCapture"><span class="ic">●</span> hear capture</button>
+        <button type="button" class="snd" id="sndComplete"><span class="ic">✓</span> hear complete</button>
       </div></div>
       <h3>it sounds like water</h3>
-      <p>a droplet when a thought lands. a low resolved tone when something's done. finish a streak and the pitch climbs. synthesized live, never a sample. off switch included.</p>
+      <p>A subtle droplet when a thought lands. A low resolved chord when something finishes — climbing in pitch on a streak. Synthesized live, off switch included.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ 6 · FILM ============
-     PULLED until the real capture is cut in. The slot held verge-demo.mp4,
-     an April placeholder, under a label reading "recorded on a real mac" —
-     which it wasn't. An empty slot is better than a claim the footage
-     doesn't support, on a page whose whole argument is that the product is
-     shown rather than described.
-
-     TO RESTORE: un-comment, drop the new file in as the <video src>, and
-     check the label still tells the truth about what's on screen. The
-     section carries no ep-row, tick or scrollspy entry (it isn't in
-     SECTIONS), so nothing else needs touching either way.
-
-<section class="section" id="film">
-  <div class="section-head" style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; max-width:none;">
-    <h2 class="h-section reveal" style="margin:0;">a day with verge, <em class="w">compressed.</em></h2>
-    <span class="mono-label reveal" data-d="1"><span class="tick">●</span> recorded on a real mac</span>
-  </div>
-  <div class="video-shell reveal" data-d="1">
-    <div class="chrome">
-      <div class="dots"><span></span><span></span><span></span></div>
-      <span class="title">verge — 14″ macbook pro</span>
-    </div>
-    <video src="verge-demo.mp4" autoplay muted loop playsinline preload="metadata"></video>
-  </div>
-</section>
-     ============================================ -->
-
-<!-- ============ 7 · CRAFT ============ -->
+<!-- ============ 5 · CRAFT + AT A GLANCE FACT TABLE ============ -->
 <section class="section craft" id="craft" style="max-width:none; padding-left:0; padding-right:calc(var(--edge-w) + 0px);">
   <div style="max-width:var(--max); margin:0 auto; padding:0 var(--gutter);">
     <div class="section-head">
-      <span class="mono-label reveal"><span class="tick">05</span> — craft</span>
-      <h2 class="h-section reveal" data-d="1">built like an <em class="w">instrument.</em></h2>
-      <p class="lede sub reveal" data-d="2">no Electron. no accounts. no cloud between you and your own list. verge is native Swift, and it treats your attention — and your data — like they're worth something.</p>
+      <span class="mono-label reveal"><span class="tick">04</span> — craft</span>
+      <h2 class="h-section reveal" data-d="1">built like a native <em class="w">mac</em> tool.</h2>
+      <p class="lede sub reveal" data-d="2">No Electron. No mandatory accounts. No cloud holding your list hostage. verge is native Swift &amp; AppKit, signed and notarized by Apple.</p>
     </div>
     <div class="craft-grid reveal" data-d="2">
-      <div class="craft-cell"><div class="big">2.4 <em>mb</em></div><span class="mono-label">the whole app · native swift</span></div>
-      <div class="craft-cell"><div class="big">~0<em>%</em></div><span class="mono-label">idle cpu · built to be forgotten</span></div>
-      <div class="craft-cell"><div class="big">0</div><span class="mono-label">accounts · servers · trackers</span></div>
-      <div class="craft-cell"><div class="big">14 <em>days</em></div><span class="mono-label">of rolling local backups, automatic</span></div>
+      <div class="craft-cell"><div class="big"><span data-rel="size">~3.2 MB</span></div><span class="mono-label">the whole app · native swift</span></div>
+      <div class="craft-cell"><div class="big">0</div><span class="mono-label">app telemetry · accounts · servers</span></div>
+      <div class="craft-cell"><div class="big">14 <em>days</em></div><span class="mono-label">automatic rolling local backups</span></div>
+      <div class="craft-cell"><div class="big"><em>yours</em></div><span class="mono-label">local store · lossless json export</span></div>
     </div>
     <div class="craft-grid reveal" data-d="3" style="border-top:none;">
-      <div class="craft-cell"><div class="big"><em>yours</em></div><span class="mono-label">data stays on your mac · lossless export</span></div>
-      <div class="craft-cell"><div class="big">⌘⇧␣</div><span class="mono-label">dictation on-device · apple intelligence</span></div>
+      <div class="craft-cell"><div class="big">3 <em>macs</em></div><span class="mono-label">included with every license</span></div>
       <div class="craft-cell"><div class="big"><em>siri</em></div><span class="mono-label">shortcuts + app intents built in</span></div>
-      <div class="craft-cell"><div class="big">once</div><span class="mono-label"><span data-rel="price">$29</span> · updates included · no subscription</span></div>
+      <div class="craft-cell"><div class="big">30 <em>days</em></div><span class="mono-label">no-questions refund guarantee</span></div>
+      <div class="craft-cell"><div class="big">once</div><span class="mono-label"><span data-rel="price">$29</span> · all 2.x updates · no subscription</span></div>
+    </div>
+
+    <!-- Static HTML fact table for humans and AI search engines -->
+    <div class="facts-wrap reveal" data-d="3">
+      <h3>verge at a glance</h3>
+      <table class="facts-table">
+        <tbody>
+          <tr><th scope="row">What it is</th><td>A to-do list for Mac that stays on screen, as a slim line at the edge of your display</td></tr>
+          <tr><th scope="row">Price</th><td>$29 once, no subscription. Launch price $19 from 1 January to 2 February 2027</td></tr>
+          <tr><th scope="row">Early access</th><td>Free until 31 December 2026, 4 pm PT. Installs before then stay free permanently</td></tr>
+          <tr><th scope="row">Free trial</th><td>14 days from 1 January 2027; starts on first launch; no card</td></tr>
+          <tr><th scope="row">Refund</th><td>30 days</td></tr>
+          <tr><th scope="row">Macs per license</th><td>3</td></tr>
+          <tr><th scope="row">Requires</th><td>macOS 26 or later, Apple silicon or Intel. Voice capture needs Apple silicon with Apple Intelligence</td></tr>
+          <tr><th scope="row">App size</th><td>About 3.2 MB, native Swift and AppKit</td></tr>
+          <tr><th scope="row">Your data</th><td>Stored on your Mac. No account. 14 days of automatic local backups; JSON export</td></tr>
+          <tr><th scope="row">Updates</th><td>Automatic, inside the app (Sparkle)</td></tr>
+          <tr><th scope="row">Where to get it</th><td>Direct download, notarized by Apple. Not on the Mac App Store</td></tr>
+          <tr><th scope="row">Developer</th><td>Vickio Labs Inc.</td></tr>
+          <tr><th scope="row">Latest version</th><td>2.0, released 30 August 2026</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
 
-<!-- ============ 8 · FOUNDER ============ -->
+<!-- ============ 6 · FOUNDER NOTE ============ -->
 <section class="section founder" id="why">
-  <span class="mono-label reveal"><span class="tick">06</span> — why this exists</span>
-  <p class="founder-quote reveal" data-d="1" style="margin-top:26px;">
-    "i kept writing things down and then closing the app they were in.
-    <b>out of sight, out of mind, every time.</b> so i built one that doesn't close.
-    it's been at the edge of my screen ever since."
+  <span class="mono-label reveal"><span class="tick">05</span> — why we built this</span>
+  <p class="founder-quote reveal" data-d="1" style="margin-top:24px;">
+    "I kept writing tasks down and then closing the app they lived in.
+    <b>Out of sight, out of mind — every single day.</b> So I built a to-do list that never closes.
+    It has lived at the edge of my screen ever since."
   </p>
   <div class="founder-sig reveal" data-d="2">
     <span class="rule"></span>
-    <span style="font-size:13px; color:var(--fg-mute);">the builder of verge · made with one pair of hands</span>
+    <span style="font-size:13.5px; color:var(--fg-dim);">Vickio Labs Inc.</span>
   </div>
 </section>
 
-<!-- ============ 9 · DOWNLOAD ============ -->
+<!-- ============ 7 · DOWNLOAD / OFFER + BUYER FAQ ============ -->
 <section class="section" id="download">
   <div class="dl-card reveal">
     <div class="aurora" aria-hidden="true"></div>
     <div>
-      <span class="mono-label"><span class="tick">07</span> — the last item on this page's list</span>
-      <h2 class="h-section" style="margin-top:18px;">put verge on your <em class="w">Mac.</em></h2>
-      <div class="dl-price"><span class="n">free</span><span class="per">while verge is in early access.</span></div>
-      <p style="font-size:14px; color:var(--fg-mute); margin-bottom:30px;">the whole app, no card, no account. early access runs until <span data-rel="eaEnds">31 December 2026</span>. after that verge is <span data-rel="price">$29</span> once, and never a subscription. <b style="color:var(--fg-dim);">install before then and it stays free for you, permanently.</b></p>
-      <div style="display:flex; flex-wrap:wrap; gap:14px;">
-        <a class="btn btn--primary" id="dlCta" href="https://github.com/synsur/verge-releases/releases/download/v2.0/verge-2.0.dmg" data-rel="dmg" data-cta="download">
-          download for macOS <span class="k">↓ <span data-rel="size">3.2 MB</span></span>
-        </a>
-        <button class="btn btn--ghost" id="emailLinkBtn" hidden>email me the link <span class="k">→</span></button>
+      <span class="mono-label"><span class="tick">06</span> — the last item on this page's list</span>
+      <h2 class="h-section" style="margin-top:16px;">put verge on your <em class="w">Mac.</em></h2>
+
+      <!-- Static text is true on every date; site.js adapts button labels on Jan 1 / Feb 3 -->
+      <div class="dl-price" id="offerPriceRow">
+        <span class="n" id="offerHeadline">$29</span>
+        <span class="per" id="offerSub">once · free early access until <span data-rel="eaEnds">31 December 2026</span></span>
       </div>
+      <p id="offerDesc" style="font-size:14px; color:var(--fg-dim); margin-bottom:28px;">
+        Early access is free until <span data-rel="eaEnds">31 December 2026</span> at 4 pm PT, and anyone who installs before then <b style="color:var(--fg);">keeps verge free permanently.</b>
+        From 1 January 2027, new installs get a 14-day free trial; after that, verge costs <span data-rel="price">$29</span> once, or $19 until 2 February.
+      </p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <a class="btn btn--primary" id="dlCta" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg" data-rel="dmg" data-cta="download">
+          <span id="dlCtaLabel" data-cta-label>Download free for Mac</span> <span class="k">↓ <span data-rel="size">~3.2 MB</span></span>
+        </a>
+        <a class="btn btn--ghost" id="dlBuyCta" href="/buy/" data-buy-surface="download_card" hidden>
+          Buy — $29 once
+        </a>
+      </div>
+
       <div class="trust-row">
+        <span>30-day refund</span><span class="sep">·</span>
+        <span>up to 3 Macs</span><span class="sep">·</span>
         <span data-rel="minos">macOS 26+</span><span class="sep">·</span>
-        <span>notarized by Apple</span><span class="sep">·</span>
-        <!-- post-window: restore "30-day money-back guarantee" -->
-        <span>nothing to cancel</span>
+        <span>notarized by Apple</span>
       </div>
     </div>
+
     <ul class="dl-facts">
-      <li><svg viewBox="0 0 18 18"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>here early? it stays free.</b> everyone who installs during early access keeps verge permanently. nothing to renew, nothing to claim, no account to make.</span></li>
-      <li><svg viewBox="0 0 18 18"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>your data survives everything.</b> daily local snapshots, lossless export, and nothing ever leaves your machine.</span></li>
-      <li><svg viewBox="0 0 18 18"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>updates via Sparkle,</b> signed and instant — no App Store between you and the fix.</span></li>
-      <li><svg viewBox="0 0 18 18"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>didn't click with you?</b> drag it to the trash, no forms, no guilt. export losslessly first and your data comes with you.</span></li>
+      <li><svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>Pay once, never a subscription.</b> One-time license covering up to 3 Macs and all 2.x updates.</span></li>
+      <li><svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>Your data stays on your Mac.</b> Local storage with 14 days of rolling backups and lossless JSON export anytime.</span></li>
+      <li><svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>30-day no-questions refund.</b> Doesn't stick? Email support within 30 days for a full refund.</span></li>
+      <li><svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>Signed Sparkle updates.</b> Direct Apple-notarized download with fast in-app updates.</span></li>
     </ul>
   </div>
 
-  <div class="faq">
-    <details>
-      <summary>does it work with full-screen apps and multiple displays? <span class="pm">+</span></summary>
-      <div class="a">yes. the panel joins every Space, so it's there in full-screen apps too. on multiple displays, you pick verge's home screen — and a cursor on another display never wakes it by accident.</div>
-    </details>
-    <details>
-      <summary>will it slow down my Mac? <span class="pm">+</span></summary>
-      <div class="a">verge is a <span data-rel="size">3.2 MB</span> native Swift app designed to be always-running: near-zero idle CPU, no web engine, no background sync churn. it's built to be forgotten until you need it.</div>
-    </details>
-    <details>
-      <summary>what happens when early access ends? <span class="pm">+</span></summary>
-      <div class="a">nothing, if you're already here. <b>everyone who installs during early access keeps verge free permanently.</b> no account to make, nothing to renew, nothing to claim. after <span data-rel="eaEnds">31 December 2026</span>, new installs get 30 days free and then verge is <span data-rel="price">$29</span> once. either way <b>your data stays exactly where it is</b>, and there's a full lossless export if you'd rather walk away.</div>
-    </details>
-    <details>
-      <summary>moved to a new Mac? <span class="pm">+</span></summary>
-      <div class="a">your early-access copy travels with Migration Assistant, along with everything else. if it somehow doesn't, <a href="mailto:support@ontheverge.app" style="color:var(--purple-hi); text-decoration:underline; text-underline-offset:3px;">email me</a> and i'll sort it out — no proof, no forms.</div>
-    </details>
-    <details>
-      <summary>where does my data live? <span class="pm">+</span></summary>
-      <div class="a">on your Mac, in a local database with 14 days of rolling automatic backups. no account, no server, no telemetry. there is a full lossless JSON export and re-import whenever you want it.</div>
-    </details>
-    <details>
-      <summary>why isn't it on the App Store? <span class="pm">+</span></summary>
-      <div class="a">verge uses system-level hotkeys and an always-on edge panel that the App Store sandbox doesn't allow. direct distribution keeps the app fully capable — and it's still signed and notarized by Apple.</div>
-    </details>
-    <details>
-      <summary>does dictation send my voice anywhere? <span class="pm">+</span></summary>
-      <div class="a">no. speech recognition and the AI parsing both run on-device via Apple's frameworks. your voice never leaves your Mac.</div>
-    </details>
+  <!-- ============ BUYER & AI-SEARCH FAQ (10 live answers, synced 1:1 with FAQPage JSON-LD) ============ -->
+  <div class="faq-section" id="faq">
+    <h2 class="faq-heading">frequently asked questions.</h2>
+    <div class="faq">
+      <details open data-faq="what_is_verge">
+        <summary>What is verge? <span class="pm">+</span></summary>
+        <div class="a">verge is a to-do list app for Mac that stays on screen. It rests as a slim line at the edge of your display, above your other windows, and opens when you move the pointer to it. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account.</div>
+      </details>
+
+      <details open data-faq="cost">
+        <summary>How much does verge cost? <span class="pm">+</span></summary>
+        <div class="a">verge costs $29 once, with no subscription. From 1 January to 2 February 2027 the launch price is $19. Every license covers 3 Macs and includes a 30-day refund. Early access is free until 31 December 2026 at 4 pm PT, and anyone who installs before then keeps verge free permanently.</div>
+      </details>
+
+      <details open data-faq="early_access">
+        <summary>I installed verge before 31 December 2026. Do I have to pay? <span class="pm">+</span></summary>
+        <div class="a">You keep verge free permanently. Anyone who installs and opens verge before 31 December 2026 at 4 pm PT (midnight UTC) never pays: no card, no account, nothing to renew. If a clean reinstall of macOS removes your free access, email <a href="mailto:support@ontheverge.app">support@ontheverge.app</a> and we'll send a free license key.</div>
+      </details>
+
+      <details data-faq="free_trial">
+        <summary>Is there a free trial? <span class="pm">+</span></summary>
+        <div class="a">Yes, from 1 January 2027. New installs get 14 days free, with no card and no account; the trial starts automatically on first launch. When it ends, your tasks stay readable but editing needs a license ($29 once). Anyone who installed before 31 December 2026 at 4 pm PT never needs one.</div>
+      </details>
+
+      <details data-faq="competitors">
+        <summary>How is verge different from Things 3, Apple Reminders and Todoist? <span class="pm">+</span></summary>
+        <div class="a">They're apps you open; verge stays on screen. Things 3 ($49.99 on Mac) and Todoist (Pro $60 a year) live in windows you switch to, and Apple Reminders' desktop widgets sit behind your open windows. verge rests as a line at the screen edge above your apps, costs $29 once and needs no account. It has no iPhone app.</div>
+      </details>
+
+      <details data-faq="iphone">
+        <summary>Does verge have an iPhone app? <span class="pm">+</span></summary>
+        <div class="a">No. verge is a Mac app, and your tasks are stored on your Mac. If you need your list on your iPhone too, Apple Reminders is free and syncs through iCloud; showing your Reminders lists inside verge is planned for verge 2.2. Until then, verge suits lists you work through at your desk.</div>
+      </details>
+
+      <details data-faq="data_storage">
+        <summary>Where is my data stored? <span class="pm">+</span></summary>
+        <div class="a">On your Mac. verge has no account and no servers: tasks live in a local database, with 14 days of automatic backups and a JSON export. The app sends no analytics. It goes online only to check for updates and, if you buy, to activate or check your license.</div>
+      </details>
+
+      <details data-faq="app_store">
+        <summary>Is verge on the Mac App Store? <span class="pm">+</span></summary>
+        <div class="a">No. verge is sold directly by its developer, Vickio Labs Inc.: you download a disk image notarized by Apple, updates arrive inside the app, and Polar handles checkout, tax and refunds. You don't need an Apple Account to buy, and one license covers 3 Macs.</div>
+      </details>
+
+      <details data-faq="macos_support">
+        <summary>Which Macs does verge run on? <span class="pm">+</span></summary>
+        <div class="a">Any Mac with macOS 26 or later, Apple silicon or Intel: verge is a universal app. Voice capture, where you speak your tasks and verge turns them into a list, needs an Apple silicon Mac with Apple Intelligence turned on. Typing and every other feature work on every supported Mac.</div>
+      </details>
+
+      <details data-faq="adhd">
+        <summary>Is verge good for ADHD? <span class="pm">+</span></summary>
+        <div class="a">verge isn't built as an ADHD tool and makes no health claims. It solves one specific problem: tasks you can't see get forgotten. verge keeps your list on screen while you work, so there's no app to remember to open and nothing hidden behind other windows.</div>
+      </details>
+    </div>
+    <p class="page-updated">Updated 13 December 2026 · verge 2.0</p>
   </div>
 </section>
+</main>
 
 <!-- ============ FOOTER ============ -->
 <footer>
@@ -1190,101 +1340,62 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     </div>
     <div class="foot-cols">
       <div class="col">
-        <a href="#line">the line</a>
-        <a href="#dictation">dictation</a>
-        <a href="#current">the current</a>
+        <a href="#line">at rest</a>
+        <a href="#dictation">capture</a>
+        <a href="#craft">craft</a>
+        <a href="#faq">faq</a>
         <a href="#download">download</a>
       </div>
       <div class="col">
+        <a href="mailto:support@ontheverge.app" data-rel="portal" data-portal-hide-unset hidden>lost your key?</a>
+        <a href="/privacy.html">privacy</a>
+        <a href="/terms.html">terms</a>
         <a href="mailto:support@ontheverge.app">support@ontheverge.app</a>
-        <a href="https://buy.ontheverge.app/checkout/buy/07d2b774-678d-478d-8372-a992b4106b56">activate a license</a>
       </div>
     </div>
     <div class="foot-legal">
-      <span>© <span id="year">2026</span> komal labs · ontheverge.app</span>
+      <span>© <span id="year">2026</span> Vickio Labs Inc. · ontheverge.app</span>
       <span>made for macOS · not affiliated with Apple</span>
     </div>
   </div>
 </footer>
 
-<!-- ============ EMAIL-LINK SHEET ============ -->
-<dialog id="linkSheet">
-  <button class="close" id="sheetClose" aria-label="close">✕</button>
-  <h3>verge is a Mac app.</h3>
-  <p>you're not on a Mac right now. send yourself the download link and grab it when you're back at your desk.</p>
+<!-- ============ PHONE / NON-MAC HANDOFF SHEET ============ -->
+<dialog id="linkSheet" aria-labelledby="linkSheetTitle">
+  <button type="button" class="close" id="sheetClose" aria-label="close">✕</button>
+  <h3 id="linkSheetTitle">verge is a mac app.</h3>
+  <p>You're not on a Mac right now. Send yourself the link so you can grab verge when you're back at your desk.</p>
   <div class="row">
-    <button class="btn btn--primary" id="sheetShare" style="justify-content:center;" hidden>send it to my Mac</button>
-    <a class="btn btn--primary" id="sheetMail" href="#" style="justify-content:center;">email me the link</a>
-    <button class="btn btn--ghost" id="sheetCopy" style="justify-content:center;">copy link</button>
+    <button type="button" class="btn btn--primary" id="sheetShare" style="justify-content:center;" hidden>Send to my Mac</button>
+    <a class="btn btn--primary" id="sheetMail" href="#" style="justify-content:center;">Email me the link</a>
+    <button type="button" class="btn btn--ghost" id="sheetCopy" style="justify-content:center;">Copy link</button>
   </div>
 </dialog>
 
+<script src="/js/site.js"></script>
 <script>
-/* =========================================================
-   verge — the site is the product
-   ========================================================= */
 (function(){
 'use strict';
 
-const REL          = window.VERGE_RELEASE;
-const DMG_URL      = REL.dmgURL;
-const SITE_URL     = 'https://ontheverge.app/';
 const REDUCED      = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE_POINTER = window.matchMedia('(pointer: fine)').matches;
-const IS_MAC       = /Mac/.test(navigator.platform || '') && !('ontouchend' in document);
 
 const $  = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-/* ---------- release constants → DOM ----------
-   Markup carries correct values inline (no-JS fallback); this re-stamps
-   them from window.VERGE_RELEASE so a version bump is a one-line edit. */
-(function stampRelease(){
-  if (!REL.preLaunch) $$('[data-rel="dmg"]').forEach(a => { a.href = DMG_URL; });
-  $$('[data-rel="minos"]').forEach(el => { el.textContent = REL.minOS; });
-  $$('[data-rel="size"]') .forEach(el => { el.textContent = REL.dmgSize; });
-  $$('[data-rel="shipDate"]').forEach(el => { el.textContent = REL.shipDate; });
-  $$('[data-rel="badge"]').forEach(el => {
-    el.textContent = REL.preLaunch ? REL.version + ' · ' + REL.shipDateShort
-                                   : 'v' + REL.version + ' live';
-  });
-  $$('[data-rel="price"]') .forEach(el => { el.textContent = REL.price; });
-  $$('[data-rel="eaEnds"]').forEach(el => { el.textContent = REL.earlyAccessEnds; });
-
-  /* the JSON-LD in <head> stays static for crawlers that don't run JS —
-     warn loudly if it ever drifts away from the constants above */
-  try {
-    const ld  = JSON.parse($('script[type="application/ld+json"]').textContent);
-    const app = (ld['@graph'] || []).find(n => n['@type'] === 'SoftwareApplication');
-    const dmgDrifted = REL.preLaunch ? !!app.downloadUrl : app.downloadUrl !== DMG_URL;
-    if (app && (app.softwareVersion !== REL.version ||
-                app.operatingSystem !== REL.minOS   || dmgDrifted)) {
-      console.warn('[verge] JSON-LD is out of sync with VERGE_RELEASE — update the <head> block.',
-        { jsonLd:  { version: app.softwareVersion, minOS: app.operatingSystem, dmg: app.downloadUrl },
-          release: { version: REL.version,         minOS: REL.minOS,           dmg: DMG_URL } });
-    }
-  } catch(_){ /* non-fatal */ }
-})();
-
-/* ---------- reveal on scroll ---------- */
+/* ---------- Reveal on scroll (below fold only) ---------- */
 const revealIO = new IntersectionObserver((es) => {
   es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); revealIO.unobserve(e.target); } });
-}, { threshold: 0.14 });
+}, { threshold: 0.12 });
 $$('.reveal').forEach(el => revealIO.observe(el));
 
-/* ---------- footer mark draw-in ---------- */
 const markIO = new IntersectionObserver((es) => {
   es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); markIO.unobserve(e.target); } });
 }, { threshold: 0.6 });
-markIO.observe($('#footMark'));
+if ($('#footMark')) markIO.observe($('#footMark'));
 
-/* =========================================================
-   AUDIO — ported from SoundService.swift
-   capture: droplet chirp 520→980 Hz, 85 ms
-   complete: 220 Hz + fifth + octave partials, 190 ms
-   consecutive completes < 8 s apart climb whole tones (cap 5)
-   ========================================================= */
+/* ---------- Synthesized audio (ported from SoundService.swift) ---------- */
 let actx = null, soundOn = false, comboStep = 0, lastComplete = 0;
 function audio(){ if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; }
 function tone(ctx, freq, freqEnd, dur, amp, type, when){
@@ -1306,36 +1417,34 @@ function playComplete(){
   const ctx = audio(), t = ctx.currentTime, now = performance.now();
   comboStep = (now - lastComplete < 8000) ? Math.min(comboStep + 1, 5) : 0;
   lastComplete = now;
-  const m = Math.pow(2, (2 * comboStep) / 12);       /* whole-tone climb */
+  const m = Math.pow(2, (2 * comboStep) / 12);
   tone(ctx, 220 * m, null, 0.19, 0.15, 'sine', t);
-  tone(ctx, 330 * m, null, 0.19, 0.07, 'sine', t);   /* fifth  */
-  tone(ctx, 440 * m, null, 0.16, 0.045,'sine', t);   /* octave */
+  tone(ctx, 330 * m, null, 0.19, 0.07, 'sine', t);
+  tone(ctx, 440 * m, null, 0.16, 0.045,'sine', t);
 }
-$('#sndCapture').addEventListener('click', () => { soundOn = true; playCapture(); });
-$('#sndComplete').addEventListener('click', () => { soundOn = true; playComplete(); });
+$('#sndCapture')?.addEventListener('click', () => { soundOn = true; playCapture(); });
+$('#sndComplete')?.addEventListener('click', () => { soundOn = true; playComplete(); });
 
-/* =========================================================
-   THE LIVE EDGE
-   ========================================================= */
-const edge     = $('#edge');
-const sliver   = $('#edgeSliver');
-const fill     = $('#edgeFill');
-const panel    = $('#edgePanel');
-const rows     = $$('.ep-row');
+/* ---------- THE LIVE EDGE (desktop only) ---------- */
+const edge   = $('#edge');
+const sliver = $('#edgeSliver');
+const fill   = $('#edgeFill');
+const panel  = $('#edgePanel');
+const rows   = $$('.ep-row');
 rows.forEach(r => { const t = $('.ep-title', r); t.innerHTML = '<i>' + t.textContent + '</i>'; });
-const SECTIONS = ['hero','line','dictation','current','rhythm','craft','download'];
+const SECTIONS = ['hero','line','dictation','rhythm','craft','download'];
 const secEls   = SECTIONS.map(id => document.getElementById(id));
 const doneSet  = new Set();
 let pinned = false, retreatTimer = null, peeksUsed = 0;
 const DESKTOP_EDGE = window.matchMedia('(min-width: 881px)');
 
-/* ticks — one per section, laid out along the sliver */
 const ticks = [];
 function layoutTicks(){
   ticks.forEach(t => t.remove()); ticks.length = 0;
   if (!DESKTOP_EDGE.matches) return;
   const docH = document.documentElement.scrollHeight - innerHeight;
   secEls.forEach((el, i) => {
+    if (!el) return;
     const t = document.createElement('div');
     t.className = 'edge-tick' + (doneSet.has(SECTIONS[i]) ? ' done' : '');
     t.style.top = clamp((el.offsetTop / Math.max(docH, 1)) * 100, 1.5, 97) + '%';
@@ -1343,7 +1452,6 @@ function layoutTicks(){
   });
 }
 
-/* wake / retreat */
 function wake(){ clearTimeout(retreatTimer); edge.classList.add('out'); }
 function retreat(delay){
   clearTimeout(retreatTimer);
@@ -1361,32 +1469,31 @@ if (FINE_POINTER){
     });
   }, { passive: true });
 }
-sliver.addEventListener('click', () => { pinned = !edge.classList.contains('out'); pinned ? wake() : retreat(0); });
+sliver.addEventListener('click', () => {
+  if (!DESKTOP_EDGE.matches) return;
+  pinned = !edge.classList.contains('out');
+  pinned ? wake() : retreat(0);
+});
 panel.addEventListener('mouseleave', () => { if (!pinned) retreat(); });
 
-/* peek choreography — the panel teaches its own wake, twice max */
 function peek(){
   if (peeksUsed >= 2 || edge.classList.contains('out') || !DESKTOP_EDGE.matches || REDUCED) return;
   peeksUsed++; wake(); retreat(1500);
 }
-
-/* row click → sail to section */
 rows.forEach(row => row.addEventListener('click', () => {
   document.getElementById(row.dataset.target)?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
 }));
 
-/* completion — flash purple, settle grey (the app's own reward curve) */
 function completeSection(id){
   if (doneSet.has(id) || id === 'download') return;
   doneSet.add(id);
-  const row = rows.find ? null : null;
-  const r = rows[SECTIONS.indexOf(id)];
+  const idx = SECTIONS.indexOf(id);
+  const r = rows[idx];
   if (r){
     r.classList.add('flash');
     setTimeout(() => { r.classList.remove('flash'); r.classList.add('done'); }, 850);
   }
-  const t = ticks[SECTIONS.indexOf(id)];
-  if (t) t.classList.add('done');
+  if (ticks[idx]) ticks[idx].classList.add('done');
   if (soundOn) playComplete();
   peek();
 }
@@ -1394,15 +1501,24 @@ function completeDownload(){
   if (doneSet.has('download')) return;
   doneSet.add('download');
   const r = $('#epDownloadRow');
-  r.classList.remove('urgent');
-  r.classList.add('flash');
-  setTimeout(() => { r.classList.remove('flash'); r.classList.add('done'); }, 850);
+  if (r){
+    r.classList.remove('urgent');
+    r.classList.add('flash');
+    setTimeout(() => { r.classList.remove('flash'); r.classList.add('done'); }, 850);
+  }
   ticks[SECTIONS.indexOf('download')]?.classList.add('done');
   edge.classList.remove('breathing');
   if (soundOn) playComplete();
 }
 
-/* scroll: progress fill + scrollspy */
+/* Hook called by /js/site.js on confirmed Mac download click */
+const installDrawer = $('#installDrawer');
+window.__vergeOnMacDownload = function(){
+  completeDownload();
+  if (installDrawer) installDrawer.hidden = false;
+};
+$('#closeInstallDrawer')?.addEventListener('click', () => { if (installDrawer) installDrawer.hidden = true; });
+
 let sRaf = 0;
 function onScroll(){
   if (sRaf) return;
@@ -1412,18 +1528,7 @@ function onScroll(){
     fill.style.height = (clamp(scrollY / Math.max(docH, 1), 0, 1) * 100) + '%';
     const probe = scrollY + innerHeight * 0.42;
     secEls.forEach((el, i) => {
-      // Pre-launch the last P1 can't be completed by a download click, so
-      // reaching the section is what checks it off — the page's own list still
-      // resolves rather than ending on a permanently urgent row.
-      if (SECTIONS[i] === 'download'){
-        /* 0.35, not the 0.78 the other sections use: this is the last section
-           on the page, so a late threshold is only just reachable at the very
-           bottom on a tall viewport and not at all on a short one — leaving
-           the final P1 permanently urgent on the page whose whole trick is
-           that its list completes as you read. */
-        if (REL.preLaunch && probe > el.offsetTop + el.offsetHeight * 0.35) completeDownload();
-        return;
-      }
+      if (!el || SECTIONS[i] === 'download') return;
       if (probe > el.offsetTop + el.offsetHeight * 0.78) completeSection(SECTIONS[i]);
     });
   });
@@ -1432,13 +1537,9 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', () => { layoutTicks(); onScroll(); });
 addEventListener('load',   () => { layoutTicks(); onScroll(); });
 layoutTicks();
-
-/* the last open P1 keeps the line breathing — honest urgency */
 if (!REDUCED) edge.classList.add('breathing');
 
-/* =========================================================
-   DICTATION — the scripted loop
-   ========================================================= */
+/* ---------- DICTATION LOOP ---------- */
 const dictKey  = $('#dictKey'),  dictPill = $('#dictPill'),
       dictTxt  = $('#dictTxt'),  dictStat = $('#dictStat'),
       dictBars = $$('#dictBars span'), dictToast = $('#dictToast'),
@@ -1458,8 +1559,6 @@ function barsLive(on){
   }
 }
 function dictReset(){
-  /* deliberately leaves filed cards + toast up — the stage is never empty
-     between loops; a new session (key held) clears them instead */
   dictKey.classList.remove('held');
   dictPill.classList.remove('on');
   dictStat.textContent = '';
@@ -1479,7 +1578,6 @@ async function dictLoop(){
     dictPill.classList.add('on');
     dictTxt.innerHTML = '<span class="cur">listening…</span>';
     barsLive(true);
-    /* stream the transcript, sliding window */
     const words = SPOKEN.split(' ');
     let text = '';
     for (const w of words){
@@ -1490,14 +1588,12 @@ async function dictLoop(){
       await sleep(115 + Math.random() * 70);
     }
     if (!dictInView) break;
-    /* release */
     dictKey.classList.remove('held');
     barsLive(false);
     dictStat.textContent = 'sorting…';
     await sleep(780); if (!dictInView) break;
     dictPill.classList.remove('on');
     dictStat.textContent = '';
-    /* file the items */
     for (let i = 0; i < filedCards.length; i++){
       const c = filedCards[i];
       c.classList.add('on','glow');
@@ -1512,7 +1608,6 @@ async function dictLoop(){
   if (!dictInView) dictStaticState();
 }
 function dictStaticState(){
-  /* resting frame between runs: everything filed */
   dictReset();
   filedCards.forEach(c => c.classList.add('on'));
   dictToast.classList.add('on');
@@ -1521,194 +1616,11 @@ if (REDUCED){
   dictStaticState();
 } else {
   const dictIO = new IntersectionObserver((es) => {
-    es.forEach(e => {
-      dictInView = e.isIntersecting;
-      if (dictInView) dictLoop();
-    });
+    es.forEach(e => { dictInView = e.isIntersecting; if (dictInView) dictLoop(); });
   }, { threshold: 0.35 });
   dictIO.observe($('#dictation'));
   document.addEventListener('visibilitychange', () => { if (!document.hidden && dictInView) dictLoop(); });
 }
-
-/* =========================================================
-   THE CURRENT — canvas mote field
-   ========================================================= */
-const cvs = $('#currentCanvas'), cx = cvs.getContext('2d');
-let motes = [], curRunning = false, curInView = false, sparks = [];
-const MOTE_COLORS = [
-  { c: '244,243,250', w: 0.62 },   /* open task  */
-  { c: '94,211,192',  w: 0.24 },   /* project    */
-  { c: '111,180,255', w: 0.14 }    /* dated      */
-];
-function pickColor(){
-  const r = Math.random(); let acc = 0;
-  for (const m of MOTE_COLORS){ acc += m.w; if (r < acc) return m.c; }
-  return MOTE_COLORS[0].c;
-}
-function sizeCanvas(){
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  const r = cvs.getBoundingClientRect();
-  cvs.width = r.width * dpr; cvs.height = r.height * dpr;
-  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return r;
-}
-function seedMotes(){
-  const r = cvs.getBoundingClientRect();
-  motes = [];
-  for (let i = 0; i < 26; i++){
-    motes.push({
-      x: Math.random() * r.width * 0.86,
-      y: 20 + Math.random() * (r.height - 40),
-      vx: 0.06 + Math.random() * 0.1,
-      vy: (Math.random() - 0.5) * 0.08,
-      rad: 1.4 + Math.random() * 1.8,
-      col: pickColor(),
-      warm: false, phase: Math.random() * Math.PI * 2
-    });
-  }
-  /* two overdue, pressing the edge */
-  for (let i = 0; i < 2; i++){
-    motes.push({
-      x: r.width - 14 - Math.random() * 10,
-      y: 60 + Math.random() * (r.height - 120),
-      vx: 0, vy: (Math.random() - 0.5) * 0.04,
-      rad: 2.4, col: '255,159,110', warm: true, phase: Math.random() * Math.PI * 2
-    });
-  }
-}
-function drawCurrent(t){
-  const r = cvs.getBoundingClientRect();
-  cx.clearRect(0, 0, r.width, r.height);
-  /* the edge they drift toward */
-  const eg = cx.createLinearGradient(r.width - 60, 0, r.width, 0);
-  eg.addColorStop(0, 'rgba(135,112,255,0)');
-  eg.addColorStop(1, 'rgba(135,112,255,0.13)');
-  cx.fillStyle = eg; cx.fillRect(r.width - 60, 0, 60, r.height);
-  for (const m of motes){
-    if (!REDUCED){
-      m.x += m.vx; m.y += m.vy + Math.sin(t / 2400 + m.phase) * 0.05;
-      if (m.x > r.width - 8 && !m.warm) m.x = -6;
-      if (m.y < 12 || m.y > r.height - 12) m.vy *= -1;
-    }
-    const pulse = m.warm ? (0.6 + 0.4 * Math.sin(t / 700 + m.phase)) : 1;
-    const alpha = m.warm ? 0.9 * pulse : 0.28 + (m.x / r.width) * 0.5;
-    if (m.warm){
-      const g = cx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 26);
-      g.addColorStop(0, 'rgba(255,138,92,' + (0.28 * pulse) + ')');
-      g.addColorStop(1, 'rgba(255,138,92,0)');
-      cx.fillStyle = g; cx.beginPath(); cx.arc(m.x, m.y, 26, 0, 7); cx.fill();
-    }
-    cx.fillStyle = 'rgba(' + m.col + ',' + alpha + ')';
-    cx.beginPath(); cx.arc(m.x, m.y, m.rad, 0, 7); cx.fill();
-  }
-  /* completion sparks */
-  sparks = sparks.filter(s => s.a > 0.02);
-  for (const s of sparks){
-    s.r += 1.6; s.a *= 0.92;
-    cx.strokeStyle = 'rgba(166,151,255,' + s.a + ')';
-    cx.lineWidth = 1.4;
-    cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.stroke();
-  }
-}
-function curLoop(t){
-  if (!curInView || document.hidden){ curRunning = false; return; }
-  drawCurrent(t || 0);
-  if (REDUCED && sparks.length === 0){ curRunning = false; return; }
-  requestAnimationFrame(curLoop);
-}
-function startCurrent(){
-  if (curRunning) return;
-  curRunning = true; requestAnimationFrame(curLoop);
-}
-const curIO = new IntersectionObserver((es) => {
-  es.forEach(e => { curInView = e.isIntersecting; if (curInView) startCurrent(); });
-}, { threshold: 0.25 });
-sizeCanvas(); seedMotes(); drawCurrent(0);
-curIO.observe($('#current .current-stage'));
-addEventListener('resize', () => { sizeCanvas(); seedMotes(); drawCurrent(0); });
-cvs.addEventListener('click', (e) => {
-  const r = cvs.getBoundingClientRect();
-  const x = e.clientX - r.left, y = e.clientY - r.top;
-  let best = null, bd = 1e9;
-  motes.forEach((m, i) => {
-    const d = (m.x - x) ** 2 + (m.y - y) ** 2;
-    if (d < bd){ bd = d; best = i; }
-  });
-  if (best != null){
-    const m = motes[best];
-    sparks.push({ x: m.x, y: m.y, r: 2, a: 0.85 });
-    motes.splice(best, 1);
-    if (soundOn) playComplete();
-    startCurrent();
-    setTimeout(() => { if (motes.length < 24) { const rr = cvs.getBoundingClientRect(); motes.push({ x: -6, y: 20 + Math.random() * (rr.height - 40), vx: 0.07 + Math.random() * 0.1, vy: (Math.random() - 0.5) * 0.08, rad: 1.4 + Math.random() * 1.8, col: pickColor(), warm: false, phase: Math.random() * 6 }); } }, 2600);
-  }
-});
-
-/* =========================================================
-   CTA / FUNNEL — Mac gets the DMG, everyone else gets the link
-   ========================================================= */
-const sheet = $('#linkSheet');
-function track(name, params){
-  try { if (window.gtag) gtag('event', name, params || {}); } catch (_) {}
-  try { if (window.rdt)  rdt('track', 'Custom', { customEventName: name }); } catch (_) {}
-}
-/* Pre-launch there is no DMG and no link worth mailing to a Mac, so the whole
-   funnel — download tracking, the non-Mac sheet, the share/copy actions —
-   stays unwired rather than firing events for a file that doesn't exist. */
-if (!REL.preLaunch){
-$$('a[data-cta]').forEach(a => a.addEventListener('click', (e) => {
-  if (a.dataset.cta === 'masthead') return;                    /* anchor only */
-  if (!IS_MAC){
-    e.preventDefault();
-    track('email_link_open', { placement: a.dataset.cta });
-    sheet.showModal();
-    return;
-  }
-  track('download_click', { placement: a.dataset.cta });
-  completeDownload();
-}));
-if (!IS_MAC){
-  const btn = $('#emailLinkBtn');
-  btn.hidden = false;
-  btn.addEventListener('click', () => { track('email_link_open', { placement: 'button' }); sheet.showModal(); });
-}
-$('#sheetMail').href = 'mailto:?subject=' + encodeURIComponent('verge — for your Mac') +
-  '&body=' + encodeURIComponent('grab verge when you\'re back at your desk:\n\n' + SITE_URL + '\n\ndirect download:\n' + DMG_URL);
-$('#sheetMail').addEventListener('click', () => track('email_link_send', {}));
-
-/* Phones have a native share sheet — AirDrop / Messages / Notes get the link
-   onto the Mac far better than a mailto round-trip, and it needs no backend.
-   Where it exists it becomes the primary action and mail steps down to ghost. */
-if (navigator.share){
-  const share = $('#sheetShare');
-  share.hidden = false;
-  $('#sheetMail').classList.replace('btn--primary', 'btn--ghost');
-  share.addEventListener('click', async () => {
-    try {
-      await navigator.share({
-        title: 'verge',
-        text:  'grab verge when you\'re back at your desk',
-        url:   SITE_URL
-      });
-      track('email_link_share', {});
-    } catch (_) { /* dismissed — not an error */ }
-  });
-}
-$('#sheetCopy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(SITE_URL); $('#sheetCopy').textContent = 'copied ✓'; } catch (_) {}
-  track('email_link_copy', {});
-});
-$('#sheetClose').addEventListener('click', () => sheet.close());
-sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
-}
-
-/* the canvas listens for click, which fires on tap — only the word is wrong */
-if (window.matchMedia('(hover: none), (pointer: coarse)').matches){
-  const hint = $('#currentHint');
-  if (hint) hint.textContent = 'tap anywhere to finish one';
-}
-
-$('#year').textContent = new Date().getFullYear();
 })();
 </script>
 </body>

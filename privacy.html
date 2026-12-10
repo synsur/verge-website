@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Privacy Policy for verge and ontheverge.app by Vickio Labs Inc. Local-only Mac storage, zero app analytics, cookieless website stats, Polar checkout." />
+<title>Privacy Policy — verge</title>
+<link rel="canonical" href="https://ontheverge.app/privacy.html" />
+<meta property="og:type"         content="website" />
+<meta property="og:site_name"    content="verge" />
+<meta property="og:url"          content="https://ontheverge.app/privacy.html" />
+<meta property="og:title"        content="Privacy Policy — verge" />
+<meta property="og:description"  content="Privacy Policy for verge and ontheverge.app by Vickio Labs Inc. Local-only Mac storage, zero app analytics, cookieless website stats." />
+<meta property="og:image"        content="https://ontheverge.app/og-v2.png" />
+<meta property="og:image:width"  content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt"    content="verge — always-visible to-do list for Mac" />
+<meta name="twitter:card"        content="summary_large_image" />
+<link rel="icon" href="/favicons/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" />
+<meta name="theme-color" content="#080610" />
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-latin.woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts.css" />
+<!-- Plausible: replace src with dashboard pa-XXXX.js snippet when created -->
+<script defer data-domain="ontheverge.app" src="https://plausible.io/js/script.tagged-events.js"></script>
+<script>window.plausible = window.plausible || function(){ (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
+<script src="/js/release.js"></script>
+<style>
+  :root{
+    --bg:#080610; --bg-2:#0D0A18; --fg:#F4F3FA;
+    --fg-dim:rgba(244,243,250,0.72); --fg-mute:rgba(244,243,250,0.54);
+    --rule:rgba(244,243,250,0.08); --purple:#8770FF; --purple-hi:#A697FF;
+    --sans:'Hanken Grotesk','Hanken Fallback',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'JetBrains Mono','JetBrains Fallback',ui-monospace,'SF Mono',monospace;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:var(--bg); color:var(--fg); font-family:var(--sans); line-height:1.7; -webkit-font-smoothing:antialiased; }
+  a{ color:var(--purple-hi); text-decoration:underline; text-underline-offset:3px; }
+  header{ border-bottom:1px solid var(--rule); padding:18px 24px; }
+  .nav{ max-width:760px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; }
+  .brand{ display:flex; align-items:center; gap:9px; color:var(--fg); text-decoration:none; font-weight:800; font-size:16px; letter-spacing:-0.03em; }
+  .brand svg{ width:18px; height:18px; }
+  main{ max-width:760px; margin:0 auto; padding:64px 24px 96px; }
+  .kicker{ font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--fg-mute); margin-bottom:14px; }
+  h1{ font-size:clamp(32px,5vw,46px); font-weight:800; letter-spacing:-0.038em; line-height:1.05; margin-bottom:14px; text-transform:lowercase; }
+  .updated{ font-family:var(--mono); font-size:11px; color:var(--fg-mute); margin-bottom:40px; }
+  h2{ font-size:19px; font-weight:700; letter-spacing:-0.02em; margin:34px 0 10px; color:var(--fg); }
+  p,li{ font-size:15px; color:var(--fg-dim); margin-bottom:12px; }
+  ul{ padding-left:20px; margin-bottom:14px; }
+  code{ font-family:var(--mono); font-size:13px; color:var(--purple-hi); }
+  .summary{ background:var(--bg-2); border:1px solid var(--rule); border-radius:14px; padding:22px 24px; margin-bottom:32px; }
+  .summary b{ color:var(--fg); }
+  footer{ border-top:1px solid var(--rule); padding:28px 24px; text-align:center; font-family:var(--mono); font-size:11px; color:var(--fg-mute); }
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/><path d="M14.4 14.2 L14.4 3.8"/></g></svg>
+      verge
+    </a>
+    <a href="/" style="font-size:13px; text-decoration:none; color:var(--fg-mute);">← back to verge</a>
+  </nav>
+</header>
+
+<main>
+  <div class="kicker">privacy policy</div>
+  <h1>your tasks stay on your mac.</h1>
+  <p class="updated">Last updated: 13 December 2026 · Vickio Labs Inc.</p>
+
+  <div class="summary">
+    <p style="margin:0;"><b>Plain-English summary:</b> The verge macOS app has <b>0 accounts, 0 cloud servers, and 0 network analytics</b>. Your tasks, notes, calendar reads, and voice dictations never leave your Mac. This website uses <b>Plausible</b> (cookieless analytics), self-hosts its own fonts, serves downloads from <b>GitHub Releases</b>, and uses <b>Polar</b> to process payments and license keys.</p>
+  </div>
+
+  <h2>1. The verge macOS app</h2>
+  <ul>
+    <li><b>Local-only storage:</b> Every task, chore, project, and note is stored in a local Core Data database on your Mac with 14 days of automatic local snapshots. You can export everything losslessly as JSON at any time.</li>
+    <li><b>Zero network analytics:</b> verge does not include analytics SDKs, crash reporters that phone home, ad identifiers, or install pings. The app writes a small local-only lifecycle log (<code>telemetry-events.jsonl</code> in Application Support) containing non-PII trial and license state events; it stays on your Mac and is never transmitted.</li>
+    <li><b>On-device voice &amp; parsing:</b> Speech transcription uses Apple's on-device Speech framework and sorting uses on-device Apple Intelligence (or local rules). Audio and transcripts are never sent to Vickio Labs or any third-party AI API.</li>
+    <li><b>Calendar access (optional):</b> If you grant macOS Calendar permission, verge reads your events locally via EventKit to display upcoming meetings in the panel. Calendar data is never uploaded.</li>
+    <li><b>Network connections the app makes:</b>
+      <ul>
+        <li><b>Updates (Sparkle):</b> Checks <code>https://ontheverge.app/appcast.xml</code> for signed macOS app updates.</li>
+        <li><b>Licensing (Polar):</b> Only when you enter a paid license key, verge contacts Polar's public license endpoint (<code>api.polar.sh</code>) with your license key, a device label, and activation ID to activate, validate, or deactivate your seat. Your key is stored locally in macOS Keychain.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>2. This website (ontheverge.app) &amp; downloads</h2>
+  <p>We use <b>Plausible Analytics</b> to measure aggregate website traffic, downloads, and checkout starts. Plausible sets <b>no cookies</b>, stores no personal data, collects no cross-site identifiers, and complies with GDPR, CCPA, and PECR. We do not run Google Analytics, Google Fonts, Facebook/Meta pixels, or Reddit ad pixels on this site.</p>
+  <p>We temporarily keep UTM campaign parameters in your browser's <code>sessionStorage</code> during a single visit so if you click Buy from a landing page, checkout attribution carries through. That storage clears automatically when you close the tab.</p>
+  <p><b>App downloads:</b> Disk image downloads (<code>.dmg</code>) are hosted on <b>GitHub Releases</b> (<code>github.com</code> / <code>release-assets.githubusercontent.com</code>). When you download verge, GitHub receives your IP address and standard HTTP request headers under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's Privacy Statement</a>.</p>
+
+  <h2>3. Payments &amp; license fulfillment (Polar)</h2>
+  <p>Purchases are processed by <b>Polar Software Inc.</b> as Merchant of Record. When you buy a license, Polar collects your email address and payment details to process the order, handle sales tax/VAT, issue your license key, and give you access to the Polar Customer Portal. Vickio Labs never sees or stores your card number. See <a href="https://polar.sh/legal/privacy">Polar's Privacy Policy</a> for details.</p>
+
+  <h2>4. Support emails</h2>
+  <p>If you email <a href="mailto:support@ontheverge.app">support@ontheverge.app</a>, we use your email solely to answer your request, help with a license key, or issue a refund. We never sell or share support emails.</p>
+
+  <h2>5. Contact</h2>
+  <p>Vickio Labs Inc. · <a href="mailto:support@ontheverge.app">support@ontheverge.app</a></p>
+</main>
+
+<footer>
+  © <span id="year">2026</span> Vickio Labs Inc. · <a href="/">verge</a> · <a href="/terms.html">Terms</a>
+</footer>
+<script src="/js/site.js"></script>
+</body>
+</html>

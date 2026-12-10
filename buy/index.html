@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Get verge — checkout</title>
+<link rel="icon" href="/favicons/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" />
+<meta name="theme-color" content="#080610" />
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-latin.woff2" crossorigin />
+<link rel="stylesheet" href="/assets/fonts.css" />
+<!-- Plausible: single canonical emitter of Buy Click. Replace src with dashboard pa-XXXX.js snippet when created. -->
+<script defer data-domain="ontheverge.app" src="https://plausible.io/js/script.tagged-events.js"></script>
+<script>window.plausible = window.plausible || function(){ (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
+<script src="/js/release.js"></script>
+<style>
+  :root{
+    --bg:#080610; --bg-2:#0D0A18; --fg:#F4F3FA; --fg-dim:rgba(244,243,250,0.72);
+    --fg-mute:rgba(244,243,250,0.56); --rule:rgba(244,243,250,0.09);
+    --purple:#8770FF; --purple-hi:#A697FF;
+    --purple-cta:#6B52E0; --purple-cta-hi:#7259E8;
+    --sans:'Hanken Grotesk','Hanken Fallback',-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:'JetBrains Mono','JetBrains Fallback',ui-monospace,'SF Mono',monospace;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ min-height:100%; background:var(--bg); color:var(--fg); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
+  body{ display:grid; place-items:center; padding:24px; }
+  .card{ text-align:center; max-width:440px; width:100%; background:var(--bg-2); border:1px solid var(--rule); border-radius:20px; padding:36px 30px; }
+  svg{ width:28px; height:28px; margin:0 auto 18px; }
+  h1{ font-size:24px; font-weight:800; letter-spacing:-0.03em; margin-bottom:12px; text-transform:lowercase; }
+  p{ font-size:14.5px; color:var(--fg-dim); line-height:1.6; margin-bottom:22px; }
+  a.btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:13px 22px; border-radius:11px;
+    background:var(--purple-cta); color:#fff; font-weight:700; font-size:14.5px;
+    text-decoration:none;
+  }
+  a.btn:hover{ background:var(--purple-cta-hi); }
+  .meta{ margin-top:20px; font-family:var(--mono); font-size:11px; color:var(--fg-mute); }
+  .meta a{ color:var(--purple-hi); text-decoration:underline; }
+  [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <svg viewBox="0 0 18 18" aria-hidden="true">
+      <g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/>
+        <path d="M14.4 14.2 L14.4 3.8"/>
+      </g>
+    </svg>
+
+    <h1 id="buyHeading">verge is free until 31 december.</h1>
+
+    <!-- Shown during free early access (before 2027-01-01T00:00:00Z) so nobody pays while free -->
+    <div id="earlyAccessState">
+      <p>Early access runs until 31 December 2026 at 4 pm PT (midnight UTC), and anyone who installs before then keeps verge free permanently. No checkout needed.</p>
+      <a class="btn" id="eaDownloadBtn" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg">Download free for Mac ↓</a>
+      <p class="meta"><a href="/">Back to ontheverge.app</a> · <a href="mailto:support@ontheverge.app">support@ontheverge.app</a></p>
+    </div>
+
+    <!-- Active from 2027-01-01T00:00:00Z once Polar checkout URL is configured in /js/release.js -->
+    <div id="checkoutState" hidden>
+      <p>Taking you to Polar to complete your one-time verge license. 30-day no-questions refund · up to 3 Macs.</p>
+      <a class="btn" id="checkoutFallback" href="/#download">Continue to checkout →</a>
+      <p class="meta" id="portalMeta"><a href="/">Back to ontheverge.app</a> · <a href="mailto:support@ontheverge.app">support@ontheverge.app</a></p>
+    </div>
+  </main>
+
+<script>
+(function(){
+  'use strict';
+  var REL = window.VERGE_RELEASE || {};
+  var eaState = document.getElementById('earlyAccessState');
+  var coState = document.getElementById('checkoutState');
+  var eaBtn   = document.getElementById('eaDownloadBtn');
+  if (eaBtn && REL.dmgURL) eaBtn.href = REL.dmgURL;
+
+  var launchStart = Date.parse(REL.launchStart || '2027-01-01T00:00:00Z');
+  var isPaidEra   = !isNaN(launchStart) && Date.now() >= launchStart;
+
+  /* Before 1 Jan 2027 (or if Polar checkout URL is not yet wired): stay on the clean holding screen */
+  if (!isPaidEra || !REL.polarCheckoutURL) {
+    if (eaState) eaState.hidden = false;
+    if (coState) coState.hidden = true;
+    return;
+  }
+
+  if (eaState) eaState.hidden = true;
+  if (coState) coState.hidden = false;
+  var heading = document.getElementById('buyHeading');
+  if (heading) heading.textContent = 'opening checkout…';
+
+  if (REL.portalURL) {
+    var pm = document.getElementById('portalMeta');
+    if (pm) pm.innerHTML = 'Need an existing key? <a href="' + REL.portalURL + '">Polar Customer Portal</a>';
+  }
+
+  /* Forward ONLY Polar-documented query parameters (utm_* and reference_id) */
+  var ALLOWED = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'reference_id'];
+  var incoming = new URLSearchParams(window.location.search);
+  var out = new URLSearchParams();
+  ALLOWED.forEach(function(k){
+    var v = incoming.get(k);
+    if (v) out.set(k, v);
+  });
+
+  var target = REL.polarCheckoutURL + (out.toString() ? ('?' + out.toString()) : '');
+  var link = document.getElementById('checkoutFallback');
+  if (link) link.href = target;
+
+  var props = {
+    source:  incoming.get('utm_source')  || 'direct',
+    surface: incoming.get('utm_content') || 'buy_page',
+    term:    incoming.get('utm_term')    || 'web'
+  };
+
+  var redirected = false;
+  function go(){
+    if (redirected) return;
+    redirected = true;
+    window.location.replace(target);
+  }
+
+  /* Queue Buy Click via the Plausible stub; callback fires immediately once sent,
+     with a 600ms safety ceiling if analytics is blocked or slow. */
+  try {
+    window.plausible('Buy Click', { props: props, callback: go });
+    setTimeout(go, 600);
+  } catch (_) {
+    go();
+  }
+})();
+</script>
+</body>
+</html>
