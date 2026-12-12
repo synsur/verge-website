@@ -62,7 +62,7 @@ for f in ALLOWLIST:
 # 2. Banned strings across allowlisted HTML, js/, site.webmanifest, llms.txt
 BANNED_PATTERNS = [
     (r"(^|[^0-9])9\.99",                         "stale '$9.99' price"),
-    (r"googletagmanager\.com|redditstatic\.com", "banned third-party tracker"),
+    (r"googletagmanager\.com|redditstatic\.com|plausible\.io", "banned/retired third-party tracker"),
     (r"fonts\.googleapis\.com|fonts\.gstatic\.com", "external Google Fonts (must self-host)"),
     (r"lemonsqueezy\.com|buy\.ontheverge\.app/checkout", "legacy Lemon Squeezy checkout"),
     (r"TODO\(human\)",                           "unresolved TODO(human)"),

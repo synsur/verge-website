@@ -10,9 +10,8 @@
 <meta name="theme-color" content="#080610" />
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-latin.woff2" crossorigin />
 <link rel="stylesheet" href="/assets/fonts.css" />
-<!-- Plausible: single canonical emitter of Buy Click. Replace src with dashboard pa-XXXX.js snippet when created. -->
-<script defer data-domain="ontheverge.app" src="https://plausible.io/js/script.tagged-events.js"></script>
-<script>window.plausible = window.plausible || function(){ (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
+<!-- Umami Cloud: single canonical emitter of Buy Click -->
+<script defer id="umamiScript" src="https://cloud.umami.is/script.js" data-website-id="959600b8-b03a-47de-9a34-296c4b956fe7"></script>
 <script src="/js/release.js"></script>
 <style>
   :root{
@@ -123,14 +122,29 @@
     window.location.replace(target);
   }
 
-  /* Queue Buy Click via the Plausible stub; callback fires immediately once sent,
-     with a 600ms safety ceiling if analytics is blocked or slow. */
-  try {
-    window.plausible('Buy Click', { props: props, callback: go });
-    setTimeout(go, 600);
-  } catch (_) {
-    go();
+  /* Send Buy Click via Umami once script.js is ready, then redirect immediately when the
+     Promise resolves — with an 800ms safety ceiling if analytics is blocked or slow. */
+  var sent = false;
+  function sendAndGo(){
+    if (sent || redirected) return;
+    if (window.umami && typeof window.umami.track === 'function') {
+      sent = true;
+      try {
+        Promise.resolve(window.umami.track('Buy Click', props)).then(go, go);
+      } catch (_) {
+        go();
+      }
+    }
   }
+
+  var uScript = document.getElementById('umamiScript');
+  if (window.umami && typeof window.umami.track === 'function') {
+    sendAndGo();
+  } else {
+    if (uScript) uScript.addEventListener('load', sendAndGo, { once: true });
+    window.addEventListener('load', sendAndGo, { once: true });
+  }
+  setTimeout(go, 800);
 })();
 </script>
 </body>

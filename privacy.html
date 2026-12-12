@@ -21,9 +21,8 @@
 <meta name="theme-color" content="#080610" />
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-latin.woff2" crossorigin />
 <link rel="stylesheet" href="/assets/fonts.css" />
-<!-- Plausible: replace src with dashboard pa-XXXX.js snippet when created -->
-<script defer data-domain="ontheverge.app" src="https://plausible.io/js/script.tagged-events.js"></script>
-<script>window.plausible = window.plausible || function(){ (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
+<!-- Cookieless, privacy-first analytics (Umami Cloud) -->
+<script defer id="umamiScript" src="https://cloud.umami.is/script.js" data-website-id="959600b8-b03a-47de-9a34-296c4b956fe7"></script>
 <script src="/js/release.js"></script>
 <style>
   :root{
@@ -70,7 +69,7 @@
   <p class="updated">Last updated: 13 December 2026 · Vickio Labs Inc.</p>
 
   <div class="summary">
-    <p style="margin:0;"><b>Plain-English summary:</b> The verge macOS app has <b>0 accounts, 0 cloud servers, and 0 network analytics</b>. Your tasks, notes, calendar reads, and voice dictations never leave your Mac. This website uses <b>Plausible</b> (cookieless analytics), self-hosts its own fonts, serves downloads from <b>GitHub Releases</b>, and uses <b>Polar</b> to process payments and license keys.</p>
+    <p style="margin:0;"><b>Plain-English summary:</b> The verge macOS app has <b>0 accounts, 0 cloud servers, and 0 network analytics</b>. Your tasks, notes, calendar reads, and voice dictations never leave your Mac. This website uses <b>Umami</b> (cookieless analytics), self-hosts its own fonts, serves downloads from <b>GitHub Releases</b>, and uses <b>Polar</b> to process payments and license keys.</p>
   </div>
 
   <h2>1. The verge macOS app</h2>
@@ -88,7 +87,7 @@
   </ul>
 
   <h2>2. This website (ontheverge.app) &amp; downloads</h2>
-  <p>We use <b>Plausible Analytics</b> to measure aggregate website traffic, downloads, and checkout starts. Plausible sets <b>no cookies</b>, stores no personal data, collects no cross-site identifiers, and complies with GDPR, CCPA, and PECR. We do not run Google Analytics, Google Fonts, Facebook/Meta pixels, or Reddit ad pixels on this site.</p>
+  <p>We use <b>Umami Analytics</b> to measure aggregate website traffic, downloads, and checkout starts. Umami sets <b>no cookies</b>, stores no personal data, collects no cross-site identifiers, and complies with GDPR, CCPA, and PECR. We do not run Google Analytics, Google Fonts, Facebook/Meta pixels, or Reddit ad pixels on this site.</p>
   <p>We temporarily keep UTM campaign parameters in your browser's <code>sessionStorage</code> during a single visit so if you click Buy from a landing page, checkout attribution carries through. That storage clears automatically when you close the tab.</p>
   <p><b>App downloads:</b> Disk image downloads (<code>.dmg</code>) are hosted on <b>GitHub Releases</b> (<code>github.com</code> / <code>release-assets.githubusercontent.com</code>). When you download verge, GitHub receives your IP address and standard HTTP request headers under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's Privacy Statement</a>.</p>
 

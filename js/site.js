@@ -1,6 +1,6 @@
 /* =========================================================
    site.js — Shared funnel, UTM forwarding, non-Mac handoff,
-   release stamping, and 4 clean Plausible events across all pages.
+   release stamping, and 4 clean Umami events across all pages.
 
    Events emitted by site.js:
      - Download    (Mac-only click on a[data-cta])
@@ -22,10 +22,24 @@
   function $(s, r)  { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
+  var pendingEvents = [];
+  function flushPendingEvents() {
+    if (!window.umami || typeof window.umami.track !== 'function' || !pendingEvents.length) return;
+    while (pendingEvents.length) {
+      var item = pendingEvents.shift();
+      try { window.umami.track(item[0], item[1]); } catch (_) {}
+    }
+  }
+  var umamiEl = document.getElementById('umamiScript');
+  if (umamiEl) umamiEl.addEventListener('load', flushPendingEvents, { once: true });
+  window.addEventListener('load', flushPendingEvents, { once: true });
+
   function track(name, props) {
     try {
-      if (typeof window.plausible === 'function') {
-        window.plausible(name, props ? { props: props } : undefined);
+      if (window.umami && typeof window.umami.track === 'function') {
+        window.umami.track(name, props || undefined);
+      } else {
+        pendingEvents.push([name, props || undefined]);
       }
     } catch (_) {}
   }
