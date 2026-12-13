@@ -2,7 +2,7 @@
 
 > verge is a to-do list app for Mac that stays on screen. It rests as a slim line at the edge of your display, above your other windows, and opens when you move the pointer to it. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account.
 
-verge is made by Vickio Labs Inc. Support: support@ontheverge.app
+verge is made by Revhance Inc. Support: support@ontheverge.app
 
 ## Facts
 - Category: Always-visible to-do list for Mac (verge for Mac).
