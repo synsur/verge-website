@@ -7,11 +7,11 @@
         <language>en</language>
 
         <!-- ============================================================
-             verge 2.0 — LIVE since 2026-08-30.
+             verge 2.1 — LIVE since 2026-12-13 (Revhance Inc. 4S6845SKX2).
 
              minimumSystemVersion is 26.0 here and MUST stay 14.0 on the 1.x
              items below. That difference is deliberate: Sparkle uses it to
-             withhold 2.0 from anyone on Sonoma or Sequoia, who would otherwise
+             withhold 2.x from anyone on Sonoma or Sequoia, who would otherwise
              be offered an update their Mac cannot run.
 
              edSignature and length were taken from the notarized artifact that
@@ -19,6 +19,20 @@
              same file if the DMG is ever rebuilt, since a rebuild changes the
              bytes and Sparkle will reject a signature that no longer matches.
              ============================================================ -->
+        <item>
+            <title>verge 2.1</title>
+            <pubDate>Sun, 13 Dec 2026 23:15:00 +0000</pubDate>
+            <sparkle:version>6</sparkle:version>
+            <sparkle:shortVersionString>2.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <enclosure
+                url="https://github.com/synsur/verge-releases/releases/download/v2.1/verge-2.1.dmg"
+                sparkle:edSignature="WoyFx8Iq6RhMfv7YeAmoans1ysfaNfKO/W8SLDfqXX2AzKsfUVsZAtyWNfQ9XAL7K+0CN4EYlQvErIfebovpAQ=="
+                length="3436414"
+                type="application/octet-stream"
+            />
+        </item>
+
         <item>
             <title>verge 2.0</title>
             <pubDate>Sun, 30 Aug 2026 00:00:00 +0000</pubDate>

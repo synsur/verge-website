@@ -4,10 +4,10 @@
    and index.html JSON-LD by Scripts/check-price-parity.sh.
    ========================================================= */
 window.VERGE_RELEASE = {
-  version:          '2.0',
-  releaseDate:      '2026-08-30',
+  version:          '2.1',
+  releaseDate:      '2026-12-13',
   minOS:            'macOS 26+',
-  dmgSize:          '~3.2 MB',
+  dmgSize:          '~3.4 MB',
   price:            '$29',
   launchPrice:      '$19',
   launchStart:      '2027-01-01T00:00:00Z',

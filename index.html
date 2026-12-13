@@ -105,14 +105,16 @@
       "applicationCategory": "BusinessApplication",
       "applicationSubCategory": "To-do list",
       "operatingSystem": "macOS 26+",
-      "softwareVersion": "2.0",
+      "softwareVersion": "2.1",
       "softwareRequirements": "macOS 26 or later, Apple silicon or Intel. Voice capture needs Apple silicon with Apple Intelligence.",
-      "fileSize": "3.2 MB",
+      "fileSize": "3.4 MB",
       "downloadUrl": "https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg",
-      "releaseNotes": "https://github.com/synsur/verge-releases/releases/tag/v2.0",
+      "releaseNotes": "https://github.com/synsur/verge-releases/releases/tag/v2.1",
       "featureList": [
-        "Rests as a slim line at the screen edge, above other windows",
+        "Rests as a slim line (or always-visible translucent list) at the screen edge, above open and full-screen apps",
+        "Auto-docks to an unobstructed outer display edge across every Space without stealing focus",
         "Opens when the pointer reaches the line, or with a keyboard shortcut",
+        "Paste-a-List: paste multi-line lists from Microsoft To Do, Notes, or Markdown via ⌃⌥T then ⌘V",
         "Natural-language dates when adding tasks",
         "Voice capture on Apple silicon Macs with Apple Intelligence",
         "14 days of automatic local backups and JSON export",
@@ -197,6 +199,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "They're apps you open; verge stays on screen. Things 3 ($49.99 on Mac) and Todoist (Pro $60 a year) live in windows you switch to, and Apple Reminders' desktop widgets sit behind your open windows. verge rests as a line at the screen edge above your apps, costs $29 once and needs no account. It has no iPhone app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does verge stay visible over full-screen apps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, from verge 2.1. The line stays above full-screen apps such as Xcode, Figma and Safari, on every desktop Space, and while it rests it doesn't take focus from the app you're working in. Move the pointer to the line, or press its keyboard shortcut, and the full list opens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I move my tasks from Microsoft To Do or another app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Copy the list and paste it into verge. Press ⌃⌥T, then ⌘V: verge turns each line into a task, removes bullets, numbers and checkboxes, skips lines already marked done, and reads dates such as \"Friday\" or \"June 3\". It works with text copied from Microsoft To Do, Apple Notes, Markdown files or email."
       }
     },
     {
@@ -974,7 +992,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <a href="#faq">faq</a>
     </nav>
     <div class="mast-right">
-      <span class="build-badge"><span class="live-dot"></span> <span data-rel="badge">v2.0</span></span>
+      <span class="build-badge"><span class="live-dot"></span> <span data-rel="badge">v2.1</span></span>
       <a href="#download" class="mast-cta" data-cta="masthead">get verge</a>
     </div>
   </div>
@@ -990,18 +1008,18 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
   <h1 class="h-display hero-h1">the to-do list that <em class="w">never</em> closes.</h1>
   <!--
     BUILD-MATCHED SUBHEAD — strictly one version on the site at a time:
-    - Live v2.0 (Dec 13): shown below.
-    - Swap on Mon 4 Jan (v2.1.1 with Now chip + full-screen):
+    - Live v2.1 (Dec 13): shown below.
+    - Swap on Mon 4 Jan (v2.1.1 with Now chip):
       "Your next task and your next meeting stay on screen — above every app, even full-screen — and the whole list opens when you reach for it."
   -->
   <p class="hero-lede">
-    Your tasks rest as a slim line at the edge of your screen and <b>open the moment you reach for them.</b>
-    Type with a shortcut or speak your day, stored locally on your Mac.
+    Your tasks rest as a slim line at the edge of your screen — above every app, even full-screen — and <b>open the moment you reach for them.</b>
+    Paste a list from any app, type with a shortcut, or speak your day, stored locally on your Mac.
   </p>
 
   <div class="hero-cta-row">
     <a class="btn btn--primary" id="heroCta" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg" data-rel="dmg" data-cta="hero">
-      <span id="heroCtaLabel" data-cta-label>Download free for Mac</span> <span class="k">↓ <span data-rel="size">~3.2 MB</span></span>
+      <span id="heroCtaLabel" data-cta-label>Download free for Mac</span> <span class="k">↓ <span data-rel="size">~3.4 MB</span></span>
     </a>
     <a class="btn btn--ghost" id="heroBuyCta" href="/buy/" data-buy-surface="hero" hidden>Buy — $29 once</a>
     <a class="btn btn--ghost" id="heroSecondaryCta" href="#line">See how it works ↓</a>
@@ -1016,7 +1034,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
   </div>
   <p class="sys-note">macOS 26 or later (Apple silicon &amp; Intel) · voice sorting needs Apple silicon with Apple Intelligence</p>
 
-  <!-- Post-download 3-step install drawer (revealed on Mac download click; v2.0 steps) -->
+  <!-- Post-download 3-step install drawer (revealed on Mac download click; v2.1 steps) -->
   <div class="install-drawer" id="installDrawer" hidden>
     <div class="head">
       <span>downloading verge — 3 quick steps</span>
@@ -1024,8 +1042,8 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     </div>
     <ol>
       <li>Open the downloaded disk image and drag <b>verge</b> into <b>Applications</b>.</li>
-      <li>Launch verge and pick which edge of your display you want the line to rest on.</li>
-      <li>Press <code>⌃⌥T</code> anywhere to add a task — or hold <code>⇧⌘Space</code> to speak your day.</li>
+      <li>Launch verge and choose <b>The Line</b> or <b>Always visible</b> (auto-docks to an unobstructed outer display edge).</li>
+      <li>Press <code>⌃⌥T</code> to add a task or paste a list with <code>⌘V</code> — or hold <code>⇧⌘Space</code> to speak your day.</li>
     </ol>
   </div>
 
@@ -1055,7 +1073,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     <span class="mono-label reveal"><span class="tick">01</span> — at rest</span>
     <h2 class="h-section reveal" data-d="1">always there. <em class="w">never</em> in the way.</h2>
     <p class="lede sub reveal" data-d="2">
-      macOS desktop widgets disappear behind your open windows, and windowed apps vanish the moment you switch back to work. verge stays at the edge of your display above your open windows.
+      macOS desktop widgets disappear behind your open windows, and windowed apps vanish the moment you switch back to work. verge stays at the edge of your display above every window — including full-screen apps.
     </p>
   </div>
 
@@ -1078,7 +1096,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <div class="annot" style="top:38%; right:40px;"><span class="v">7:00 → 23:00</span><span>&nbsp;today, as tick marks</span><span class="l"></span><span class="dot"></span></div>
       <div class="annot" style="top:50%; right:40px;"><span style="color:var(--warm);">overdue work breathes warm</span><span class="l"></span><span class="dot" style="background:var(--warm); box-shadow:0 0 6px var(--warm-glow);"></span></div>
       <div class="annot" style="top:79%; right:40px;"><span class="v">2 of 3</span><span>&nbsp;daily chores done</span><span class="l"></span><span class="dot"></span></div>
-      <div class="annot" style="top:24%; left:36px;"><span class="dot"></span><span class="l"></span><span class="v">floats on top</span><span>&nbsp;above your open windows</span></div>
+      <div class="annot" style="top:24%; left:36px;"><span class="dot"></span><span class="l"></span><span class="v">floats on top</span><span>&nbsp;above open &amp; full-screen apps</span></div>
       <div class="annot" style="top:66%; left:36px;"><span class="dot"></span><span class="l"></span><span class="v">0.5s</span><span>&nbsp;dwell prevents accidental wakes</span></div>
     </div>
   </div>
@@ -1091,7 +1109,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     <li><span class="dot"></span><span>0.5s dwell prevents accidental wakes</span></li>
   </ul>
   <div class="line-caption">
-    <span class="mono-label">pick the left or right display edge in settings</span>
+    <span class="mono-label">auto-docks to an unobstructed outer edge (or pick left/right in settings)</span>
     <span class="mono-label">wake it: reach the edge, or <span class="tick">⌃⌥V</span> to peek</span>
   </div>
 </section>
@@ -1129,8 +1147,8 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
 
   <div class="braindump">
     <div class="bd-card reveal">
-      <h3>keyboard capture from anywhere</h3>
-      <p>Press <code>⌃⌥T</code> for Quick Add with natural dates like "Friday at 3", <code>⌃⌥N</code> for a pinned note, or <code>⌃⌥K</code> to jump anywhere through the Command Palette — without leaving your current window.</p>
+      <h3>paste a list or type from anywhere</h3>
+      <p>Press <code>⌃⌥T</code> for Quick Add with natural dates like "Friday at 3" — or press <code>⌘V</code> to paste a whole list from Microsoft To Do, Notes, or Markdown. Plus <code>⌃⌥N</code> for a pinned note and <code>⌃⌥K</code> for the Command Palette.</p>
     </div>
     <div class="bd-card reveal" data-d="1">
       <h3>brain-dump mode</h3>
@@ -1178,7 +1196,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <p class="lede sub reveal" data-d="2">No Electron. No mandatory accounts. No cloud holding your list hostage. verge is native Swift &amp; AppKit, signed and notarized by Apple.</p>
     </div>
     <div class="craft-grid reveal" data-d="2">
-      <div class="craft-cell"><div class="big"><span data-rel="size">~3.2 MB</span></div><span class="mono-label">the whole app · native swift</span></div>
+      <div class="craft-cell"><div class="big"><span data-rel="size">~3.4 MB</span></div><span class="mono-label">the whole app · native swift</span></div>
       <div class="craft-cell"><div class="big">0</div><span class="mono-label">app telemetry · accounts · servers</span></div>
       <div class="craft-cell"><div class="big">14 <em>days</em></div><span class="mono-label">automatic rolling local backups</span></div>
       <div class="craft-cell"><div class="big"><em>yours</em></div><span class="mono-label">local store · lossless json export</span></div>
@@ -1195,19 +1213,21 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
       <h3>verge at a glance</h3>
       <table class="facts-table">
         <tbody>
-          <tr><th scope="row">What it is</th><td>A to-do list for Mac that stays on screen, as a slim line at the edge of your display</td></tr>
+          <tr><th scope="row">What it is</th><td>A to-do list for Mac that stays on screen, as a slim line (or translucent always-visible list) at the edge of your display</td></tr>
+          <tr><th scope="row">Full-screen apps</th><td>Stays visible above full-screen apps (Xcode, Figma, Safari, terminals) on every Space without stealing focus</td></tr>
+          <tr><th scope="row">Move a list in</th><td>Paste-a-List: copy plain text or checklists from any app, press ⌃⌥T then ⌘V</td></tr>
           <tr><th scope="row">Price</th><td>$29 once, no subscription. Launch price $19 from 1 January to 2 February 2027</td></tr>
           <tr><th scope="row">Early access</th><td>Free until 31 December 2026, 4 pm PT. Installs before then stay free permanently</td></tr>
           <tr><th scope="row">Free trial</th><td>14 days from 1 January 2027; starts on first launch; no card</td></tr>
           <tr><th scope="row">Refund</th><td>30 days</td></tr>
           <tr><th scope="row">Macs per license</th><td>3</td></tr>
           <tr><th scope="row">Requires</th><td>macOS 26 or later, Apple silicon or Intel. Voice capture needs Apple silicon with Apple Intelligence</td></tr>
-          <tr><th scope="row">App size</th><td>About 3.2 MB, native Swift and AppKit</td></tr>
+          <tr><th scope="row">App size</th><td>About 3.4 MB, native Swift and AppKit</td></tr>
           <tr><th scope="row">Your data</th><td>Stored on your Mac. No account. 14 days of automatic local backups; JSON export</td></tr>
           <tr><th scope="row">Updates</th><td>Automatic, inside the app (Sparkle)</td></tr>
           <tr><th scope="row">Where to get it</th><td>Direct download, notarized by Apple. Not on the Mac App Store</td></tr>
           <tr><th scope="row">Developer</th><td>Revhance Inc.</td></tr>
-          <tr><th scope="row">Latest version</th><td>2.0, released 30 August 2026</td></tr>
+          <tr><th scope="row">Latest version</th><td>2.1, released 13 December 2026</td></tr>
         </tbody>
       </table>
     </div>
@@ -1248,7 +1268,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
 
       <div style="display:flex; flex-wrap:wrap; gap:12px;">
         <a class="btn btn--primary" id="dlCta" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg" data-rel="dmg" data-cta="download">
-          <span id="dlCtaLabel" data-cta-label>Download free for Mac</span> <span class="k">↓ <span data-rel="size">~3.2 MB</span></span>
+          <span id="dlCtaLabel" data-cta-label>Download free for Mac</span> <span class="k">↓ <span data-rel="size">~3.4 MB</span></span>
         </a>
         <a class="btn btn--ghost" id="dlBuyCta" href="/buy/" data-buy-surface="download_card" hidden>
           Buy — $29 once
@@ -1271,7 +1291,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     </ul>
   </div>
 
-  <!-- ============ BUYER & AI-SEARCH FAQ (10 live answers, synced 1:1 with FAQPage JSON-LD) ============ -->
+  <!-- ============ BUYER & AI-SEARCH FAQ (12 live answers, synced 1:1 with FAQPage JSON-LD) ============ -->
   <div class="faq-section" id="faq">
     <h2 class="faq-heading">frequently asked questions.</h2>
     <div class="faq">
@@ -1300,6 +1320,16 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
         <div class="a">They're apps you open; verge stays on screen. Things 3 ($49.99 on Mac) and Todoist (Pro $60 a year) live in windows you switch to, and Apple Reminders' desktop widgets sit behind your open windows. verge rests as a line at the screen edge above your apps, costs $29 once and needs no account. It has no iPhone app.</div>
       </details>
 
+      <details data-faq="fullscreen">
+        <summary>Does verge stay visible over full-screen apps? <span class="pm">+</span></summary>
+        <div class="a">Yes, from verge 2.1. The line stays above full-screen apps such as Xcode, Figma and Safari, on every desktop Space, and while it rests it doesn't take focus from the app you're working in. Move the pointer to the line, or press its keyboard shortcut, and the full list opens.</div>
+      </details>
+
+      <details data-faq="paste_list">
+        <summary>How do I move my tasks from Microsoft To Do or another app? <span class="pm">+</span></summary>
+        <div class="a">Copy the list and paste it into verge. Press ⌃⌥T, then ⌘V: verge turns each line into a task, removes bullets, numbers and checkboxes, skips lines already marked done, and reads dates such as "Friday" or "June 3". It works with text copied from Microsoft To Do, Apple Notes, Markdown files or email.</div>
+      </details>
+
       <details data-faq="iphone">
         <summary>Does verge have an iPhone app? <span class="pm">+</span></summary>
         <div class="a">No. verge is a Mac app, and your tasks are stored on your Mac. If you need your list on your iPhone too, Apple Reminders is free and syncs through iCloud; showing your Reminders lists inside verge is planned for verge 2.2. Until then, verge suits lists you work through at your desk.</div>
@@ -1325,7 +1355,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
         <div class="a">verge isn't built as an ADHD tool and makes no health claims. It solves one specific problem: tasks you can't see get forgotten. verge keeps your list on screen while you work, so there's no app to remember to open and nothing hidden behind other windows.</div>
       </details>
     </div>
-    <p class="page-updated">Updated 13 December 2026 · verge 2.0</p>
+    <p class="page-updated">Updated 13 December 2026 · verge 2.1</p>
   </div>
 </section>
 </main>

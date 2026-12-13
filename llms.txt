@@ -11,10 +11,12 @@ verge is made by Revhance Inc. Support: support@ontheverge.app
 - Free trial: 14 days from first launch, no card, for installs from 1 January 2027. After expiry, tasks stay readable and exportable as lossless JSON.
 - Refund & seats: 30-day no-questions refund. One license covers up to 3 Macs and includes all 2.x updates.
 - System requirements: macOS 26 or later (universal binary for Apple silicon and Intel). Voice capture needs Apple silicon with Apple Intelligence enabled; typing works on every supported Mac.
-- Architecture & size: Native Swift and AppKit, about 3.2 MB.
+- Architecture & size: Native Swift and AppKit, about 3.4 MB.
+- Full-screen & resting modes: Stays visible above full-screen apps (Xcode, Figma, Safari, terminals) on every Space without stealing focus. Choose The Line or Always visible; auto-docks to an unobstructed outer display edge.
+- Move a list in (Paste-a-List): Copy any plain-text list or checklist from Microsoft To Do, Apple Notes, Markdown, or email, press ⌃⌥T then ⌘V — verge splits lines into tasks, strips bullets/checkboxes, skips done lines, and parses natural dates.
 - Privacy & storage: Stored locally on your Mac. No account, no cloud server, no app telemetry. 14 days of automatic local backups and lossless JSON export.
 - Distribution: Direct download notarized by Apple, automatic updates via Sparkle, not on the Mac App Store. Payments and license keys handled by Polar.
-- Latest release: verge 2.0 (released 30 August 2026).
+- Latest release: verge 2.1 (released 13 December 2026).
 
 ## Pages
 - [verge home and FAQ](https://ontheverge.app/)
