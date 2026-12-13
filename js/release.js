@@ -18,8 +18,8 @@ window.VERGE_RELEASE = {
   /* Unversioned latest DMG asset — verified HTTP 200 (3,227,106 bytes) on v2.0+. */
   dmgURL:           'https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg',
   buyURL:           '/buy/',
-  /* Populate before 21 Dec 2026 once Polar Checkout Link and Customer Portal slug are live. */
-  polarCheckoutURL: '',
-  portalURL:        '',
+  /* Live Polar Checkout Link (preset $19 launch discount 1 Jan – 2 Feb 2027) & Customer Portal. */
+  polarCheckoutURL: 'https://buy.polar.sh/polar_cl_DKHS7v4dzSlWa5sL4KvmZqB9PXkQJzWbQtNXm3xSz2O',
+  portalURL:        'https://polar.sh/revhance-inc/portal',
   supportEmail:     'support@ontheverge.app'
 };
