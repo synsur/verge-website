@@ -91,7 +91,7 @@
         "width": 1200,
         "height": 630
       },
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-19",
       "inLanguage": "en"
     },
     {
@@ -1026,10 +1026,10 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
   </div>
 
   <div class="trust-row">
-    <span><b id="heroPricePill"><span data-rel="price">$29</span> once</b></span><span class="sep">·</span>
+    <span><b id="heroPricePill"><span data-rel="price">$29</span> once · free early access until <span data-rel="eaEnds">31 December 2026</span></b></span><span class="sep">·</span>
     <span>never a subscription</span><span class="sep">·</span>
     <span>30-day refund</span><span class="sep">·</span>
-    <span data-rel="minos">macOS 26+</span>
+    <span data-rel="minos">macOS 26+</span><span class="sep" data-rel="portal-sep" hidden>·</span>
     <a href="mailto:support@ontheverge.app" data-rel="portal" data-portal-hide-unset hidden style="text-decoration:underline; text-underline-offset:3px;">Lost your key?</a>
   </div>
   <p class="sys-note">macOS 26 or later (Apple silicon &amp; Intel) · voice sorting needs Apple silicon with Apple Intelligence</p>
@@ -1197,13 +1197,13 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
     </div>
     <div class="craft-grid reveal" data-d="2">
       <div class="craft-cell"><div class="big"><span data-rel="size">~3.4 MB</span></div><span class="mono-label">the whole app · native swift</span></div>
-      <div class="craft-cell"><div class="big">0</div><span class="mono-label">app telemetry · accounts · servers</span></div>
+      <div class="craft-cell"><div class="big">0</div><span class="mono-label">accounts, servers, or telemetry</span></div>
       <div class="craft-cell"><div class="big">14 <em>days</em></div><span class="mono-label">automatic rolling local backups</span></div>
       <div class="craft-cell"><div class="big"><em>yours</em></div><span class="mono-label">local store · lossless json export</span></div>
     </div>
     <div class="craft-grid reveal" data-d="3" style="border-top:none;">
       <div class="craft-cell"><div class="big">3 <em>macs</em></div><span class="mono-label">included with every license</span></div>
-      <div class="craft-cell"><div class="big"><em>siri</em></div><span class="mono-label">shortcuts + app intents built in</span></div>
+      <div class="craft-cell"><div class="big"><em>siri</em></div><span class="mono-label">shortcuts &amp; app intents</span></div>
       <div class="craft-cell"><div class="big">30 <em>days</em></div><span class="mono-label">no-questions refund guarantee</span></div>
       <div class="craft-cell"><div class="big">once</div><span class="mono-label"><span data-rel="price">$29</span> · all 2.x updates · no subscription</span></div>
     </div>
@@ -1285,7 +1285,7 @@ dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8
 
     <ul class="dl-facts">
       <li><svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>Pay once, never a subscription.</b> One-time license covering up to 3 Macs and all 2.x updates.</span></li>
-      <li><svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>Your data stays on your Mac.</b> Local storage with 14 days of rolling backups and lossless JSON export anytime.</span></li>
+      <li><svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>No account, no servers — your data stays on your Mac.</b> Local storage with 14 days of rolling backups and lossless JSON export anytime.</span></li>
       <li><svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>30-day no-questions refund.</b> Doesn't stick? Email support within 30 days for a full refund.</span></li>
       <li><svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>Signed Sparkle updates.</b> Direct Apple-notarized download with fast in-app updates.</span></li>
     </ul>
@@ -1505,8 +1505,15 @@ sliver.addEventListener('click', () => {
 });
 panel.addEventListener('mouseleave', () => { if (!pinned) retreat(); });
 
+function isDownloadInView(){
+  const dl = document.getElementById('download');
+  if (!dl) return false;
+  const r = dl.getBoundingClientRect();
+  return r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15;
+}
+
 function peek(){
-  if (peeksUsed >= 2 || edge.classList.contains('out') || !DESKTOP_EDGE.matches || REDUCED) return;
+  if (peeksUsed >= 2 || edge.classList.contains('out') || !DESKTOP_EDGE.matches || REDUCED || isDownloadInView()) return;
   peeksUsed++; wake(); retreat(1500);
 }
 rows.forEach(row => row.addEventListener('click', () => {
@@ -1560,6 +1567,9 @@ function onScroll(){
       if (!el || SECTIONS[i] === 'download') return;
       if (probe > el.offsetTop + el.offsetHeight * 0.78) completeSection(SECTIONS[i]);
     });
+    if (edge.classList.contains('out') && !pinned && isDownloadInView() && !edge.matches(':hover')) {
+      retreat(0);
+    }
   });
 }
 addEventListener('scroll', onScroll, { passive: true });

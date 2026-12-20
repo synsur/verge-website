@@ -84,6 +84,9 @@
   $$('[data-rel="eaEnds"]').forEach(function(el){ el.textContent = REL.earlyAccessEnds; });
 
   /* Portal links stay hidden or point cleanly to support until Polar portal URL is confirmed */
+  $$('[data-rel="portal-sep"]').forEach(function(sep) {
+    sep.hidden = !REL.portalURL;
+  });
   $$('[data-rel="portal"]').forEach(function(a) {
     if (REL.portalURL) {
       a.href = REL.portalURL;
@@ -134,6 +137,8 @@
       if (offerSub)      offerSub.textContent = 'one-time · never a subscription';
       if (offerDesc)     offerDesc.textContent = 'Try verge free for ' + REL.trialDays + ' days with no card required. Unlock permanently for ' + REL.price + ' once — covers up to 3 Macs and all 2.x updates.';
     }
+  } else {
+    if (heroPricePill) heroPricePill.textContent = 'Free until ' + REL.earlyAccessEnds + ' (keep forever) · ' + REL.launchPrice + ' launch · then ' + REL.price + ' once';
   }
 
   /* Keep JSON-LD offers.price synced at runtime during the $19 window */
