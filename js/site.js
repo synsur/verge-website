@@ -1,27 +1,28 @@
 /* =========================================================
-   site.js — Shared funnel, UTM forwarding, non-Mac handoff,
+   site.js: shared funnel, UTM forwarding, non-Mac handoff,
    release stamping, and 4 clean Umami events across all pages.
 
    Events emitted by site.js:
      - Download    (Mac-only click on a[data-cta])
      - Send to Mac (non-Mac / phone / iPad tap on a[data-cta])
-     - FAQ Open    (human click on a closed .faq summary — never on load)
+     - FAQ Open    (human click on a closed .faq summary, never on load)
    Buy Click is emitted EXCLUSIVELY on /buy/index.html.
    ========================================================= */
 (function(){
   'use strict';
 
-  var REL = window.VERGE_RELEASE;
-  if (!REL) return;
+  var REL   = window.VERGE_RELEASE;
+  var OFFER = window.VERGE_OFFER;
+  if (!REL || !OFFER) return;
 
   var SITE_URL = 'https://ontheverge.app/';
-  /* iPads on iPadOS 13+ report navigator.platform === 'MacIntel' but support ontouchend */
-  var IS_MAC   = /Mac/.test(navigator.platform || '') && !('ontouchend' in document);
+  var IS_MAC   = OFFER.isMac;
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'reference_id'];
 
   function $(s, r)  { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
+  /* ---------- Umami, queued until its script is ready ---------- */
   var pendingEvents = [];
   function flushPendingEvents() {
     if (!window.umami || typeof window.umami.track !== 'function' || !pendingEvents.length) return;
@@ -44,7 +45,7 @@
     } catch (_) {}
   }
 
-  /* ---------- Same-session UTM & reference_id capture ---------- */
+  /* ---------- Same-tab UTM & reference_id capture ---------- */
   (function captureSessionUTMs() {
     try {
       var incoming = new URLSearchParams(window.location.search);
@@ -68,175 +69,128 @@
     return REL.buyURL + (qs ? ('?' + qs) : '');
   }
 
-  /* ---------- Offer timing ---------- */
-  var now         = Date.now();
-  var launchStart = Date.parse(REL.launchStart);
-  var launchEnd   = Date.parse(REL.launchEnd);
-  var isPaidEra   = !isNaN(launchStart) && now >= launchStart;
-  var isPromo     = isPaidEra && !isNaN(launchEnd) && now < launchEnd;
-
   /* ---------- Stamp release constants across DOM ---------- */
   $$('[data-rel="dmg"]').forEach(function(a)    { a.href = REL.dmgURL; });
   $$('[data-rel="minos"]').forEach(function(el) { el.textContent = REL.minOS; });
   $$('[data-rel="size"]').forEach(function(el)  { el.textContent = REL.dmgSize; });
-  $$('[data-rel="badge"]').forEach(function(el) { el.textContent = 'v' + REL.version; });
-  $$('[data-rel="price"]').forEach(function(el) { el.textContent = REL.price; });
-  $$('[data-rel="eaEnds"]').forEach(function(el){ el.textContent = REL.earlyAccessEnds; });
+  $$('[data-rel="version"]').forEach(function(el){ el.textContent = REL.version; });
 
-  /* Portal links stay hidden or point cleanly to support until Polar portal URL is confirmed */
-  $$('[data-rel="portal-sep"]').forEach(function(sep) {
-    sep.hidden = !REL.portalURL;
-  });
   $$('[data-rel="portal"]').forEach(function(a) {
     if (REL.portalURL) {
       a.href = REL.portalURL;
       a.hidden = false;
-    } else if (a.hasAttribute('data-portal-hide-unset')) {
+    } else {
       a.hidden = true;
-    } else {
-      a.href = 'mailto:' + REL.supportEmail + '?subject=' + encodeURIComponent('verge license key');
     }
   });
 
-  /* ---------- Automated paid-era & $19 launch-window UI swap ---------- */
-  $$('[data-buy-surface]').forEach(function(el) {
-    var surface = el.getAttribute('data-buy-surface') || 'web';
-    if (!isPaidEra) {
-      el.hidden = true;
-      return;
-    }
-    el.hidden = false;
-    el.href = buildBuyURL(surface);
-    if (isPromo) {
-      el.textContent = 'Buy — ' + REL.launchPrice + ' launch (until ' + REL.launchEndLabel + ')';
-    } else {
-      el.textContent = 'Buy — ' + REL.price + ' once';
-    }
-  });
-
-  var heroCtaLabel  = $('#heroCtaLabel');
-  var dlCtaLabel    = $('#dlCtaLabel');
-  var heroPricePill = $('#heroPricePill');
-  var offerHeadline = $('#offerHeadline');
-  var offerSub      = $('#offerSub');
-  var offerDesc     = $('#offerDesc');
-
-  if (isPaidEra) {
-    var trialLabel = 'Try free for ' + REL.trialDays + ' days';
-    if (heroCtaLabel) heroCtaLabel.textContent = trialLabel;
-    if (dlCtaLabel)   dlCtaLabel.textContent   = trialLabel;
-
-    if (isPromo) {
-      if (heroPricePill) heroPricePill.textContent = REL.launchPrice + ' launch until ' + REL.launchEndLabel + ' (then ' + REL.price + ')';
-      if (offerHeadline) offerHeadline.textContent = REL.launchPrice;
-      if (offerSub)      offerSub.innerHTML = '<span class="strike">' + REL.price + '</span> launch price until ' + REL.launchEndLabel + ' · then ' + REL.price + ' once';
-      if (offerDesc)     offerDesc.textContent = 'Start a full-featured ' + REL.trialDays + '-day free trial with no card required, or lock in the ' + REL.launchPrice + ' launch price through ' + REL.launchEndLabel + '. Never a subscription.';
-    } else {
-      if (heroPricePill) heroPricePill.textContent = REL.price + ' once';
-      if (offerHeadline) offerHeadline.textContent = REL.price;
-      if (offerSub)      offerSub.textContent = 'one-time · never a subscription';
-      if (offerDesc)     offerDesc.textContent = 'Try verge free for ' + REL.trialDays + ' days with no card required. Unlock permanently for ' + REL.price + ' once — covers up to 3 Macs and all 2.x updates.';
-    }
-  } else {
-    if (heroPricePill) heroPricePill.textContent = 'Free until ' + REL.earlyAccessEnds + ' (keep forever) · ' + REL.launchPrice + ' launch · then ' + REL.price + ' once';
-  }
-
-  /* Keep JSON-LD offers.price synced at runtime during the $19 window */
-  try {
-    var ldEl = $('#vergeJsonLd');
-    if (ldEl) {
-      var ld = JSON.parse(ldEl.textContent);
+  /* ---------- Date-aware offer, plus a live flip for tabs left open ---------- */
+  function syncOffer() {
+    var era = OFFER.apply();
+    $$('[data-buy-surface]').forEach(function(el) {
+      el.href = buildBuyURL(el.getAttribute('data-buy-surface') || 'web');
+    });
+    /* Keep JSON-LD offers.price in step with the launch window */
+    try {
+      var ldEl = $('#vergeJsonLd');
+      if (!ldEl) return;
+      var ld  = JSON.parse(ldEl.textContent);
       var app = (ld['@graph'] || []).find(function(n){ return n['@type'] === 'SoftwareApplication'; });
-      if (app && app.offers) {
-        if (isPromo && app.offers.price !== '19.00') {
-          app.offers.price = '19.00';
-          ldEl.textContent = JSON.stringify(ld);
-        }
-        if (app.softwareVersion !== REL.version || app.operatingSystem !== REL.minOS || app.downloadUrl !== REL.dmgURL) {
-          console.warn('[verge] JSON-LD out of sync with VERGE_RELEASE.');
-        }
+      if (!app || !app.offers) return;
+      var want = (era === 'launch' ? REL.launchPrice : REL.price).replace('$', '') + '.00';
+      if (app.offers.price !== want) {
+        app.offers.price = want;
+        ldEl.textContent = JSON.stringify(ld);
       }
-    }
-  } catch (_) {}
-
-  /* ---------- Non-Mac phone / iPad handoff modal ---------- */
-  function ensureLinkSheet() {
-    var existing = $('#linkSheet');
-    if (existing) return existing;
-    var dlg = document.createElement('dialog');
-    dlg.id = 'linkSheet';
-    dlg.setAttribute('aria-labelledby', 'linkSheetTitle');
-    dlg.style.cssText = 'margin:auto;border:1px solid rgba(244,243,250,0.16);border-radius:20px;background:#141021;color:#F4F3FA;padding:34px 30px;max-width:400px;width:calc(100vw - 40px);font-family:inherit;';
-    dlg.innerHTML =
-      '<button type="button" id="sheetClose" aria-label="close" style="position:absolute;top:10px;right:12px;min-width:44px;min-height:44px;font-size:18px;color:rgba(244,243,250,0.6);background:none;border:0;cursor:pointer;">✕</button>' +
-      '<h3 id="linkSheetTitle" style="font-size:20px;font-weight:800;letter-spacing:-0.03em;margin-bottom:10px;text-transform:lowercase;">verge is a mac app.</h3>' +
-      '<p style="font-size:14px;color:rgba(244,243,250,0.68);line-height:1.6;margin-bottom:22px;">You\'re not on a Mac right now. Send yourself the link so you can grab verge when you\'re back at your desk.</p>' +
-      '<div style="display:flex;flex-direction:column;gap:10px;">' +
-        '<button type="button" id="sheetShare" hidden style="padding:13px 20px;border-radius:11px;background:#6B52E0;color:#fff;font-weight:700;font-size:14px;border:0;cursor:pointer;">Send to my Mac</button>' +
-        '<a id="sheetMail" href="#" style="display:inline-flex;justify-content:center;padding:13px 20px;border-radius:11px;background:#6B52E0;color:#fff;font-weight:700;font-size:14px;text-decoration:none;">Email me the link</a>' +
-        '<button type="button" id="sheetCopy" style="padding:13px 20px;border-radius:11px;border:1px solid rgba(244,243,250,0.18);background:none;color:#F4F3FA;font-weight:600;font-size:14px;cursor:pointer;">Copy link</button>' +
-      '</div>';
-    document.body.appendChild(dlg);
-    return dlg;
-  }
-
-  var sheet = ensureLinkSheet();
-  var sheetMail  = $('#sheetMail', sheet);
-  var sheetShare = $('#sheetShare', sheet);
-  var sheetCopy  = $('#sheetCopy', sheet);
-  var sheetClose = $('#sheetClose', sheet);
-
-  if (sheetMail) {
-    sheetMail.href = 'mailto:?subject=' + encodeURIComponent('verge — the always-visible to-do list for Mac') +
-      '&body=' + encodeURIComponent('Grab verge when you\'re back at your Mac:\n\n' + SITE_URL + '\n\nDirect download:\n' + REL.dmgURL);
-  }
-  if (navigator.share && sheetShare) {
-    sheetShare.hidden = false;
-    if (sheetMail && sheetMail.classList.contains('btn--primary')) {
-      sheetMail.classList.replace('btn--primary', 'btn--ghost');
-    }
-    sheetShare.addEventListener('click', function() {
-      navigator.share({ title: 'verge — to-do list for Mac', text: 'The always-visible to-do list for Mac', url: SITE_URL }).catch(function(){});
-    });
-  }
-  if (sheetCopy) {
-    sheetCopy.addEventListener('click', function() {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(SITE_URL).then(function(){ sheetCopy.textContent = 'Copied ✓'; }).catch(function(){});
+      if (app.softwareVersion !== REL.version || app.operatingSystem !== REL.minOS || app.downloadUrl !== REL.dmgURL) {
+        console.warn('[verge] JSON-LD out of sync with VERGE_RELEASE.');
       }
-    });
+    } catch (_) {}
   }
-  if (sheetClose) sheetClose.addEventListener('click', function(){ sheet.close(); });
-  sheet.addEventListener('click', function(e){ if (e.target === sheet) sheet.close(); });
+  syncOffer();
+  (function scheduleFlip() {
+    var ms = OFFER.msToNextEra();
+    if (ms > 0 && ms < 864e5) setTimeout(function(){ syncOffer(); scheduleFlip(); }, ms + 250);
+  })();
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) syncOffer(); });
 
-  /* On non-Mac devices, relabel download CTAs cleanly so there is no misleading "Download" or duplicate button */
-  if (!IS_MAC) {
-    $$('a[data-cta]').forEach(function(a) {
-      if (a.dataset.cta === 'masthead') return;
-      var labelSpan = a.querySelector('[data-cta-label]');
-      if (labelSpan) labelSpan.textContent = 'Send link to my Mac';
-    });
+  /* ---------- Non-Mac phone / iPad handoff sheet ---------- */
+  var sheet = null;
+  function openSheet() {
+    if (!sheet) {
+      sheet = document.createElement('dialog');
+      sheet.id = 'linkSheet';
+      sheet.className = 'sheet';
+      sheet.setAttribute('aria-labelledby', 'linkSheetTitle');
+      sheet.innerHTML =
+        '<button type="button" class="sheet-x" id="sheetClose" aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>' +
+        '<h2 id="linkSheetTitle">verge is a Mac app.</h2>' +
+        '<p>Send yourself the link and open it when you\'re back at your Mac.</p>' +
+        '<div class="sheet-row">' +
+          '<button type="button" class="btn btn-go" id="sheetShare" hidden>Send to my Mac</button>' +
+          '<a class="btn btn-go" id="sheetMail" href="#">Email me the link</a>' +
+          '<button type="button" class="btn btn-line" id="sheetCopy">Copy link</button>' +
+        '</div>';
+      document.body.appendChild(sheet);
+
+      var mail = $('#sheetMail', sheet), share = $('#sheetShare', sheet), copy = $('#sheetCopy', sheet);
+      mail.href = 'mailto:?subject=' + encodeURIComponent('verge, the to-do list on the edge of your Mac') +
+        '&body=' + encodeURIComponent('Open this on your Mac:\n\n' + SITE_URL + '\n\nOr download it directly:\n' + REL.dmgURL);
+      if (navigator.share) {
+        share.hidden = false;
+        mail.className = 'btn btn-line';
+        share.addEventListener('click', function() {
+          navigator.share({ title: 'verge for Mac', text: 'The to-do list on the edge of your Mac\'s screen', url: SITE_URL }).catch(function(){});
+        });
+      }
+      copy.addEventListener('click', function() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(SITE_URL).then(function(){ copy.textContent = 'Copied'; }).catch(function(){});
+        }
+      });
+      $('#sheetClose', sheet).addEventListener('click', function(){ sheet.close(); });
+      sheet.addEventListener('click', function(e){ if (e.target === sheet) sheet.close(); });
+    }
+    if (typeof sheet.showModal === 'function' && !sheet.open) sheet.showModal();
   }
 
-  /* ---------- Download vs Send to Mac click handling ---------- */
+  /* ---------- What to do next, shown once a Mac download starts ---------- */
+  var steps = null;
+  function showSteps() {
+    if (!steps) {
+      steps = document.createElement('aside');
+      steps.id = 'installSteps';
+      steps.className = 'steps';
+      steps.setAttribute('role', 'status');
+      steps.innerHTML =
+        '<button type="button" class="sheet-x" aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>' +
+        '<h2>verge is downloading.</h2>' +
+        '<ol><li>Open <b>verge.dmg</b> and drag verge into Applications.</li>' +
+        '<li>Open verge. Choose how it rests: the line, or always visible.</li>' +
+        '<li>Press <kbd>⌃⌥T</kbd> in any app and type your first task.</li></ol>';
+      document.body.appendChild(steps);
+      $('.sheet-x', steps).addEventListener('click', function(){ steps.classList.remove('on'); steps.inert = true; });
+    }
+    steps.inert = false;
+    requestAnimationFrame(function(){ steps.classList.add('on'); });
+  }
+
+  /* ---------- Download vs Send to Mac ---------- */
   $$('a[data-cta]').forEach(function(a) {
     a.addEventListener('click', function(e) {
       var placement = a.dataset.cta || 'unknown';
-      if (placement === 'masthead') return;
       if (!IS_MAC) {
         e.preventDefault();
         track('Send to Mac', { placement: placement });
-        if (typeof sheet.showModal === 'function') sheet.showModal();
+        openSheet();
         return;
       }
       track('Download', { placement: placement });
-      if (typeof window.__vergeOnMacDownload === 'function') {
-        try { window.__vergeOnMacDownload(placement); } catch (_) {}
-      }
+      showSteps();
     });
   });
 
-  /* ---------- FAQ Open — fires ONLY when a user clicks a closed question (never on load) ---------- */
+  /* ---------- FAQ Open: only when a person clicks a closed question ---------- */
   $$('.faq summary').forEach(function(summary) {
     summary.addEventListener('click', function() {
       var details = summary.parentElement;
@@ -249,11 +203,5 @@
   var yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  window.VERGE_SITE = {
-    IS_MAC:      IS_MAC,
-    isPaidEra:   isPaidEra,
-    isPromo:     isPromo,
-    track:       track,
-    buildBuyURL: buildBuyURL
-  };
+  window.VERGE_SITE = { IS_MAC: IS_MAC, track: track, buildBuyURL: buildBuyURL };
 })();

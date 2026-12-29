@@ -1,12 +1,12 @@
 {
   "name": "verge",
   "short_name": "verge",
-  "description": "verge is a to-do list app for Mac that stays on screen. Pay once, never a subscription.",
+  "description": "The to-do list that lives on the edge of your Mac's screen. Pay once, never a subscription.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#080610",
-  "theme_color": "#080610",
+  "background_color": "#F6F7FB",
+  "theme_color": "#DCE4F3",
   "icons": [
     { "src": "/favicons/favicon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/favicons/favicon-512.png", "sizes": "512x512", "type": "image/png" },

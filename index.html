@@ -3,1664 +3,571 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="verge is the always-visible to-do list for Mac: it rests at the edge of your screen and opens when you reach for it. $29 once, no subscription, no account." />
 <title>verge — the always-visible to-do list for Mac</title>
+<meta name="description" content="verge is the to-do list that lives on the edge of your Mac's screen and slides out when you reach for it. $29 once, no subscription, no account." />
 <link rel="canonical" href="https://ontheverge.app/" />
-
-<!-- Open Graph -->
-<meta property="og:type"         content="website" />
-<meta property="og:site_name"    content="verge" />
-<meta property="og:locale"       content="en_US" />
-<meta property="og:url"          content="https://ontheverge.app/" />
-<meta property="og:title"        content="verge — the always-visible to-do list for Mac" />
-<meta property="og:description"  content="verge is the always-visible to-do list for Mac: it rests at the edge of your screen and opens when you reach for it. $29 once, no subscription, no account." />
-<meta property="og:image"        content="https://ontheverge.app/og-v2.png" />
-<meta property="og:image:width"  content="1200" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="verge" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content="https://ontheverge.app/" />
+<meta property="og:title" content="the edge stays. verge, the to-do list for Mac" />
+<meta property="og:description" content="verge is the to-do list that lives on the edge of your Mac's screen and slides out when you reach for it. $29 once, no subscription, no account." />
+<meta property="og:image" content="https://ontheverge.app/og-v3.png" />
+<meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt"    content="verge — the to-do list that never closes, resting at the edge of a Mac screen" />
-<!-- Twitter Card -->
-<meta name="twitter:card"        content="summary_large_image" />
-<meta name="twitter:title"       content="verge — the always-visible to-do list for Mac" />
-<meta name="twitter:description" content="verge is the always-visible to-do list for Mac: it rests at the edge of your screen and opens when you reach for it. $29 once, no subscription, no account." />
-<meta name="twitter:image"       content="https://ontheverge.app/og-v2.png" />
-<meta name="twitter:image:alt"   content="verge — the to-do list that never closes, resting at the edge of a Mac screen" />
-
-<!-- Icons -->
+<meta property="og:image:alt" content="the edge stays. verge, the to-do list on the edge of a Mac's screen" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="the edge stays. verge, the to-do list for Mac" />
+<meta name="twitter:description" content="verge is the to-do list that lives on the edge of your Mac's screen and slides out when you reach for it. $29 once, no subscription, no account." />
+<meta name="twitter:image" content="https://ontheverge.app/og-v3.png" />
+<meta name="twitter:image:alt" content="the edge stays. verge, the to-do list on the edge of a Mac's screen" />
 <link rel="icon" href="/favicons/favicon.ico" sizes="any" />
 <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-<meta name="theme-color" content="#080610" />
-
-<!-- Self-hosted latin-subset WOFF2 fonts (zero Google Fonts requests, zero CLS) -->
+<meta name="theme-color" content="#DCE4F3" />
+<!-- Self-hosted fonts. No third-party requests except cookieless Umami. -->
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-latin.woff2" crossorigin />
 <link rel="stylesheet" href="/assets/fonts.css" />
+<link rel="stylesheet" href="/assets/site.css?v=3" />
+<link rel="stylesheet" href="/assets/home.css?v=3" />
+<script defer id="umamiScript" src="https://cloud.umami.is/script.js" data-website-id="959600b8-b03a-47de-9a34-296c4b956fe7"></script>
+<script src="/js/release.js?v=3"></script>
 
-<script>document.documentElement.classList.add('js');</script>
-
-<!-- Structured Data: Site & SoftwareApplication (synced with /js/release.js, Pricing.swift, and appcast.xml) -->
+<!-- Kept in step with /js/release.js, Pricing.swift and appcast.xml by tasker/Scripts/check-price-parity.sh -->
 <script type="application/ld+json" id="vergeJsonLd">
 {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://ontheverge.app/#organization",
-      "name": "Revhance Inc.",
-      "url": "https://ontheverge.app/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://ontheverge.app/favicons/favicon-512.png",
-        "width": 512,
-        "height": 512
-      },
-      "email": "support@ontheverge.app",
-      "sameAs": [
-        "https://revhance.com/",
-        "https://github.com/synsur/verge-releases"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://ontheverge.app/#website",
-      "url": "https://ontheverge.app/",
-      "name": "verge",
-      "alternateName": "verge for Mac",
-      "inLanguage": "en",
-      "publisher": {
-        "@id": "https://ontheverge.app/#organization"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://ontheverge.app/#webpage",
-      "url": "https://ontheverge.app/",
-      "name": "verge — the always-visible to-do list for Mac",
-      "description": "verge is the always-visible to-do list for Mac: it rests at the edge of your screen and opens when you reach for it. $29 once, no subscription, no account.",
-      "isPartOf": {
-        "@id": "https://ontheverge.app/#website"
-      },
-      "about": {
-        "@id": "https://ontheverge.app/#software"
-      },
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": "https://ontheverge.app/og-v2.png",
-        "width": 1200,
-        "height": 630
-      },
-      "dateModified": "2026-12-19",
-      "inLanguage": "en"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://ontheverge.app/#software",
-      "name": "verge",
-      "alternateName": "verge for Mac",
-      "description": "verge is a to-do list app for Mac that stays on screen. It rests as a slim line at the edge of your display, above your other windows, and opens when you move the pointer to it. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account.",
-      "url": "https://ontheverge.app/",
-      "image": "https://ontheverge.app/og-v2.png",
-      "applicationCategory": "BusinessApplication",
-      "applicationSubCategory": "To-do list",
-      "operatingSystem": "macOS 26+",
-      "softwareVersion": "2.1",
-      "softwareRequirements": "macOS 26 or later, Apple silicon or Intel. Voice capture needs Apple silicon with Apple Intelligence.",
-      "fileSize": "3.4 MB",
-      "downloadUrl": "https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg",
-      "releaseNotes": "https://github.com/synsur/verge-releases/releases/tag/v2.1",
-      "featureList": [
-        "Rests as a slim line (or always-visible translucent list) at the screen edge, above open and full-screen apps",
-        "Auto-docks to an unobstructed outer display edge across every Space without stealing focus",
-        "Opens when the pointer reaches the line, or with a keyboard shortcut",
-        "Paste-a-List: paste multi-line lists from Microsoft To Do, Notes, or Markdown via ⌃⌥T then ⌘V",
-        "Natural-language dates when adding tasks",
-        "Voice capture on Apple silicon Macs with Apple Intelligence",
-        "14 days of automatic local backups and JSON export",
-        "No account: tasks are stored on your Mac"
-      ],
-      "publisher": {
-        "@id": "https://ontheverge.app/#organization"
-      },
-      "offers": {
-        "@type": "Offer",
-        "url": "https://ontheverge.app/buy/",
-        "price": "29.00",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "priceSpecification": [
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "29.00",
-            "priceCurrency": "USD",
-            "priceType": "https://schema.org/ListPrice"
-          },
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "19.00",
-            "priceCurrency": "USD",
-            "priceType": "https://schema.org/SalePrice",
-            "validFrom": "2027-01-01T00:00:00Z",
-            "validThrough": "2027-02-03T08:00:00Z"
-          }
-        ]
-      }
-    }
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ontheverge.app/#organization",
+   "name": "Revhance Inc.",
+   "url": "https://ontheverge.app/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://ontheverge.app/favicons/favicon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "email": "support@ontheverge.app",
+   "sameAs": [
+    "https://revhance.com/",
+    "https://github.com/synsur/verge-releases"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://ontheverge.app/#website",
+   "url": "https://ontheverge.app/",
+   "name": "verge",
+   "alternateName": "verge for Mac",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://ontheverge.app/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://ontheverge.app/#webpage",
+   "url": "https://ontheverge.app/",
+   "name": "verge — the always-visible to-do list for Mac",
+   "description": "verge is the to-do list that lives on the edge of your Mac's screen and slides out when you reach for it. $29 once, no subscription, no account.",
+   "isPartOf": {
+    "@id": "https://ontheverge.app/#website"
+   },
+   "about": {
+    "@id": "https://ontheverge.app/#software"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://ontheverge.app/og-v3.png",
+    "width": 1200,
+    "height": 630
+   },
+   "dateModified": "2026-12-29",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://ontheverge.app/#software",
+   "name": "verge",
+   "alternateName": "verge for Mac",
+   "slogan": "the edge stays.",
+   "description": "verge is a to-do list for Mac that stays on screen. At rest it's a thin line on the edge of your display, above your other windows. Move the pointer to it and the full list slides out. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account.",
+   "url": "https://ontheverge.app/",
+   "image": "https://ontheverge.app/og-v3.png",
+   "applicationCategory": "BusinessApplication",
+   "applicationSubCategory": "To-do list",
+   "operatingSystem": "macOS 26+",
+   "softwareVersion": "2.1",
+   "softwareRequirements": "macOS 26 or later, Apple silicon or Intel. Voice capture needs Apple silicon with Apple Intelligence.",
+   "fileSize": "3.4 MB",
+   "downloadUrl": "https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg",
+   "releaseNotes": "https://github.com/synsur/verge-releases/releases/tag/v2.1",
+   "featureList": [
+    "Rests as a thin line (or an always-visible translucent list) at the screen edge, above open and full-screen apps",
+    "Docks to an unobstructed outer display edge on every Space without taking focus",
+    "Opens when the pointer rests on the line, or with a keyboard shortcut",
+    "Paste-a-List: paste multi-line lists from Microsoft To Do, Notes or Markdown via ⌃⌥T then ⌘V",
+    "Natural-language dates when adding tasks",
+    "Voice capture on Apple silicon Macs with Apple Intelligence",
+    "14 days of automatic local backups and JSON export",
+    "No account: tasks are stored on your Mac"
+   ],
+   "publisher": {
+    "@id": "https://ontheverge.app/#organization"
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://ontheverge.app/buy/",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "priceSpecification": [
+     {
+      "@type": "UnitPriceSpecification",
+      "price": "29.00",
+      "priceCurrency": "USD",
+      "priceType": "https://schema.org/ListPrice"
+     },
+     {
+      "@type": "UnitPriceSpecification",
+      "price": "19.00",
+      "priceCurrency": "USD",
+      "priceType": "https://schema.org/SalePrice",
+      "validFrom": "2027-01-01T00:00:00Z",
+      "validThrough": "2027-02-03T08:00:00Z"
+     }
+    ]
+   }
+  }
+ ]
 }
 </script>
-
-<!-- Structured Data: FAQPage (mirrors visible #faq Q&As verbatim for AI/answer engines) -->
+<!-- Mirrors the visible questions word for word (scripts/verify-webroot.sh enforces it) -->
 <script type="application/ld+json" id="vergeFaqJsonLd">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": "https://ontheverge.app/#faq",
-  "isPartOf": {
-    "@id": "https://ontheverge.app/#webpage"
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://ontheverge.app/#faq",
+ "isPartOf": {
+  "@id": "https://ontheverge.app/#webpage"
+ },
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is verge?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "verge is a to-do list for Mac that stays on screen. At rest it's a thin line on the edge of your display, above your other windows. Move the pointer to it and the full list slides out. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account."
+   }
   },
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is verge?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "verge is a to-do list app for Mac that stays on screen. It rests as a slim line at the edge of your display, above your other windows, and opens when you move the pointer to it. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How much does verge cost?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "verge costs $29 once, with no subscription. From 1 January to 2 February 2027 the launch price is $19. Every license covers 3 Macs and includes a 30-day refund. Early access is free until 31 December 2026 at 4 pm PT, and anyone who installs before then keeps verge free permanently."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "I installed verge before 31 December 2026. Do I have to pay?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You keep verge free permanently. Anyone who installs and opens verge before 31 December 2026 at 4 pm PT (midnight UTC) never pays: no card, no account, nothing to renew. If a clean reinstall of macOS removes your free access, email support@ontheverge.app and we'll send a free license key."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there a free trial?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, from 1 January 2027. New installs get 14 days free, with no card and no account; the trial starts automatically on first launch. When it ends, your tasks stay readable but editing needs a license ($29 once). Anyone who installed before 31 December 2026 at 4 pm PT never needs one."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How is verge different from Things 3, Apple Reminders and Todoist?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "They're apps you open; verge stays on screen. Things 3 ($49.99 on Mac) and Todoist (Pro $60 a year) live in windows you switch to, and Apple Reminders' desktop widgets sit behind your open windows. verge rests as a line at the screen edge above your apps, costs $29 once and needs no account. It has no iPhone app."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does verge stay visible over full-screen apps?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, from verge 2.1. The line stays above full-screen apps such as Xcode, Figma and Safari, on every desktop Space, and while it rests it doesn't take focus from the app you're working in. Move the pointer to the line, or press its keyboard shortcut, and the full list opens."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I move my tasks from Microsoft To Do or another app?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Copy the list and paste it into verge. Press ⌃⌥T, then ⌘V: verge turns each line into a task, removes bullets, numbers and checkboxes, skips lines already marked done, and reads dates such as \"Friday\" or \"June 3\". It works with text copied from Microsoft To Do, Apple Notes, Markdown files or email."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does verge have an iPhone app?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. verge is a Mac app, and your tasks are stored on your Mac. If you need your list on your iPhone too, Apple Reminders is free and syncs through iCloud; showing your Reminders lists inside verge is planned for verge 2.2. Until then, verge suits lists you work through at your desk."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Where is my data stored?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "On your Mac. verge has no account and no servers: tasks live in a local database, with 14 days of automatic backups and a JSON export. The app sends no analytics. It goes online only to check for updates and, if you buy, to activate or check your license."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is verge on the Mac App Store?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. verge is sold directly by its developer, Revhance Inc.: you download a disk image notarized by Apple, updates arrive inside the app, and Polar handles checkout, tax and refunds. You don't need an Apple Account to buy, and one license covers 3 Macs."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which Macs does verge run on?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Any Mac with macOS 26 or later, Apple silicon or Intel: verge is a universal app. Voice capture, where you speak your tasks and verge turns them into a list, needs an Apple silicon Mac with Apple Intelligence turned on. Typing and every other feature work on every supported Mac."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is verge good for ADHD?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "verge isn't built as an ADHD tool and makes no health claims. It solves one specific problem: tasks you can't see get forgotten. verge keeps your list on screen while you work, so there's no app to remember to open and nothing hidden behind other windows."
-      }
-    }
-  ]
+  {
+   "@type": "Question",
+   "name": "How much does verge cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "verge costs $29 once, with no subscription. From 1 January to 2 February 2027 the launch price is $19. One license covers up to 3 Macs, includes every 2.x update and comes with a 30-day refund."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a free trial, and what happens when it ends?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. New installs from 1 January 2027 get 14 days free, with no card and no account. The trial starts the first time you open verge. When it ends your tasks stay: you can still read them, tick them off and export everything. Adding and editing need a license."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I installed verge during early access. Do I have to pay?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Anyone who opens verge by 31 December 2026 at 4 pm PT (midnight UTC) keeps it free permanently: no card, no account, nothing to renew. If a clean reinstall of macOS removes your free access, email support@ontheverge.app and we'll send a free license key."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will it open by accident?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It's built not to. The line opens only when your pointer rests on it for half a second, so brushing past does nothing, and it ignores you while you scroll. You can also move it to the other side of the screen, or open and close it with ⌃⌥V."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does verge stay visible over full-screen apps?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, from verge 2.1. The line stays above full-screen apps such as Safari, Keynote and QuickTime Player, on every desktop Space, and while it rests it doesn't take focus from the app you're working in."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is verge different from Things 3, Apple Reminders and Todoist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They're apps you open; verge stays on screen. Things 3 ($49.99 on Mac) and Todoist (Pro $60 a year) live in windows you switch to, and Apple Reminders' desktop widgets sit behind your open windows. verge rests as a line at the screen edge above your apps, costs $29 once and needs no account. It has no iPhone app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I move my tasks from Microsoft To Do or another app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Copy the list and paste it into verge. Press ⌃⌥T, then ⌘V: verge turns each line into a task, removes bullets, numbers and checkboxes, skips lines already marked done, and reads dates such as \"Friday\" or \"June 3\". It works with text copied from Microsoft To Do, Apple Notes, Markdown files or email."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does verge have an iPhone app?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. verge is a Mac app, and your tasks are stored on your Mac. If you need your list on your iPhone too, Apple Reminders is free and syncs through iCloud; showing your Reminders lists inside verge is planned for verge 2.2. Until then, verge suits lists you work through at your desk."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is my data stored?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On your Mac. verge has no account and no server: tasks live in a local database, with 14 days of automatic backups and a JSON export. The app goes online only to check for updates and, if you buy, to activate or check your license."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which Macs does verge run on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Any Mac with macOS 26 or later, Apple silicon or Intel. Adding tasks by voice needs an Apple silicon Mac with Apple Intelligence turned on. Typing and every other feature work on every supported Mac."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is verge on the Mac App Store?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. verge is sold directly by its developer, Revhance Inc.: you download a disk image notarized by Apple, updates arrive inside the app, and Polar handles checkout, tax and refunds. You don't need an Apple Account to buy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is verge good for ADHD?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "verge isn't built as an ADHD tool and makes no health claims. It solves one specific problem: tasks you can't see get forgotten. verge keeps your list on screen while you work, so there's no app to remember to open and nothing hidden behind other windows."
+   }
+  }
+ ]
 }
 </script>
-
-<!-- Cookieless, privacy-first analytics (Umami Cloud). Zero GA4, zero ad pixels. -->
-<script defer id="umamiScript" src="https://cloud.umami.is/script.js" data-website-id="959600b8-b03a-47de-9a34-296c4b956fe7"></script>
-<script src="/js/release.js"></script>
-
-<style>
-/* =========================================================
-   TOKENS — deep dark, disciplined purple, instrument mono
-   ========================================================= */
-:root{
-  --bg:           #080610;
-  --bg-2:         #0D0A18;
-  --bg-3:         #141021;
-  --bg-4:         #1B1630;
-
-  --fg:           #F4F3FA;
-  --fg-dim:       rgba(244,243,250,0.72);
-  --fg-mute:      rgba(244,243,250,0.54);
-  --fg-faint:     rgba(244,243,250,0.32);
-  --fg-ghost:     rgba(244,243,250,0.14);
-
-  --rule:         rgba(244,243,250,0.07);
-  --rule-med:     rgba(244,243,250,0.11);
-  --rule-strong:  rgba(244,243,250,0.18);
-
-  --purple:       #8770FF;
-  --purple-hi:    #A697FF;
-  --purple-deep:  #6B52E0;
-  --purple-cta:   #6B52E0;
-  --purple-cta-hi:#7259E8;
-  --purple-dim:   rgba(135,112,255,0.13);
-  --purple-glow:  rgba(135,112,255,0.34);
-
-  --warm:         #FF9F6E;
-  --warm-glow:    rgba(255,138,92,0.30);
-  --teal:         #5ED3C0;
-  --gold:         #E8C171;
-  --sky:          #6FB4FF;
-
-  --glass:        rgba(20,16,33,0.78);
-  --glass-hi:     rgba(30,25,50,0.84);
-
-  --sans:  'Hanken Grotesk','Hanken Fallback',-apple-system,BlinkMacSystemFont,sans-serif;
-  --serif: 'Instrument Serif','Instrument Fallback',Georgia,serif;
-  --mono:  'JetBrains Mono','JetBrains Fallback',ui-monospace,'SF Mono',monospace;
-
-  --max:     1200px;
-  --gutter:  clamp(22px, 5vw, 64px);
-  --edge-w:  8px;
-
-  --ease:     cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
-html{ scroll-behavior:smooth; }
-html,body{ background:var(--bg); color:var(--fg); }
-body{
-  font-family:var(--sans);
-  font-size:16px;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-  overflow-x:hidden;
-}
-img,video,svg,canvas{ display:block; max-width:100%; }
-a{ color:inherit; text-decoration:none; }
-button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
-[hidden]{ display:none !important; }
-::selection{ background:var(--purple); color:var(--bg); }
-:focus-visible{ outline:2px solid var(--purple); outline-offset:3px; border-radius:4px; }
-
-/* Pure gradient aurora (zero CSS blur filter pass) */
-.aurora{
-  position:absolute; pointer-events:none; z-index:0;
-  width:min(920px,92vw); aspect-ratio:1.4;
-  background:radial-gradient(ellipse at center, rgba(135,112,255,0.16) 0%, rgba(135,112,255,0.04) 45%, transparent 72%);
-}
-
-.mono-label{
-  font-family:var(--mono); font-size:10.5px; font-weight:500;
-  letter-spacing:0.16em; text-transform:uppercase; color:var(--fg-mute);
-}
-.mono-label .tick{ color:var(--purple); }
-em.w{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--purple-hi); letter-spacing:0; }
-
-.h-display{
-  font-weight:800; letter-spacing:-0.042em; line-height:1.0;
-  color:var(--fg); text-transform:lowercase;
-}
-.h-section{
-  font-size:clamp(34px, 4.6vw, 56px);
-  font-weight:800; letter-spacing:-0.038em; line-height:1.04;
-  text-transform:lowercase;
-}
-.lede{ font-size:clamp(16px,1.6vw,19px); color:var(--fg-dim); font-weight:400; }
-
-/* Below-the-fold progressive reveal (hero NEVER uses .reveal so LCP paints immediately) */
-html.js .reveal{ opacity:0; transform:translateY(20px); transition:opacity 0.75s var(--ease), transform 0.75s var(--ease); }
-html.js .reveal.in{ opacity:1; transform:none; }
-html.js .reveal[data-d="1"]{ transition-delay:0.06s; }
-html.js .reveal[data-d="2"]{ transition-delay:0.12s; }
-html.js .reveal[data-d="3"]{ transition-delay:0.18s; }
-
-/* =========================================================
-   THE LIVE EDGE — desktop sliver + panel replica
-   ========================================================= */
-#edge{ position:fixed; top:0; right:0; bottom:0; z-index:90; }
-#edgeSliver{
-  position:absolute; top:0; right:0; bottom:0; width:var(--edge-w);
-  background:linear-gradient(to left, rgba(135,112,255,0.18), rgba(135,112,255,0.05));
-  border-left:1px solid rgba(135,112,255,0.16);
-  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-  cursor:pointer;
-}
-#edgeFill{
-  position:absolute; top:0; right:0; width:100%; height:0%;
-  background:linear-gradient(to bottom, var(--purple-deep), var(--purple));
-  opacity:0.85;
-  box-shadow:0 0 12px 1px var(--purple-glow);
-  transition:height 0.15s linear;
-}
-.edge-tick{
-  position:absolute; right:100%; margin-right:3px;
-  width:7px; height:2px; border-radius:1px;
-  background:var(--fg-faint);
-  transition:background 0.5s var(--ease), box-shadow 0.5s var(--ease);
-}
-.edge-tick.done{ background:var(--purple); box-shadow:0 0 6px var(--purple-glow); }
-#edgeBreath{
-  position:absolute; top:0; right:0; bottom:0; width:var(--edge-w);
-  pointer-events:none; opacity:0;
-  background:linear-gradient(to left, var(--purple-glow), transparent);
-}
-#edge.breathing #edgeBreath{ animation:breath 4.2s ease-in-out infinite; }
-@keyframes breath{ 0%,100%{opacity:0.12;} 50%{opacity:0.75;} }
-
-#edgePanel{
-  position:absolute; top:50%; right:0; transform:translate(calc(100% + 2px), -50%);
-  width:284px; max-height:82vh; overflow:hidden;
-  background:var(--glass);
-  backdrop-filter:blur(24px) saturate(1.4); -webkit-backdrop-filter:blur(24px) saturate(1.4);
-  border:1px solid rgba(244,243,250,0.09); border-right:none;
-  border-radius:16px 0 0 16px;
-  box-shadow:-24px 0 80px rgba(0,0,0,0.55), inset 0 1px 0 rgba(244,243,250,0.05);
-  transition:transform 0.55s var(--ease);
-  padding:16px 16px 14px 18px;
-}
-#edge.out #edgePanel{ transform:translate(0,-50%); }
-#edge.out #edgeSliver{ opacity:0; transition:opacity 0.3s; }
-
-.ep-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-.ep-brand{ display:flex; align-items:center; gap:7px; }
-.ep-brand svg{ width:15px; height:15px; }
-.ep-brand span{ font-size:13px; font-weight:700; letter-spacing:-0.02em; }
-.ep-section{ font-family:var(--mono); font-size:9.5px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--fg-mute); margin:10px 0 7px; }
-.ep-row{
-  position:relative; display:flex; align-items:center; gap:9px;
-  padding:6px 8px 6px 10px; border-radius:8px;
-  font-size:12.5px; color:var(--fg-dim);
-  cursor:pointer; transition:background 0.25s;
-  width:100%; text-align:left;
-}
-.ep-row:hover{ background:rgba(244,243,250,0.045); }
-.ep-row .strip{
-  position:absolute; left:0; top:15%; bottom:15%; width:2px; border-radius:1px;
-  background:transparent;
-}
-.ep-row.urgent .strip{ background:var(--warm); animation:urgentPulse 1.6s ease-in-out infinite; }
-@keyframes urgentPulse{ 0%,100%{opacity:1;} 50%{opacity:0.35;} }
-.ep-circle{
-  flex-shrink:0; width:14px; height:14px; border-radius:50%;
-  border:1.5px solid var(--fg-faint);
-  display:grid; place-items:center;
-  transition:border-color 0.3s, background 0.3s;
-}
-.ep-circle svg{ width:8px; height:8px; opacity:0; transition:opacity 0.25s; }
-.ep-row.done .ep-circle{ border-color:transparent; background:var(--fg-ghost); }
-.ep-row.done .ep-circle svg{ opacity:1; }
-.ep-row.flash .ep-circle{ border-color:transparent; background:var(--purple); box-shadow:0 0 10px var(--purple-glow); }
-.ep-title{ flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.ep-title i{ font-style:normal; position:relative; }
-.ep-title i::after{
-  content:""; position:absolute; left:0; top:52%; height:1px; width:0%;
-  background:var(--fg-mute); transition:width 0.3s var(--ease);
-}
-.ep-row.done .ep-title{ color:var(--fg-mute); }
-.ep-row.done .ep-title i::after{ width:100%; }
-.ep-chip{
-  font-family:var(--mono); font-size:8.5px; font-weight:600; letter-spacing:0.06em;
-  padding:2px 6px; border-radius:4px; flex-shrink:0;
-}
-.ep-chip.p1{ color:var(--warm); background:rgba(255,138,92,0.12); }
-.ep-rule{ height:1px; background:var(--rule); margin:11px 0 2px; }
-.ep-note{
-  display:flex; align-items:flex-start; gap:8px;
-  margin-top:9px; padding:9px 10px;
-  background:var(--purple-dim); border:1px solid rgba(135,112,255,0.16);
-  border-radius:9px;
-}
-.ep-note .pin{ font-size:10px; line-height:1.6; }
-.ep-note .body{ font-size:11px; line-height:1.5; color:var(--fg-dim); }
-.ep-note .body b{ font-weight:700; color:var(--fg); }
-.ep-note .body code{ font-family:var(--mono); font-size:9.5px; color:var(--purple-hi); }
-
-.edge-hint{
-  display:inline-flex; align-items:center; gap:10px;
-  font-family:var(--mono); font-size:11px; letter-spacing:0.08em;
-  color:var(--purple-hi);
-}
-.edge-hint .arr{ display:inline-block; animation:nudge 1.8s ease-in-out infinite; }
-@keyframes nudge{ 0%,100%{transform:translateX(0);} 50%{transform:translateX(7px);} }
-
-/* =========================================================
-   MASTHEAD
-   ========================================================= */
-.masthead{
-  position:fixed; top:0; left:0; right:var(--edge-w); z-index:80;
-  backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
-  background:rgba(8,6,16,0.72);
-  border-bottom:1px solid var(--rule);
-}
-.masthead-inner{
-  max-width:var(--max); margin:0 auto; padding:0 var(--gutter);
-  height:58px; display:flex; align-items:center; justify-content:space-between; gap:20px;
-}
-.logo{ display:flex; align-items:center; gap:9px; }
-.logo svg{ width:19px; height:19px; }
-.logo .word{ font-size:16.5px; font-weight:800; letter-spacing:-0.03em; }
-.nav-center{ display:flex; gap:26px; }
-.nav-center a{
-  font-size:13px; font-weight:500; color:var(--fg-mute);
-  transition:color 0.25s; text-transform:lowercase;
-}
-.nav-center a:hover{ color:var(--fg); }
-.mast-right{ display:flex; align-items:center; gap:16px; }
-.build-badge{
-  font-family:var(--mono); font-size:10px; letter-spacing:0.1em;
-  color:var(--fg-mute); display:flex; align-items:center; gap:6px;
-}
-.live-dot{
-  width:5px; height:5px; border-radius:50%; background:var(--purple);
-  box-shadow:0 0 7px var(--purple-glow); display:inline-block;
-  animation:breath 3s ease-in-out infinite;
-}
-.mast-cta{
-  font-size:13px; font-weight:700; letter-spacing:-0.01em;
-  padding:8px 16px; border-radius:9px;
-  background:var(--purple-cta); color:#fff;
-  transition:background 0.25s, transform 0.25s;
-}
-.mast-cta:hover{ background:var(--purple-cta-hi); transform:translateY(-1px); }
-
-/* =========================================================
-   BUTTONS & TRUST ROW
-   ========================================================= */
-.btn{
-  display:inline-flex; align-items:center; gap:10px;
-  font-size:15px; font-weight:700; letter-spacing:-0.01em;
-  padding:15px 26px; border-radius:12px;
-  transition:transform 0.3s var(--ease), background 0.3s, box-shadow 0.3s, border-color 0.3s;
-}
-.btn--primary{
-  background:var(--purple-cta); color:#fff;
-  box-shadow:0 2px 24px -4px var(--purple-glow), inset 0 1px 0 rgba(255,255,255,0.18);
-}
-.btn--primary:hover{ background:var(--purple-cta-hi); transform:translateY(-2px); box-shadow:0 8px 34px -4px var(--purple-glow), inset 0 1px 0 rgba(255,255,255,0.18); }
-.btn--ghost{
-  border:1px solid var(--rule-strong); color:var(--fg-dim);
-}
-.btn--ghost:hover{ border-color:var(--purple); color:var(--fg); }
-.btn .k{ font-family:var(--mono); font-size:11px; opacity:0.9; font-weight:500; }
-.trust-row{
-  display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px;
-  font-size:12.5px; color:var(--fg-mute); margin-top:20px;
-}
-.trust-row b{ color:var(--fg-dim); font-weight:700; }
-.trust-row .sep{ color:var(--fg-ghost); }
-.sys-note{
-  margin-top:10px; font-family:var(--mono); font-size:11px; color:var(--fg-mute);
-}
-
-/* Post-download 3-step install reveal */
-.install-drawer{
-  margin-top:20px; padding:18px 22px; border-radius:14px; max-width:600px;
-  background:var(--bg-2); border:1px solid rgba(135,112,255,0.28);
-}
-.install-drawer .head{
-  display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;
-  font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--purple-hi);
-}
-.install-drawer .close-btn{
-  min-width:44px; min-height:44px; margin:-10px -10px -10px 0;
-  display:inline-grid; place-items:center; color:var(--fg-mute);
-}
-.install-drawer ol{ padding-left:18px; font-size:13.5px; color:var(--fg-dim); display:flex; flex-direction:column; gap:6px; }
-.install-drawer code{ font-family:var(--mono); font-size:11.5px; color:var(--purple-hi); }
-
-/* =========================================================
-   1 · HERO (zero opacity:0 delay for instant LCP)
-   ========================================================= */
-.hero{
-  position:relative;
-  display:flex; flex-direction:column; justify-content:center;
-  padding:126px var(--gutter) 54px;
-  max-width:var(--max); margin:0 auto;
-}
-.hero .aurora{ top:-10%; left:-16%; }
-.hero-kicker{ margin-bottom:24px; }
-.hero-h1{
-  font-size:clamp(44px, 7.6vw, 102px);
-  max-width:12ch;
-}
-.hero-lede{
-  max-width:580px; margin-top:28px;
-  font-size:clamp(16.5px,1.75vw,20px); color:var(--fg-dim);
-}
-.hero-lede b{ color:var(--fg); font-weight:600; }
-.hero-cta-row{ display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:34px; }
-.hero-edge-hint{ margin-top:28px; }
-
-/* =========================================================
-   SECTION SHELL
-   ========================================================= */
-.section{
-  position:relative;
-  max-width:var(--max); margin:0 auto;
-  padding:clamp(76px,9vh,132px) var(--gutter);
-}
-.section-head{ max-width:740px; margin-bottom:clamp(34px,5vh,58px); }
-.section-head .mono-label{ display:block; margin-bottom:16px; }
-.section-head .sub{ margin-top:18px; max-width:580px; }
-
-/* =========================================================
-   2 · POSITIONING + DEFINITION BLOCK + THE LINE
-   ========================================================= */
-.thesis-banner{
-  padding:32px 36px; border-radius:18px;
-  background:linear-gradient(135deg, var(--bg-2), var(--bg-3));
-  border:1px solid var(--rule-med);
-  margin-bottom:22px;
-}
-.thesis-banner p{
-  font-size:clamp(22px,2.8vw,34px); font-weight:700; letter-spacing:-0.03em; line-height:1.25;
-}
-.thesis-banner p em{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--purple-hi); }
-
-.definition-box{
-  padding:24px 28px; border-radius:16px;
-  background:var(--bg-2); border:1px solid var(--rule);
-  margin-bottom:44px;
-}
-.definition-box h2{
-  font-family:var(--mono); font-size:11px; font-weight:600;
-  letter-spacing:0.14em; text-transform:uppercase; color:var(--purple-hi);
-  margin-bottom:10px;
-}
-.definition-box p{ font-size:15.5px; color:var(--fg-dim); line-height:1.65; max-width:760px; }
-
-.line-stage{
-  position:relative; height:480px;
-  background:linear-gradient(135deg, var(--bg-2), var(--bg-3));
-  border:1px solid var(--rule); border-radius:20px;
-  overflow:hidden;
-}
-.line-stage .aurora{ top:10%; right:-30%; opacity:0.7; }
-.line-wall{ position:absolute; inset:0; }
-.lr{ position:absolute; top:0; right:0; bottom:0; width:14px;
-  background:linear-gradient(to left, rgba(135,112,255,0.20), rgba(135,112,255,0.05));
-  border-left:1px solid rgba(135,112,255,0.22);
-}
-.lr-tick{ position:absolute; right:4px; width:6px; height:2.5px; border-radius:1.5px; background:rgba(244,243,250,0.5); }
-.lr-tick.proj{ background:var(--teal); }
-.lr-tick.urgent{ background:var(--warm); box-shadow:0 0 8px var(--warm-glow); animation:urgentPulse 2s ease-in-out infinite; }
-.lr-chip{ position:absolute; right:3px; width:8px; height:26px; border-radius:5px;
-  background:rgba(135,112,255,0.45); border:1px solid rgba(166,151,255,0.5);
-  backdrop-filter:blur(4px);
-}
-.lr-ring{ position:absolute; right:2.5px; width:9px; height:9px; border-radius:50%; border:1.6px solid rgba(244,243,250,0.55); }
-.lr-ring.filled{ background:var(--purple); border-color:var(--purple); box-shadow:0 0 6px var(--purple-glow); }
-.lr-glow{ position:absolute; right:0; bottom:8%; width:14px; height:120px;
-  background:linear-gradient(to left, var(--warm-glow), transparent);
-  animation:breath 4.2s ease-in-out infinite;
-}
-.annot{
-  position:absolute;
-  font-family:var(--mono); font-size:10.5px; letter-spacing:0.1em;
-  color:var(--fg-mute); text-transform:uppercase;
-  display:flex; align-items:center; gap:10px;
-  white-space:nowrap;
-}
-.annot .l{ height:1px; width:clamp(30px,6vw,110px); background:var(--rule-strong); }
-.annot .v{ color:var(--fg-dim); }
-.annot .dot{ width:4px; height:4px; border-radius:50%; background:var(--purple); box-shadow:0 0 6px var(--purple-glow); }
-.line-legend{
-  display:none; list-style:none; margin-top:16px;
-  grid-template-columns:1fr; gap:8px;
-}
-.line-legend li{
-  display:flex; align-items:center; gap:10px;
-  font-family:var(--mono); font-size:11px; letter-spacing:0.06em; color:var(--fg-dim);
-  padding:10px 14px; border-radius:10px; background:var(--bg-2); border:1px solid var(--rule);
-}
-.line-legend .dot{ width:6px; height:6px; border-radius:50%; background:var(--purple); flex-shrink:0; }
-.line-legend .dot.warm{ background:var(--warm); }
-.line-caption{
-  margin-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
-}
-
-/* =========================================================
-   3 · CAPTURE — TYPE + ON-DEVICE VOICE (BEAT 2)
-   ========================================================= */
-.dict-stage{
-  position:relative;
-  background:linear-gradient(160deg, var(--bg-2), var(--bg-3));
-  border:1px solid var(--rule); border-radius:20px;
-  padding:clamp(30px,5vw,60px);
-  min-height:440px;
-  display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:clamp(24px,4vw,60px);
-  overflow:hidden;
-}
-.dict-left{ display:flex; flex-direction:column; justify-content:center; gap:24px; }
-.dict-key{
-  display:inline-flex; align-items:center; gap:8px; align-self:flex-start;
-  font-family:var(--mono); font-size:13px; font-weight:600;
-  padding:10px 16px; border-radius:10px;
-  background:var(--bg-4); border:1px solid var(--rule-strong);
-  box-shadow:0 3px 0 rgba(0,0,0,0.4);
-  color:var(--fg-dim);
-  transition:transform 0.2s, box-shadow 0.2s, border-color 0.4s, color 0.4s;
-}
-.dict-key.held{ transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,0.4); border-color:var(--purple); color:var(--purple-hi); }
-.pill{
-  display:inline-flex; align-items:center; gap:12px; align-self:flex-start;
-  padding:12px 18px; border-radius:999px;
-  background:var(--glass-hi);
-  border:1px solid rgba(244,243,250,0.1);
-  backdrop-filter:blur(20px) saturate(1.4);
-  box-shadow:0 8px 40px rgba(0,0,0,0.45);
-  opacity:0; transform:translateY(10px) scale(0.96);
-  transition:opacity 0.4s var(--ease), transform 0.4s var(--ease);
-}
-.pill.on{ opacity:1; transform:none; }
-.pill .bars{ display:flex; align-items:center; gap:2.5px; height:16px; }
-.pill .bars span{ width:2.5px; border-radius:2px; background:var(--purple-hi); height:4px; transition:height 0.12s; }
-.pill .ptxt{ font-size:13px; color:var(--fg-dim); min-width:0; }
-.pill .ptxt .cur{ color:var(--fg); }
-.pill .stat{ font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--purple-hi); }
-.dict-filed{ display:flex; flex-direction:column; justify-content:center; gap:10px; }
-.filed-card{
-  position:relative;
-  display:flex; align-items:center; gap:10px;
-  padding:12px 14px; border-radius:12px;
-  background:var(--glass); border:1px solid rgba(244,243,250,0.08);
-  backdrop-filter:blur(16px);
-  opacity:0; transform:translateX(26px);
-  transition:opacity 0.5s var(--ease), transform 0.5s var(--ease), box-shadow 0.6s;
-}
-.filed-card.on{ opacity:1; transform:none; }
-.filed-card.glow{ box-shadow:0 0 0 1.5px var(--purple-glow), 0 6px 30px -6px var(--purple-glow); }
-.filed-card .fc-circle{ width:14px; height:14px; border-radius:50%; border:1.5px solid var(--fg-faint); flex-shrink:0; }
-.filed-card .fc-title{ font-size:13px; color:var(--fg); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.filed-card .fc-meta{ margin-left:auto; flex-shrink:0; font-family:var(--mono); font-size:9px; letter-spacing:0.06em; padding:3px 7px; border-radius:5px; }
-.fc-meta.date{ color:var(--sky); background:rgba(111,180,255,0.10); }
-.fc-meta.proj{ color:var(--teal); background:rgba(94,211,192,0.10); }
-.fc-meta.chore{ color:var(--gold); background:rgba(232,193,113,0.10); }
-.filed-toast{
-  align-self:flex-end; margin-top:6px;
-  font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
-  color:var(--purple-hi); opacity:0; transition:opacity 0.5s;
-}
-.filed-toast.on{ opacity:1; }
-.braindump{ margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:22px; }
-.bd-card{ padding:26px 28px; border-radius:16px; background:var(--bg-2); border:1px solid var(--rule); }
-.bd-card h3{ font-size:17px; font-weight:700; letter-spacing:-0.02em; margin-bottom:8px; text-transform:lowercase; }
-.bd-card p{ font-size:14px; color:var(--fg-dim); line-height:1.65; }
-.bd-card p code{ font-family:var(--mono); font-size:11.5px; color:var(--purple-hi); }
-.voice-footnote{ margin-top:16px; font-family:var(--mono); font-size:11px; color:var(--fg-mute); }
-
-/* =========================================================
-   4 · RHYTHM
-   ========================================================= */
-.rhythm-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-.rh-card{
-  position:relative; overflow:hidden;
-  padding:30px 28px 34px; border-radius:18px;
-  background:linear-gradient(150deg, var(--bg-2), var(--bg-3));
-  border:1px solid var(--rule);
-  transition:border-color 0.4s;
-}
-.rh-card:hover{ border-color:var(--rule-strong); }
-.rh-card h3{ font-size:18px; font-weight:700; letter-spacing:-0.02em; margin:22px 0 10px; text-transform:lowercase; }
-.rh-card p{ font-size:14px; color:var(--fg-dim); line-height:1.65; }
-.rh-visual{ height:86px; display:flex; align-items:center; }
-.rings{ display:flex; gap:12px; }
-.ring{ width:17px; height:17px; border-radius:50%; border:2px solid rgba(244,243,250,0.5); transition:all 0.5s var(--ease); }
-.ring.filled{ background:var(--purple); border-color:var(--purple); box-shadow:0 0 9px var(--purple-glow); }
-.ramp{ position:relative; width:100%; height:34px; border-radius:8px; overflow:hidden;
-  background:linear-gradient(to right, rgba(244,243,250,0.03), var(--purple-dim) 75%, var(--purple-glow));
-}
-.ramp .marks{ position:absolute; inset:0; display:flex; justify-content:space-between; padding:0 10px; align-items:flex-end; }
-.ramp .marks span{ font-family:var(--mono); font-size:8.5px; color:var(--fg-faint); padding-bottom:4px; }
-.sound-row{ display:flex; gap:10px; }
-.snd{
-  display:inline-flex; align-items:center; gap:8px;
-  font-family:var(--mono); font-size:11px; letter-spacing:0.05em;
-  padding:10px 14px; border-radius:9px;
-  background:var(--bg-4); border:1px solid var(--rule-med);
-  color:var(--fg-dim);
-  transition:border-color 0.25s, color 0.25s, transform 0.15s;
-}
-.snd:hover{ border-color:var(--purple); color:var(--fg); }
-.snd:active{ transform:scale(0.96); }
-.snd .ic{ color:var(--purple-hi); }
-
-/* =========================================================
-   5 · CRAFT + AT-A-GLANCE FACT TABLE
-   ========================================================= */
-.craft{ border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
-.craft-grid{ display:grid; grid-template-columns:repeat(4,1fr); border-left:1px solid var(--rule); }
-.craft-cell{ padding:30px 26px 34px; border-right:1px solid var(--rule); }
-.craft-cell .big{ font-size:clamp(26px,3vw,38px); font-weight:800; letter-spacing:-0.04em; line-height:1; margin-bottom:9px; }
-.craft-cell .big em{ font-family:var(--serif); font-style:italic; font-weight:400; color:var(--purple-hi); }
-.craft-cell .mono-label{ font-size:9.5px; }
-
-.facts-wrap{ margin-top:52px; }
-.facts-wrap h3{
-  font-family:var(--mono); font-size:11px; font-weight:600;
-  letter-spacing:0.14em; text-transform:uppercase; color:var(--purple-hi);
-  margin-bottom:14px;
-}
-.facts-table{
-  width:100%; border-collapse:collapse;
-  background:var(--bg-2); border:1px solid var(--rule); border-radius:14px; overflow:hidden;
-  font-size:14.5px;
-}
-.facts-table th,.facts-table td{
-  text-align:left; padding:13px 18px; border-bottom:1px solid var(--rule); vertical-align:top;
-}
-.facts-table tr:last-child th,.facts-table tr:last-child td{ border-bottom:none; }
-.facts-table th{
-  width:210px; font-family:var(--mono); font-size:11px; font-weight:600;
-  letter-spacing:0.08em; text-transform:uppercase; color:var(--fg-mute);
-}
-.facts-table td{ color:var(--fg-dim); }
-
-/* =========================================================
-   6 · FOUNDER NOTE
-   ========================================================= */
-.founder{ max-width:780px; }
-.founder-quote{
-  font-size:clamp(22px,2.9vw,34px); font-weight:500; letter-spacing:-0.025em; line-height:1.35;
-  color:var(--fg-dim);
-}
-.founder-quote b{ color:var(--fg); font-weight:700; }
-.founder-sig{ margin-top:28px; display:flex; align-items:center; gap:14px; }
-.founder-sig .rule{ width:44px; height:1px; background:var(--purple); }
-
-/* =========================================================
-   7 · DOWNLOAD / OFFER + FAQ
-   ========================================================= */
-.dl-card{
-  position:relative; overflow:hidden;
-  border-radius:24px;
-  background:linear-gradient(140deg, var(--bg-3), var(--bg-2) 60%);
-  border:1px solid var(--rule-med);
-  padding:clamp(34px,6vw,70px);
-  display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:clamp(28px,5vw,66px);
-  align-items:center;
-}
-.dl-card .aurora{ top:-40%; right:-20%; }
-.dl-price{ display:flex; align-items:baseline; gap:12px; margin:24px 0 8px; flex-wrap:wrap; }
-.dl-price .n{ font-size:clamp(42px,5vw,62px); font-weight:800; letter-spacing:-0.05em; }
-.dl-price .per{ font-size:14px; color:var(--fg-mute); }
-.dl-price .strike{ font-size:22px; color:var(--fg-faint); text-decoration:line-through; font-weight:600; }
-.dl-facts{ list-style:none; display:flex; flex-direction:column; gap:13px; }
-.dl-facts li{ display:flex; align-items:flex-start; gap:12px; font-size:14.5px; color:var(--fg-dim); }
-.dl-facts li svg{ flex-shrink:0; width:15px; height:15px; margin-top:3px; }
-.dl-facts li b{ color:var(--fg); font-weight:600; }
-
-.faq-section{ max-width:820px; margin:76px auto 0; }
-.faq-section .faq-heading{
-  font-size:clamp(28px,3.8vw,42px); font-weight:800; letter-spacing:-0.035em;
-  text-transform:lowercase; margin-bottom:24px;
-}
-.faq details{ border-bottom:1px solid var(--rule); }
-.faq summary{
-  cursor:pointer; list-style:none;
-  display:flex; align-items:center; justify-content:space-between; gap:20px;
-  padding:20px 4px;
-  font-size:15.5px; font-weight:600; letter-spacing:-0.015em;
-  transition:color 0.25s;
-}
-.faq summary:hover{ color:var(--purple-hi); }
-.faq summary::-webkit-details-marker{ display:none; }
-.faq summary .pm{ font-family:var(--mono); color:var(--fg-mute); font-size:14px; transition:transform 0.3s var(--ease); flex-shrink:0; }
-.faq details[open] summary .pm{ transform:rotate(45deg); }
-.faq .a{ padding:0 4px 22px; font-size:14.5px; color:var(--fg-dim); line-height:1.7; max-width:720px; }
-.faq .a a{ color:var(--purple-hi); text-decoration:underline; text-underline-offset:3px; }
-.page-updated{
-  margin-top:26px; font-family:var(--mono); font-size:11px; letter-spacing:0.08em; color:var(--fg-mute);
-}
-
-/* =========================================================
-   FOOTER
-   ========================================================= */
-footer{ position:relative; border-top:1px solid var(--rule); padding:68px var(--gutter) 44px; }
-.foot-inner{ max-width:var(--max); margin:0 auto; }
-.foot-mark{ display:flex; align-items:center; gap:14px; margin-bottom:28px; }
-.foot-mark svg{ width:32px; height:32px; }
-.foot-mark .tag{ font-family:var(--serif); font-style:italic; font-size:21px; color:var(--fg-dim); }
-.foot-cols{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px 24px; }
-.foot-cols a{
-  color:var(--fg-mute); font-size:13.5px; transition:color 0.25s;
-  display:inline-flex; align-items:center; min-height:44px; padding:0 2px;
-}
-.foot-cols a:hover{ color:var(--fg); }
-.foot-cols .col{ display:flex; gap:8px 22px; flex-wrap:wrap; }
-.foot-legal{ margin-top:32px; font-family:var(--mono); font-size:10px; letter-spacing:0.08em; color:var(--fg-mute); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-
-.mark-draw path{ stroke-dasharray:40; stroke-dashoffset:40; }
-.mark-draw.in path{ animation:draw 0.9s var(--ease) forwards; }
-.mark-draw.in path:nth-child(2){ animation-delay:0.35s; }
-@keyframes draw{ to{ stroke-dashoffset:0; } }
-
-/* =========================================================
-   PHONE / NON-MAC HANDOFF SHEET
-   ========================================================= */
-dialog#linkSheet{
-  margin:auto; border:1px solid var(--rule-strong); border-radius:20px;
-  background:var(--bg-3); color:var(--fg);
-  padding:34px 30px; max-width:400px; width:calc(100vw - 40px);
-}
-dialog#linkSheet::backdrop{ background:rgba(4,3,10,0.75); backdrop-filter:blur(8px); }
-#linkSheet h3{ font-size:20px; font-weight:800; letter-spacing:-0.03em; margin-bottom:10px; text-transform:lowercase; }
-#linkSheet p{ font-size:13.5px; color:var(--fg-dim); line-height:1.6; margin-bottom:22px; }
-#linkSheet .row{ display:flex; flex-direction:column; gap:10px; }
-#linkSheet .close{
-  position:absolute; top:8px; right:10px; min-width:44px; min-height:44px;
-  display:grid; place-items:center; font-size:18px; color:var(--fg-mute);
-}
-
-/* =========================================================
-   RESPONSIVE + MOTION
-   ========================================================= */
-@media (max-width: 1080px){
-  .craft-grid{ grid-template-columns:repeat(2,1fr); border-top:1px solid var(--rule); }
-  .rhythm-grid{ grid-template-columns:1fr; }
-  .dict-stage{ grid-template-columns:1fr; min-height:0; }
-  .dict-filed{ min-height:210px; justify-content:flex-start; }
-}
-@media (max-width: 880px){
-  :root{ --edge-w:0px; }
-  #edge{ display:none; }
-  .nav-center{ display:none; }
-  .braindump, .dl-card{ grid-template-columns:1fr; }
-  .hero-edge-hint{ display:none; }
-}
-@media (max-width: 680px){
-  .line-stage{ height:220px; }
-  .line-stage .annot{ display:none; }
-  .line-legend{ display:grid; }
-  .facts-table th{ display:block; width:auto; padding:12px 16px 2px; border-bottom:none; }
-  .facts-table td{ display:block; padding:0 16px 12px; }
-}
-@media (max-width: 600px){
-  .section{ padding:clamp(54px,8vh,78px) var(--gutter); }
-  .section-head{ margin-bottom:clamp(26px,4vh,40px); }
-  .trust-row .sep{ display:none; }
-  .trust-row{ gap:6px 18px; }
-}
-@media (max-width: 560px){
-  .build-badge{ display:none; }
-}
-@media (pointer: coarse){
-  html{ scrollbar-width:none; }
-  html::-webkit-scrollbar{ display:none; }
-}
-@media (prefers-reduced-motion: reduce){
-  html{ scroll-behavior:auto; }
-  *,*::before,*::after{ animation-duration:0.001s !important; animation-iteration-count:1 !important; transition-duration:0.001s !important; }
-  html.js .reveal{ opacity:1; transform:none; }
-}
-</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ============ THE LIVE EDGE (desktop interactive preview; decorative for a11y) ============ -->
-<div id="edge" aria-hidden="true">
-  <div id="edgeSliver">
-    <div id="edgeFill"></div>
-    <div id="edgeBreath"></div>
-  </div>
-  <div id="edgePanel">
-    <div class="ep-head">
-      <div class="ep-brand">
-        <svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#A697FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/><path d="M14.4 14.2 L14.4 3.8"/></g></svg>
-        <span>verge</span>
-      </div>
-      <span class="mono-label" style="font-size:9px;">this page</span>
-    </div>
-    <div class="ep-section">Today</div>
-    <div id="epList">
-      <button type="button" class="ep-row" data-target="hero" tabindex="-1"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">see where verge lives</span></button>
-      <button type="button" class="ep-row" data-target="line" tabindex="-1"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">watch it rest</span></button>
-      <button type="button" class="ep-row" data-target="dictation" tabindex="-1"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">say four things at once</span></button>
-      <button type="button" class="ep-row" data-target="rhythm" tabindex="-1"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">hear the day end</span></button>
-      <button type="button" class="ep-row" data-target="craft" tabindex="-1"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">check the craft</span></button>
-      <button type="button" class="ep-row urgent" data-target="download" id="epDownloadRow" tabindex="-1"><span class="strip"></span><span class="ep-circle"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.5 L4 8 L8.5 2" fill="none" stroke="#F4F3FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ep-title">put verge on your Mac</span><span class="ep-chip p1">P1</span></button>
-    </div>
-    <div class="ep-rule"></div>
-    <div class="ep-note">
-      <span class="pin">📌</span>
-      <div class="body"><b>how verge works</b><br/><code>⌃⌥T</code> quick add · <code>⇧⌘Space</code> speak · reach right to wake</div>
-    </div>
-  </div>
-</div>
-
-<!-- ============ MASTHEAD ============ -->
-<header class="masthead">
-  <div class="masthead-inner">
-    <a href="#" class="logo" aria-label="verge home">
-      <svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/><path d="M14.4 14.2 L14.4 3.8"/></g></svg>
-      <span class="word">verge</span>
-    </a>
-    <nav class="nav-center" aria-label="sections">
-      <a href="#line">at rest</a>
-      <a href="#dictation">capture</a>
-      <a href="#rhythm">rhythm</a>
-      <a href="#craft">craft</a>
-      <a href="#faq">faq</a>
-    </nav>
-    <div class="mast-right">
-      <span class="build-badge"><span class="live-dot"></span> <span data-rel="badge">v2.1</span></span>
-      <a href="#download" class="mast-cta" data-cta="masthead">get verge</a>
-    </div>
+<header class="bar" id="bar">
+  <a class="brand" href="/" aria-label="verge home"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.2 8.2 6.2 12.8 10.8 5.2"/><path d="M14.4 14.2V3.8"/></svg>verge</a>
+  <nav aria-label="Sections">
+    <a href="#why">why</a>
+    <a href="#line">the line</a>
+    <a href="#capture">adding things</a>
+    <a href="#price">price</a>
+    <a href="#faq">questions</a>
+  </nav>
+  <div class="bar-end">
+    <span class="bar-note" data-offer="navNote">$29 once</span>
+    <a class="btn btn-go" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg" data-rel="dmg" data-cta="nav"><span data-offer="cta" data-cta-label>Download for Mac</span></a>
   </div>
 </header>
 
-<main>
-<!-- ============ 1 · HERO ============ -->
-<section class="hero" id="hero">
-  <div class="aurora" aria-hidden="true"></div>
-  <div class="hero-kicker">
-    <span class="mono-label"><span class="tick">●</span>&nbsp; the always-visible to-do list for Mac</span>
-  </div>
-  <h1 class="h-display hero-h1">the to-do list that <em class="w">never</em> closes.</h1>
-  <!--
-    BUILD-MATCHED SUBHEAD — strictly one version on the site at a time:
-    - Live v2.1 (Dec 13): shown below.
-    - Swap on Mon 4 Jan (v2.1.1 with Now chip):
-      "Your next task and your next meeting stay on screen — above every app, even full-screen — and the whole list opens when you reach for it."
-  -->
-  <p class="hero-lede">
-    Your tasks rest as a slim line at the edge of your screen — above every app, even full-screen — and <b>open the moment you reach for them.</b>
-    Paste a list from any app, type with a shortcut, or speak your day, stored locally on your Mac.
-  </p>
+<main id="main">
 
-  <div class="hero-cta-row">
-    <a class="btn btn--primary" id="heroCta" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg" data-rel="dmg" data-cta="hero">
-      <span id="heroCtaLabel" data-cta-label>Download free for Mac</span> <span class="k">↓ <span data-rel="size">~3.4 MB</span></span>
-    </a>
-    <a class="btn btn--ghost" id="heroBuyCta" href="/buy/" data-buy-surface="hero" hidden>Buy — $29 once</a>
-    <a class="btn btn--ghost" id="heroSecondaryCta" href="#line">See how it works ↓</a>
-  </div>
-
-  <div class="trust-row">
-    <span><b id="heroPricePill"><span data-rel="price">$29</span> once · free early access until <span data-rel="eaEnds">31 December 2026</span></b></span><span class="sep">·</span>
-    <span>never a subscription</span><span class="sep">·</span>
-    <span>30-day refund</span><span class="sep">·</span>
-    <span data-rel="minos">macOS 26+</span><span class="sep" data-rel="portal-sep" hidden>·</span>
-    <a href="mailto:support@ontheverge.app" data-rel="portal" data-portal-hide-unset hidden style="text-decoration:underline; text-underline-offset:3px;">Lost your key?</a>
-  </div>
-  <p class="sys-note">macOS 26 or later (Apple silicon &amp; Intel) · voice sorting needs Apple silicon with Apple Intelligence</p>
-
-  <!-- Post-download 3-step install drawer (revealed on Mac download click; v2.1 steps) -->
-  <div class="install-drawer" id="installDrawer" hidden>
-    <div class="head">
-      <span>downloading verge — 3 quick steps</span>
-      <button type="button" class="close-btn" id="closeInstallDrawer" aria-label="close install instructions">✕</button>
+<!-- ================= the page's first screen is a Mac desktop, at real size ================= -->
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <h1>the edge stays.</h1>
+    <p class="lead"><b>The to-do list that lives on the edge of your Mac’s screen.</b> At rest it’s a thin line, above every app you have open. Move your pointer to it and your day slides out. Move away and it’s a line again.</p>
+    <div class="cta">
+      <a class="btn btn-go" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg" data-rel="dmg" data-cta="hero"><span data-offer="cta" data-cta-label>Download for Mac</span><svg class="only-mac" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v8M3.4 6.4 7 10l3.6-3.6M2 12.8h10"/></svg></a>
+      <a class="btn btn-line" href="/buy/" data-buy-surface="hero" hidden>Buy for $29</a>
     </div>
-    <ol>
-      <li>Open the downloaded disk image and drag <b>verge</b> into <b>Applications</b>.</li>
-      <li>Launch verge and choose <b>The Line</b> or <b>Always visible</b> (auto-docks to an unobstructed outer display edge).</li>
-      <li>Press <code>⌃⌥T</code> to add a task or paste a list with <code>⌘V</code> — or hold <code>⇧⌘Space</code> to speak your day.</li>
-    </ol>
+    <p class="fine" data-offer="line">$29 once, or $19 from 1 January to 2 February 2027.</p>
+    <p class="fine fine-2">Up to 3 Macs · 30-day refund · never a subscription · <span data-rel="minos">macOS 26+</span></p>
   </div>
 
-  <div class="hero-edge-hint">
-    <span class="edge-hint">psst — the right edge of this page? that's verge. go say hi <span class="arr">→</span></span>
+  <div class="stage" id="stage">
+    <div class="wall"></div>
+
+    <div class="worlds">
+    <div class="world on" data-world="writing">
+      <div class="win w-doc">
+        <div class="tb"><i class="tl"></i><span>For Ana and Theo</span></div>
+        <div class="page">
+          <p class="d-h">For Ana and Theo</p>
+          <p class="d-s">Saturday, draft three</p>
+          <p>I met Theo the week he moved in upstairs and flooded my kitchen. He came down with a mop, an apology and half a lemon cake. I have been getting the better end of that deal ever since.</p>
+          <p>Ana, you turned up a year later and rearranged the furniture. Nobody asked you to. It has looked right from that day on.</p>
+          <p><span class="typed">So please raise whatever is in your glass. To the</span><i class="caret"></i></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="world" data-world="video">
+      <div class="win w-film">
+        <img data-src="/assets/img/wave.webp" width="1500" height="844" alt="">
+        <i class="tl"></i>
+        <div class="hud"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11M12 2.5v11"/></svg><span>12:04</span><i class="scrub"><b></b></i><span>47:30</span></div>
+      </div>
+    </div>
+
+    <div class="world" data-world="calendar">
+      <div class="win w-cal">
+        <div class="tb"><i class="tl"></i><span class="cal-month">This week</span></div>
+        <div class="cal-head"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="cal-grid">
+          <i class="ev a" style="--d:0;--t:9.5;--h:1">Coffee with Priya</i>
+          <i class="ev b" style="--d:1;--t:11;--h:1.5">Haircut</i>
+          <i class="ev c" style="--d:1;--t:14;--h:2">Kitchen fitter</i>
+          <i class="ev a" style="--d:2;--t:10;--h:2.5">Studio morning</i>
+          <i class="ev d" style="--d:3;--t:9;--h:1">School run</i>
+          <i class="ev b" style="--d:3;--t:13;--h:2">Lunch, Jonah</i>
+          <i class="ev c" style="--d:4;--t:15;--h:1.5">Call with Maya</i>
+          <i class="ev d" style="--d:5;--t:11;--h:5">Ana and Theo</i>
+          <i class="ev a" style="--d:0;--t:16;--h:1.5">Swimming</i>
+          <i class="ev b" style="--d:6;--t:12;--h:2.5">Sunday lunch</i>
+        </div>
+      </div>
+    </div>
+
+    <div class="world" data-world="music">
+      <div class="win w-music">
+        <div class="tb"><i class="tl"></i></div>
+        <div class="m-top"><img data-src="/assets/img/cover-jelly.webp" width="560" height="560" alt=""><div><p class="m-t">Slow Water</p><p class="m-a">The Harbour Office</p><p class="m-n">Nine songs, 41 minutes</p></div></div>
+        <ol class="m-list"><li><span>Low Tide</span><time>4:12</time></li><li class="now"><span>Salt</span><time>3:38</time></li><li><span>Everything You Left</span><time>5:01</time></li><li><span>Undertow</span><time>4:44</time></li><li><span>The Long Way Back</span><time>6:20</time></li><li><span>Glass Bottom</span><time>3:55</time></li></ol>
+      </div>
+    </div>
+
+    <div class="world" data-world="browsing">
+      <div class="win w-web">
+        <div class="tb"><i class="tl"></i><span class="url">a loaf for sunday</span></div>
+        <img data-src="/assets/img/bread.webp" width="1100" height="733" alt="">
+        <div class="r-body"><p class="r-h">A loaf for Sunday</p><p class="r-s">Three hours, most of it waiting.</p><p>500 g strong white flour, 7 g yeast, 10 g salt, 320 ml warm water, a spoon of honey. Mix it, forget it, fold it once, and put the oven on early.</p></div>
+      </div>
+    </div>
+
+    </div>
+
+    <div class="switch" role="group" aria-label="Change the app behind the line">
+      <button type="button" class="pp" id="heroPause" aria-label="Pause the demo" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M3.5 2v8M8.5 2v8"/><path class="i-play" d="M3.5 1.8v8.4L10 6z"/></svg></button>
+      <button type="button" data-go="writing" aria-pressed="true">writing</button>
+      <button type="button" data-go="video" aria-pressed="false">video</button>
+      <button type="button" data-go="calendar" aria-pressed="false">calendar</button>
+      <button type="button" data-go="music" aria-pressed="false">music</button>
+      <button type="button" data-go="browsing" aria-pressed="false">browsing</button>
+    </div>
+
+    <!-- verge itself: a working copy at 1:1 (300 pt panel, 8 pt line). On desktop it is fixed
+         to the window's right edge and stays there for the whole page. -->
+    <div id="edge">
+      <div class="chip" aria-hidden="true"><i></i><span id="chipText">call the dentist · +2</span></div>
+      <button type="button" class="line" id="edgeLine" aria-expanded="false" aria-controls="panel" aria-label="Open the verge demo"><span id="lineMarks"></span></button>
+      <div class="vp" id="panel" role="region" aria-label="verge, live demo" inert></div>
+      <svg class="ghost" id="ghost" viewBox="0 0 18 26" aria-hidden="true"><path d="M1.5 1.4v18.2l4.3-4 2.9 6.9 3.1-1.3-2.9-6.8h6z"/></svg>
+      <p class="nudge" id="nudge"><span>It’s live. Reach for the edge.</span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M1 5h19M16 1l4 4-4 4"/></svg></p>
+    </div>
+  </div>
+</section>
+<script>VERGE_OFFER.apply();</script>
+
+<!-- ================= why a list you can't lose beats a list you have to open ================= -->
+<section class="why" id="why">
+  <h2><span class="soft">every other list is a place you go.</span> verge is a place you already are.</h2>
+  <p class="say">You write it down, close the window and get on with the day. By eleven the list is under five other things, and you remember it when it’s late.</p>
+  <div class="desk" id="desk">
+    <div class="desk-bar"><span id="deskClock">9:02 AM</span></div>
+    <div class="win w-list" data-at="0">
+      <div class="tb"><i class="tl"></i><span>My list</span></div>
+      <ul><li>call the dentist</li><li>book the Lisbon flights</li><li>send Maya the menu</li><li>return the library books</li><li>swap the hallway bulb</li><li>renew the parking permit</li><li>print the boarding passes</li><li>ask Jonah about Sunday</li></ul>
+    </div>
+    <div class="desk-edge"><span class="chip"><i></i>call the dentist · +2</span><span class="line"><b style="top:29%"></b><b style="top:53%"></b><b style="top:63%"></b><u></u><u></u></span></div>
+  </div>
+  <div class="desk-caps"><p id="capList">Your list, at two minutes past nine.</p><p class="cap-edge">verge, all day.</p></div>
+</section>
+
+<!-- ================= the film: real app windows pass behind a line that never moves ================= -->
+<section class="film" id="film">
+  <div class="film-head">
+    <h2>everything else moves.</h2>
+    <p class="say">A film, a long document, a deck that’s due at six. Full screen or not, on every desktop, the line stays on top and leaves your keyboard alone.</p>
+  </div>
+  <figure>
+    <div class="film-box">
+      <video id="filmVideo" muted loop playsinline preload="none" width="1600" height="900" poster="/assets/film/edge-loop.webp" aria-label="A film, a document and a slide deck pass behind the verge panel, which stays at the right edge of the screen while two chores are ticked off">
+        <source src="/assets/film/edge-loop-small.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="/assets/film/edge-loop.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="pp" id="filmPause" aria-label="Play the film" aria-pressed="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M3.5 2v8M8.5 2v8"/><path class="i-play" d="M3.5 1.8v8.4L10 6z"/></svg></button>
+    </div>
+    <figcaption>verge’s own interface over QuickTime Player, Pages and Keynote. Earth footage: NASA.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= the line, eleven times life size ================= -->
+<section class="macro dark" id="line">
+  <div class="macro-copy">
+    <h2>eight points wide. <span class="soft">your whole day on it.</span></h2>
+    <p class="say">Seven in the morning is at the top, eleven at night at the bottom. Drag through a day and watch what the line tells you.</p>
+    <div class="dayread">
+      <output id="dayTime" for="dayRange">11:20 AM</output>
+      <p id="dayLine">The dentist was due at eleven. The line glows until you deal with it.</p>
+    </div>
+    <label class="range"><span class="vh">Time of day</span><input type="range" id="dayRange" min="420" max="1380" step="5" value="680"><span class="ends"><i>7 AM</i><i>11 PM</i></span></label>
+    <dl class="parts">
+      <div><dt>The label</dt><dd>Your next event or task, by name.</dd></div>
+      <div><dt>The ticks</dt><dd>Everything with a time today, where it falls.</dd></div>
+      <div><dt>The glow</dt><dd>Something is urgent or overdue.</dd></div>
+      <div><dt>The rings</dt><dd>One for each chore. Filled means done. In the evening the open ones brighten.</dd></div>
+    </dl>
+  </div>
+  <div class="slab-wrap" aria-hidden="true">
+    <div class="hours"><span>7 AM</span><span>11 AM</span><span>3 PM</span><span>7 PM</span><span>11 PM</span></div>
+    <div class="slab" id="slab">
+      <span class="s-chip" id="sChip"><i></i><b></b></span>
+      <span class="s-now" id="sNow"></span>
+      <span class="s-marks" id="sMarks"></span>
+      <span class="s-rings" id="sRings"></span>
+    </div>
   </div>
 </section>
 
-<!--
-  VIDEO PROOF SLOT — uncomment once /assets/verge-loop-v1.mp4 (<1 MB H.264) and
-  /assets/verge-loop-v1-poster.webp exist on disk, with explicit poster, width,
-  height, preload="none", and matching VideoObject JSON-LD.
--->
-
-<!-- ============ 2 · POSITIONING, DEFINITION & AT REST ============ -->
-<section class="section" id="line">
-  <div class="thesis-banner reveal">
-    <p>Every task manager is a place you go. <em>verge is a place you already are.</em></p>
+<!-- ================= getting things in ================= -->
+<section class="cap dark" id="capture">
+  <h2>three ways in. <span class="soft">none of them is opening an app.</span></h2>
+  <div class="modes" role="tablist" aria-label="Ways to add a task">
+    <button type="button" role="tab" id="tab-type" aria-selected="true" aria-controls="qaPane" data-mode="type">type it</button>
+    <button type="button" role="tab" id="tab-paste" aria-selected="false" aria-controls="qaPane" data-mode="paste" tabindex="-1">paste it</button>
+    <button type="button" role="tab" id="tab-say" aria-selected="false" aria-controls="qaPane" data-mode="say" tabindex="-1">say it</button>
   </div>
-
-  <div class="definition-box reveal" data-d="1">
-    <h2>What is verge?</h2>
-    <p>verge is a to-do list app for Mac that stays on screen. It rests as a slim line at the edge of your display, above your other windows, and opens when you move the pointer to it. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account.</p>
+  <div class="qa-pane" id="qaPane" role="tabpanel" aria-labelledby="tab-type">
+    <form class="qa" id="qa" autocomplete="off">
+      <div class="qa-row"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><input id="qaInput" type="text" aria-label="Add a task" placeholder="collect the suit friday at 3" maxlength="90" enterkeyhint="done"><button type="submit" class="qa-add" id="qaAdd">Add</button></div>
+      <div class="qa-pills" id="qaPills" aria-live="polite"></div>
+    </form>
+    <div class="hudcard" id="hudcard" hidden><div class="h-top"><span class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b id="hudState">Listening</b></div><p id="hudText"></p></div>
+    <ul class="filed" id="filed" aria-live="polite" aria-label="Filed"></ul>
   </div>
+  <p class="how" id="how"><kbd>⌃⌥T</kbd> from any app. Write it the way you’d say it, and verge reads the date.</p>
+  <div class="tries" id="tries"></div>
+</section>
 
-  <div class="section-head">
-    <span class="mono-label reveal"><span class="tick">01</span> — at rest</span>
-    <h2 class="h-section reveal" data-d="1">always there. <em class="w">never</em> in the way.</h2>
-    <p class="lede sub reveal" data-d="2">
-      macOS desktop widgets disappear behind your open windows, and windowed apps vanish the moment you switch back to work. verge stays at the edge of your display above every window — including full-screen apps.
-    </p>
-  </div>
+<!-- ================= the morning after ================= -->
+<section class="keep" id="keep">
+  <h2>your tasks don’t leave your Mac.</h2>
+  <dl>
+    <div><dt>No account</dt><dd>Open it and start typing. There is nothing to sign up for.</dd></div>
+    <div><dt>No server</dt><dd>Your list lives on your own disk, with 14 days of automatic backups beside it. Export all of it whenever you like.</dd></div>
+    <div><dt><span data-rel="size">~3.4 MB</span></dt><dd>The whole download. Native Swift, for Apple silicon and Intel.</dd></div>
+    <div><dt>Notarized by Apple</dt><dd>Scanned before it reaches you, and downloaded straight from the people who make it. Updates arrive inside the app.</dd></div>
+  </dl>
+</section>
 
-  <div class="line-stage reveal" data-d="2" aria-label="diagram of the verge screen-edge line">
-    <div class="aurora" aria-hidden="true"></div>
-    <div class="line-wall">
-      <div class="lr" aria-hidden="true">
-        <div class="lr-chip"        style="top:7%;"></div>
-        <div class="lr-tick"        style="top:26%;"></div>
-        <div class="lr-tick proj"   style="top:33%;"></div>
-        <div class="lr-tick"        style="top:41%;"></div>
-        <div class="lr-tick urgent" style="top:52%;"></div>
-        <div class="lr-tick"        style="top:60%;"></div>
-        <div class="lr-ring filled" style="top:76%;"></div>
-        <div class="lr-ring filled" style="top:80.5%;"></div>
-        <div class="lr-ring"        style="top:85%;"></div>
-        <div class="lr-glow"></div>
-      </div>
-      <div class="annot" style="top:9%;  right:40px;"><span>pinned chips ride the edge</span><span class="l"></span><span class="dot"></span></div>
-      <div class="annot" style="top:38%; right:40px;"><span class="v">7:00 → 23:00</span><span>&nbsp;today, as tick marks</span><span class="l"></span><span class="dot"></span></div>
-      <div class="annot" style="top:50%; right:40px;"><span style="color:var(--warm);">overdue work breathes warm</span><span class="l"></span><span class="dot" style="background:var(--warm); box-shadow:0 0 6px var(--warm-glow);"></span></div>
-      <div class="annot" style="top:79%; right:40px;"><span class="v">2 of 3</span><span>&nbsp;daily chores done</span><span class="l"></span><span class="dot"></span></div>
-      <div class="annot" style="top:24%; left:36px;"><span class="dot"></span><span class="l"></span><span class="v">floats on top</span><span>&nbsp;above open &amp; full-screen apps</span></div>
-      <div class="annot" style="top:66%; left:36px;"><span class="dot"></span><span class="l"></span><span class="v">0.5s</span><span>&nbsp;dwell prevents accidental wakes</span></div>
+<section class="price" id="price">
+  <div class="price-in">
+    <h2 id="download">pay once. it stays.</h2>
+    <div class="tag"><span class="big" data-offer="priceBig">$29</span><span class="unit" data-offer="priceUnit">once, or $19 from 1 January to 2 February 2027</span></div>
+    <p class="say" data-offer="priceBody">New installs from 1 January 2027 get 14 days free, no card. If it earns its place on your screen, pay once and keep it.</p>
+    <div class="cta">
+      <a class="btn btn-go" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg" data-rel="dmg" data-cta="price"><span data-offer="cta" data-cta-label>Download for Mac</span><svg class="only-mac" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v8M3.4 6.4 7 10l3.6-3.6M2 12.8h10"/></svg></a>
+      <a class="btn btn-line" href="/buy/" data-buy-surface="price" hidden>Buy for $29</a>
     </div>
   </div>
-  <!-- Mobile legend (replaces floating annotations cleanly on <=680px screens) -->
-  <ul class="line-legend" aria-label="edge line anatomy">
-    <li><span class="dot"></span><span>Pinned note chips ride the screen edge</span></li>
-    <li><span class="dot"></span><span>7:00 → 23:00 schedule shown as tick marks</span></li>
-    <li><span class="dot warm"></span><span>Overdue work breathes warm on the edge</span></li>
-    <li><span class="dot"></span><span>Daily chore completion rings fill as you finish</span></li>
-    <li><span class="dot"></span><span>0.5s dwell prevents accidental wakes</span></li>
+  <ul class="gets">
+    <li><b>Never a subscription.</b> Every 2.x update is included.</li>
+    <li><b>Up to 3 Macs</b> on one license.</li>
+    <li><b>30 days to change your mind.</b> Email us and we refund all of it, no questions.</li>
+    <li><b>Your list is never held hostage.</b> If a trial ends, you can still read it, tick things off and export everything.</li>
+    <li><b>macOS 26 or later,</b> Apple silicon or Intel. Saying tasks aloud needs Apple silicon with Apple Intelligence.</li>
   </ul>
-  <div class="line-caption">
-    <span class="mono-label">auto-docks to an unobstructed outer edge (or pick left/right in settings)</span>
-    <span class="mono-label">wake it: reach the edge, or <span class="tick">⌃⌥V</span> to peek</span>
+</section>
+
+<section class="ask" id="faq">
+  <h2>questions.</h2>
+  <div class="faq">
+    <details data-faq="what_is_verge">
+      <summary>What is verge? <span class="pm"></span></summary>
+      <div class="a">verge is a to-do list for Mac that stays on screen. At rest it's a thin line on the edge of your display, above your other windows. Move the pointer to it and the full list slides out. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account.</div>
+    </details>
+    <details data-faq="cost">
+      <summary>How much does verge cost? <span class="pm"></span></summary>
+      <div class="a">verge costs $29 once, with no subscription. From 1 January to 2 February 2027 the launch price is $19. One license covers up to 3 Macs, includes every 2.x update and comes with a 30-day refund.</div>
+    </details>
+    <details data-faq="free_trial">
+      <summary>Is there a free trial, and what happens when it ends? <span class="pm"></span></summary>
+      <div class="a">Yes. New installs from 1 January 2027 get 14 days free, with no card and no account. The trial starts the first time you open verge. When it ends your tasks stay: you can still read them, tick them off and export everything. Adding and editing need a license.</div>
+    </details>
+    <details data-faq="early_access">
+      <summary>I installed verge during early access. Do I have to pay? <span class="pm"></span></summary>
+      <div class="a">No. Anyone who opens verge by 31 December 2026 at 4 pm PT (midnight UTC) keeps it free permanently: no card, no account, nothing to renew. If a clean reinstall of macOS removes your free access, email <a href="mailto:support@ontheverge.app">support@ontheverge.app</a> and we'll send a free license key.</div>
+    </details>
+    <details data-faq="accidental_open">
+      <summary>Will it open by accident? <span class="pm"></span></summary>
+      <div class="a">It's built not to. The line opens only when your pointer rests on it for half a second, so brushing past does nothing, and it ignores you while you scroll. You can also move it to the other side of the screen, or open and close it with ⌃⌥V.</div>
+    </details>
+    <details data-faq="fullscreen">
+      <summary>Does verge stay visible over full-screen apps? <span class="pm"></span></summary>
+      <div class="a">Yes, from verge 2.1. The line stays above full-screen apps such as Safari, Keynote and QuickTime Player, on every desktop Space, and while it rests it doesn't take focus from the app you're working in.</div>
+    </details>
+    <details data-faq="competitors">
+      <summary>How is verge different from Things 3, Apple Reminders and Todoist? <span class="pm"></span></summary>
+      <div class="a">They're apps you open; verge stays on screen. Things 3 ($49.99 on Mac) and Todoist (Pro $60 a year) live in windows you switch to, and Apple Reminders' desktop widgets sit behind your open windows. verge rests as a line at the screen edge above your apps, costs $29 once and needs no account. It has no iPhone app.</div>
+    </details>
+    <details data-faq="paste_list">
+      <summary>How do I move my tasks from Microsoft To Do or another app? <span class="pm"></span></summary>
+      <div class="a">Copy the list and paste it into verge. Press ⌃⌥T, then ⌘V: verge turns each line into a task, removes bullets, numbers and checkboxes, skips lines already marked done, and reads dates such as "Friday" or "June 3". It works with text copied from Microsoft To Do, Apple Notes, Markdown files or email.</div>
+    </details>
+    <details data-faq="iphone">
+      <summary>Does verge have an iPhone app? <span class="pm"></span></summary>
+      <div class="a">No. verge is a Mac app, and your tasks are stored on your Mac. If you need your list on your iPhone too, Apple Reminders is free and syncs through iCloud; showing your Reminders lists inside verge is planned for verge 2.2. Until then, verge suits lists you work through at your desk.</div>
+    </details>
+    <details data-faq="data_storage">
+      <summary>Where is my data stored? <span class="pm"></span></summary>
+      <div class="a">On your Mac. verge has no account and no server: tasks live in a local database, with 14 days of automatic backups and a JSON export. The app goes online only to check for updates and, if you buy, to activate or check your license.</div>
+    </details>
+    <details data-faq="macos_support">
+      <summary>Which Macs does verge run on? <span class="pm"></span></summary>
+      <div class="a">Any Mac with macOS 26 or later, Apple silicon or Intel. Adding tasks by voice needs an Apple silicon Mac with Apple Intelligence turned on. Typing and every other feature work on every supported Mac.</div>
+    </details>
+    <details data-faq="app_store">
+      <summary>Is verge on the Mac App Store? <span class="pm"></span></summary>
+      <div class="a">No. verge is sold directly by its developer, Revhance Inc.: you download a disk image notarized by Apple, updates arrive inside the app, and Polar handles checkout, tax and refunds. You don't need an Apple Account to buy.</div>
+    </details>
+    <details data-faq="adhd">
+      <summary>Is verge good for ADHD? <span class="pm"></span></summary>
+      <div class="a">verge isn't built as an ADHD tool and makes no health claims. It solves one specific problem: tasks you can't see get forgotten. verge keeps your list on screen while you work, so there's no app to remember to open and nothing hidden behind other windows.</div>
+    </details>
   </div>
 </section>
 
-<!-- ============ 3 · CAPTURE (TYPE + ON-DEVICE VOICE AS BEAT 2) ============ -->
-<section class="section" id="dictation">
-  <div class="section-head">
-    <span class="mono-label reveal"><span class="tick">02</span> — capture</span>
-    <h2 class="h-section reveal" data-d="1">type or <em class="w">say</em> your day.</h2>
-    <p class="lede sub reveal" data-d="2">
-      Hit <b style="color:var(--fg);">⌃⌥T</b> from any app to add a task with natural-language dates.
-      Or hold <b style="color:var(--fg);">⇧⌘Space</b> and say your day — verge files tasks, dates, chores, and project subtasks locally on your Mac.
-    </p>
-  </div>
-
-  <div class="dict-stage reveal" data-d="2">
-    <div class="dict-left">
-      <span class="dict-key" id="dictKey">⇧ ⌘ space <span style="opacity:0.5;">— hold</span></span>
-      <div class="pill" id="dictPill">
-        <span class="bars" id="dictBars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
-        <span class="ptxt" id="dictTxt">listening…</span>
-        <span class="stat" id="dictStat"></span>
-      </div>
-      <p style="font-size:13px; color:var(--fg-mute); max-width:380px;" id="dictHint">On-device capture: one breath in, four structured items filed.</p>
-    </div>
-    <div class="dict-filed" id="dictFiled" aria-live="polite">
-      <div class="filed-card" data-i="0"><span class="fc-circle"></span><span class="fc-title">pay rent</span><span class="fc-meta date">TOMORROW</span></div>
-      <div class="filed-card" data-i="1"><span class="fc-circle"></span><span class="fc-title">call the dentist</span><span class="fc-meta date">FRI 3 PM</span></div>
-      <div class="filed-card" data-i="2"><span class="fc-circle"></span><span class="fc-title">water the plants</span><span class="fc-meta chore">DAILY</span></div>
-      <div class="filed-card" data-i="3"><span class="fc-circle"></span><span class="fc-title">new hero section</span><span class="fc-meta proj">▸ WEBSITE</span></div>
-      <span class="filed-toast" id="dictToast">filed 4 · one to website</span>
-    </div>
-  </div>
-  <p class="voice-footnote">Voice capture needs Apple silicon with Apple Intelligence turned on. Typing works on every supported Mac.</p>
-
-  <div class="braindump">
-    <div class="bd-card reveal">
-      <h3>paste a list or type from anywhere</h3>
-      <p>Press <code>⌃⌥T</code> for Quick Add with natural dates like "Friday at 3" — or press <code>⌘V</code> to paste a whole list from Microsoft To Do, Notes, or Markdown. Plus <code>⌃⌥N</code> for a pinned note and <code>⌃⌥K</code> for the Command Palette.</p>
-    </div>
-    <div class="bd-card reveal" data-d="1">
-      <h3>brain-dump mode</h3>
-      <p>Hold <code>⇧⌘Space</code> and ramble for a minute. verge saves one clean titled note with your exact words as the body, and pulls out concrete tasks for you to accept or skip.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 4 · RHYTHM ============ -->
-<section class="section" id="rhythm">
-  <div class="section-head">
-    <span class="mono-label reveal"><span class="tick">03</span> — rhythm</span>
-    <h2 class="h-section reveal" data-d="1">it knows the <em class="w">rhythm</em> of a day.</h2>
-  </div>
-  <div class="rhythm-grid">
-    <div class="rh-card reveal">
-      <div class="rh-visual"><div class="rings" id="ringDemo">
-        <span class="ring filled"></span><span class="ring filled"></span><span class="ring"></span><span class="ring"></span><span class="ring"></span>
-      </div></div>
-      <h3>chores rest when done</h3>
-      <p>Check off a daily and it steps aside until tomorrow — no "done" clutter, no re-nagging. Its ring fills on the line and resets cleanly at midnight.</p>
-    </div>
-    <div class="rh-card reveal" data-d="1">
-      <div class="rh-visual"><div class="ramp"><div class="marks"><span>18:00</span><span>20:00</span><span>23:00</span></div></div></div>
-      <h3>evenings apply gentle pressure</h3>
-      <p>As the night runs out, unfinished rings brighten gently — a quiet visual cue, never a stressful red badge count.</p>
-    </div>
-    <div class="rh-card reveal" data-d="2">
-      <div class="rh-visual"><div class="sound-row">
-        <button type="button" class="snd" id="sndCapture"><span class="ic">●</span> hear capture</button>
-        <button type="button" class="snd" id="sndComplete"><span class="ic">✓</span> hear complete</button>
-      </div></div>
-      <h3>it sounds like water</h3>
-      <p>A subtle droplet when a thought lands. A low resolved chord when something finishes — climbing in pitch on a streak. Synthesized live, off switch included.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 5 · CRAFT + AT A GLANCE FACT TABLE ============ -->
-<section class="section craft" id="craft" style="max-width:none; padding-left:0; padding-right:calc(var(--edge-w) + 0px);">
-  <div style="max-width:var(--max); margin:0 auto; padding:0 var(--gutter);">
-    <div class="section-head">
-      <span class="mono-label reveal"><span class="tick">04</span> — craft</span>
-      <h2 class="h-section reveal" data-d="1">built like a native <em class="w">mac</em> tool.</h2>
-      <p class="lede sub reveal" data-d="2">No Electron. No mandatory accounts. No cloud holding your list hostage. verge is native Swift &amp; AppKit, signed and notarized by Apple.</p>
-    </div>
-    <div class="craft-grid reveal" data-d="2">
-      <div class="craft-cell"><div class="big"><span data-rel="size">~3.4 MB</span></div><span class="mono-label">the whole app · native swift</span></div>
-      <div class="craft-cell"><div class="big">0</div><span class="mono-label">accounts, servers, or telemetry</span></div>
-      <div class="craft-cell"><div class="big">14 <em>days</em></div><span class="mono-label">automatic rolling local backups</span></div>
-      <div class="craft-cell"><div class="big"><em>yours</em></div><span class="mono-label">local store · lossless json export</span></div>
-    </div>
-    <div class="craft-grid reveal" data-d="3" style="border-top:none;">
-      <div class="craft-cell"><div class="big">3 <em>macs</em></div><span class="mono-label">included with every license</span></div>
-      <div class="craft-cell"><div class="big"><em>siri</em></div><span class="mono-label">shortcuts &amp; app intents</span></div>
-      <div class="craft-cell"><div class="big">30 <em>days</em></div><span class="mono-label">no-questions refund guarantee</span></div>
-      <div class="craft-cell"><div class="big">once</div><span class="mono-label"><span data-rel="price">$29</span> · all 2.x updates · no subscription</span></div>
-    </div>
-
-    <!-- Static HTML fact table for humans and AI search engines -->
-    <div class="facts-wrap reveal" data-d="3">
-      <h3>verge at a glance</h3>
-      <table class="facts-table">
-        <tbody>
-          <tr><th scope="row">What it is</th><td>A to-do list for Mac that stays on screen, as a slim line (or translucent always-visible list) at the edge of your display</td></tr>
-          <tr><th scope="row">Full-screen apps</th><td>Stays visible above full-screen apps (Xcode, Figma, Safari, terminals) on every Space without stealing focus</td></tr>
-          <tr><th scope="row">Move a list in</th><td>Paste-a-List: copy plain text or checklists from any app, press ⌃⌥T then ⌘V</td></tr>
-          <tr><th scope="row">Price</th><td>$29 once, no subscription. Launch price $19 from 1 January to 2 February 2027</td></tr>
-          <tr><th scope="row">Early access</th><td>Free until 31 December 2026, 4 pm PT. Installs before then stay free permanently</td></tr>
-          <tr><th scope="row">Free trial</th><td>14 days from 1 January 2027; starts on first launch; no card</td></tr>
-          <tr><th scope="row">Refund</th><td>30 days</td></tr>
-          <tr><th scope="row">Macs per license</th><td>3</td></tr>
-          <tr><th scope="row">Requires</th><td>macOS 26 or later, Apple silicon or Intel. Voice capture needs Apple silicon with Apple Intelligence</td></tr>
-          <tr><th scope="row">App size</th><td>About 3.4 MB, native Swift and AppKit</td></tr>
-          <tr><th scope="row">Your data</th><td>Stored on your Mac. No account. 14 days of automatic local backups; JSON export</td></tr>
-          <tr><th scope="row">Updates</th><td>Automatic, inside the app (Sparkle)</td></tr>
-          <tr><th scope="row">Where to get it</th><td>Direct download, notarized by Apple. Not on the Mac App Store</td></tr>
-          <tr><th scope="row">Developer</th><td>Revhance Inc.</td></tr>
-          <tr><th scope="row">Latest version</th><td>2.1, released 13 December 2026</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 6 · FOUNDER NOTE ============ -->
-<section class="section founder" id="why">
-  <span class="mono-label reveal"><span class="tick">05</span> — why we built this</span>
-  <p class="founder-quote reveal" data-d="1" style="margin-top:24px;">
-    "I kept writing tasks down and then closing the app they lived in.
-    <b>Out of sight, out of mind — every single day.</b> So I built a to-do list that never closes.
-    It has lived at the edge of my screen ever since."
-  </p>
-  <div class="founder-sig reveal" data-d="2">
-    <span class="rule"></span>
-    <span style="font-size:13.5px; color:var(--fg-dim);">Revhance Inc.</span>
-  </div>
-</section>
-
-<!-- ============ 7 · DOWNLOAD / OFFER + BUYER FAQ ============ -->
-<section class="section" id="download">
-  <div class="dl-card reveal">
-    <div class="aurora" aria-hidden="true"></div>
-    <div>
-      <span class="mono-label"><span class="tick">06</span> — the last item on this page's list</span>
-      <h2 class="h-section" style="margin-top:16px;">put verge on your <em class="w">Mac.</em></h2>
-
-      <!-- Static text is true on every date; site.js adapts button labels on Jan 1 / Feb 3 -->
-      <div class="dl-price" id="offerPriceRow">
-        <span class="n" id="offerHeadline">$29</span>
-        <span class="per" id="offerSub">once · free early access until <span data-rel="eaEnds">31 December 2026</span></span>
-      </div>
-      <p id="offerDesc" style="font-size:14px; color:var(--fg-dim); margin-bottom:28px;">
-        Early access is free until <span data-rel="eaEnds">31 December 2026</span> at 4 pm PT, and anyone who installs before then <b style="color:var(--fg);">keeps verge free permanently.</b>
-        From 1 January 2027, new installs get a 14-day free trial; after that, verge costs <span data-rel="price">$29</span> once, or $19 until 2 February.
-      </p>
-
-      <div style="display:flex; flex-wrap:wrap; gap:12px;">
-        <a class="btn btn--primary" id="dlCta" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg" data-rel="dmg" data-cta="download">
-          <span id="dlCtaLabel" data-cta-label>Download free for Mac</span> <span class="k">↓ <span data-rel="size">~3.4 MB</span></span>
-        </a>
-        <a class="btn btn--ghost" id="dlBuyCta" href="/buy/" data-buy-surface="download_card" hidden>
-          Buy — $29 once
-        </a>
-      </div>
-
-      <div class="trust-row">
-        <span>30-day refund</span><span class="sep">·</span>
-        <span>up to 3 Macs</span><span class="sep">·</span>
-        <span data-rel="minos">macOS 26+</span><span class="sep">·</span>
-        <span>notarized by Apple</span>
-      </div>
-    </div>
-
-    <ul class="dl-facts">
-      <li><svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>Pay once, never a subscription.</b> One-time license covering up to 3 Macs and all 2.x updates.</span></li>
-      <li><svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>No account, no servers — your data stays on your Mac.</b> Local storage with 14 days of rolling backups and lossless JSON export anytime.</span></li>
-      <li><svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>30-day no-questions refund.</b> Doesn't stick? Email support within 30 days for a full refund.</span></li>
-      <li><svg viewBox="0 0 18 18" aria-hidden="true"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/></g></svg><span><b>Signed Sparkle updates.</b> Direct Apple-notarized download with fast in-app updates.</span></li>
-    </ul>
-  </div>
-
-  <!-- ============ BUYER & AI-SEARCH FAQ (12 live answers, synced 1:1 with FAQPage JSON-LD) ============ -->
-  <div class="faq-section" id="faq">
-    <h2 class="faq-heading">frequently asked questions.</h2>
-    <div class="faq">
-      <details open data-faq="what_is_verge">
-        <summary>What is verge? <span class="pm">+</span></summary>
-        <div class="a">verge is a to-do list app for Mac that stays on screen. It rests as a slim line at the edge of your display, above your other windows, and opens when you move the pointer to it. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account.</div>
-      </details>
-
-      <details open data-faq="cost">
-        <summary>How much does verge cost? <span class="pm">+</span></summary>
-        <div class="a">verge costs $29 once, with no subscription. From 1 January to 2 February 2027 the launch price is $19. Every license covers 3 Macs and includes a 30-day refund. Early access is free until 31 December 2026 at 4 pm PT, and anyone who installs before then keeps verge free permanently.</div>
-      </details>
-
-      <details open data-faq="early_access">
-        <summary>I installed verge before 31 December 2026. Do I have to pay? <span class="pm">+</span></summary>
-        <div class="a">You keep verge free permanently. Anyone who installs and opens verge before 31 December 2026 at 4 pm PT (midnight UTC) never pays: no card, no account, nothing to renew. If a clean reinstall of macOS removes your free access, email <a href="mailto:support@ontheverge.app">support@ontheverge.app</a> and we'll send a free license key.</div>
-      </details>
-
-      <details data-faq="free_trial">
-        <summary>Is there a free trial? <span class="pm">+</span></summary>
-        <div class="a">Yes, from 1 January 2027. New installs get 14 days free, with no card and no account; the trial starts automatically on first launch. When it ends, your tasks stay readable but editing needs a license ($29 once). Anyone who installed before 31 December 2026 at 4 pm PT never needs one.</div>
-      </details>
-
-      <details data-faq="competitors">
-        <summary>How is verge different from Things 3, Apple Reminders and Todoist? <span class="pm">+</span></summary>
-        <div class="a">They're apps you open; verge stays on screen. Things 3 ($49.99 on Mac) and Todoist (Pro $60 a year) live in windows you switch to, and Apple Reminders' desktop widgets sit behind your open windows. verge rests as a line at the screen edge above your apps, costs $29 once and needs no account. It has no iPhone app.</div>
-      </details>
-
-      <details data-faq="fullscreen">
-        <summary>Does verge stay visible over full-screen apps? <span class="pm">+</span></summary>
-        <div class="a">Yes, from verge 2.1. The line stays above full-screen apps such as Xcode, Figma and Safari, on every desktop Space, and while it rests it doesn't take focus from the app you're working in. Move the pointer to the line, or press its keyboard shortcut, and the full list opens.</div>
-      </details>
-
-      <details data-faq="paste_list">
-        <summary>How do I move my tasks from Microsoft To Do or another app? <span class="pm">+</span></summary>
-        <div class="a">Copy the list and paste it into verge. Press ⌃⌥T, then ⌘V: verge turns each line into a task, removes bullets, numbers and checkboxes, skips lines already marked done, and reads dates such as "Friday" or "June 3". It works with text copied from Microsoft To Do, Apple Notes, Markdown files or email.</div>
-      </details>
-
-      <details data-faq="iphone">
-        <summary>Does verge have an iPhone app? <span class="pm">+</span></summary>
-        <div class="a">No. verge is a Mac app, and your tasks are stored on your Mac. If you need your list on your iPhone too, Apple Reminders is free and syncs through iCloud; showing your Reminders lists inside verge is planned for verge 2.2. Until then, verge suits lists you work through at your desk.</div>
-      </details>
-
-      <details data-faq="data_storage">
-        <summary>Where is my data stored? <span class="pm">+</span></summary>
-        <div class="a">On your Mac. verge has no account and no servers: tasks live in a local database, with 14 days of automatic backups and a JSON export. The app sends no analytics. It goes online only to check for updates and, if you buy, to activate or check your license.</div>
-      </details>
-
-      <details data-faq="app_store">
-        <summary>Is verge on the Mac App Store? <span class="pm">+</span></summary>
-        <div class="a">No. verge is sold directly by its developer, Revhance Inc.: you download a disk image notarized by Apple, updates arrive inside the app, and Polar handles checkout, tax and refunds. You don't need an Apple Account to buy, and one license covers 3 Macs.</div>
-      </details>
-
-      <details data-faq="macos_support">
-        <summary>Which Macs does verge run on? <span class="pm">+</span></summary>
-        <div class="a">Any Mac with macOS 26 or later, Apple silicon or Intel: verge is a universal app. Voice capture, where you speak your tasks and verge turns them into a list, needs an Apple silicon Mac with Apple Intelligence turned on. Typing and every other feature work on every supported Mac.</div>
-      </details>
-
-      <details data-faq="adhd">
-        <summary>Is verge good for ADHD? <span class="pm">+</span></summary>
-        <div class="a">verge isn't built as an ADHD tool and makes no health claims. It solves one specific problem: tasks you can't see get forgotten. verge keeps your list on screen while you work, so there's no app to remember to open and nothing hidden behind other windows.</div>
-      </details>
-    </div>
-    <p class="page-updated">Updated 13 December 2026 · verge 2.1</p>
-  </div>
-</section>
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer>
-  <div class="foot-inner">
-    <div class="foot-mark">
-      <svg class="mark-draw" id="footMark" viewBox="0 0 18 18" aria-label="verge mark"><g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/><path d="M14.4 14.2 L14.4 3.8"/></g></svg>
-      <span class="tag">on the verge.</span>
-    </div>
-    <div class="foot-cols">
-      <div class="col">
-        <a href="#line">at rest</a>
-        <a href="#dictation">capture</a>
-        <a href="#craft">craft</a>
-        <a href="#faq">faq</a>
-        <a href="#download">download</a>
-      </div>
-      <div class="col">
-        <a href="mailto:support@ontheverge.app" data-rel="portal" data-portal-hide-unset hidden>lost your key?</a>
-        <a href="/privacy.html">privacy</a>
-        <a href="/terms.html">terms</a>
-        <a href="mailto:support@ontheverge.app">support@ontheverge.app</a>
-      </div>
-    </div>
-    <div class="foot-legal">
-      <span>© <span id="year">2026</span> Revhance Inc. · ontheverge.app</span>
-      <span>made for macOS · not affiliated with Apple</span>
-    </div>
+<footer class="close dark">
+  <svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.2 8.2 6.2 12.8 10.8 5.2"/><path d="M14.4 14.2V3.8"/></svg>
+  <p class="sign">the edge stays.</p>
+  <a class="btn btn-go" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg" data-rel="dmg" data-cta="close"><span data-offer="cta" data-cta-label>Download for Mac</span></a>
+  <p class="fine" data-offer="line">$29 once, or $19 from 1 January to 2 February 2027.</p>
+  <div class="links">
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+    <a href="https://polar.sh/revhance-inc/portal" data-rel="portal">Lost your key?</a>
+    <a href="mailto:support@ontheverge.app">support@ontheverge.app</a>
+    <span>© <span id="year">2026</span> Revhance Inc. Not affiliated with Apple.</span>
   </div>
 </footer>
 
-<!-- ============ PHONE / NON-MAC HANDOFF SHEET ============ -->
-<dialog id="linkSheet" aria-labelledby="linkSheetTitle">
-  <button type="button" class="close" id="sheetClose" aria-label="close">✕</button>
-  <h3 id="linkSheetTitle">verge is a mac app.</h3>
-  <p>You're not on a Mac right now. Send yourself the link so you can grab verge when you're back at your desk.</p>
-  <div class="row">
-    <button type="button" class="btn btn--primary" id="sheetShare" style="justify-content:center;" hidden>Send to my Mac</button>
-    <a class="btn btn--primary" id="sheetMail" href="#" style="justify-content:center;">Email me the link</a>
-    <button type="button" class="btn btn--ghost" id="sheetCopy" style="justify-content:center;">Copy link</button>
-  </div>
-</dialog>
-
-<script src="/js/site.js"></script>
-<script>
-(function(){
-'use strict';
-
-const REDUCED      = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FINE_POINTER = window.matchMedia('(pointer: fine)').matches;
-
-const $  = (s, r) => (r || document).querySelector(s);
-const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-/* ---------- Reveal on scroll (below fold only) ---------- */
-const revealIO = new IntersectionObserver((es) => {
-  es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); revealIO.unobserve(e.target); } });
-}, { threshold: 0.12 });
-$$('.reveal').forEach(el => revealIO.observe(el));
-
-const markIO = new IntersectionObserver((es) => {
-  es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); markIO.unobserve(e.target); } });
-}, { threshold: 0.6 });
-if ($('#footMark')) markIO.observe($('#footMark'));
-
-/* ---------- Synthesized audio (ported from SoundService.swift) ---------- */
-let actx = null, soundOn = false, comboStep = 0, lastComplete = 0;
-function audio(){ if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; }
-function tone(ctx, freq, freqEnd, dur, amp, type, when){
-  const o = ctx.createOscillator(), g = ctx.createGain();
-  o.type = type || 'sine';
-  o.frequency.setValueAtTime(freq, when);
-  if (freqEnd) o.frequency.exponentialRampToValueAtTime(freqEnd, when + dur);
-  g.gain.setValueAtTime(0, when);
-  g.gain.linearRampToValueAtTime(amp, when + 0.006);
-  g.gain.exponentialRampToValueAtTime(0.0004, when + dur);
-  o.connect(g).connect(ctx.destination);
-  o.start(when); o.stop(when + dur + 0.02);
-}
-function playCapture(){
-  const ctx = audio(), t = ctx.currentTime;
-  tone(ctx, 520, 980, 0.085, 0.16, 'sine', t);
-}
-function playComplete(){
-  const ctx = audio(), t = ctx.currentTime, now = performance.now();
-  comboStep = (now - lastComplete < 8000) ? Math.min(comboStep + 1, 5) : 0;
-  lastComplete = now;
-  const m = Math.pow(2, (2 * comboStep) / 12);
-  tone(ctx, 220 * m, null, 0.19, 0.15, 'sine', t);
-  tone(ctx, 330 * m, null, 0.19, 0.07, 'sine', t);
-  tone(ctx, 440 * m, null, 0.16, 0.045,'sine', t);
-}
-$('#sndCapture')?.addEventListener('click', () => { soundOn = true; playCapture(); });
-$('#sndComplete')?.addEventListener('click', () => { soundOn = true; playComplete(); });
-
-/* ---------- THE LIVE EDGE (desktop only) ---------- */
-const edge   = $('#edge');
-const sliver = $('#edgeSliver');
-const fill   = $('#edgeFill');
-const panel  = $('#edgePanel');
-const rows   = $$('.ep-row');
-rows.forEach(r => { const t = $('.ep-title', r); t.innerHTML = '<i>' + t.textContent + '</i>'; });
-const SECTIONS = ['hero','line','dictation','rhythm','craft','download'];
-const secEls   = SECTIONS.map(id => document.getElementById(id));
-const doneSet  = new Set();
-let pinned = false, retreatTimer = null, peeksUsed = 0;
-const DESKTOP_EDGE = window.matchMedia('(min-width: 881px)');
-
-const ticks = [];
-function layoutTicks(){
-  ticks.forEach(t => t.remove()); ticks.length = 0;
-  if (!DESKTOP_EDGE.matches) return;
-  const docH = document.documentElement.scrollHeight - innerHeight;
-  secEls.forEach((el, i) => {
-    if (!el) return;
-    const t = document.createElement('div');
-    t.className = 'edge-tick' + (doneSet.has(SECTIONS[i]) ? ' done' : '');
-    t.style.top = clamp((el.offsetTop / Math.max(docH, 1)) * 100, 1.5, 97) + '%';
-    edge.appendChild(t); ticks.push(t);
-  });
-}
-
-function wake(){ clearTimeout(retreatTimer); edge.classList.add('out'); }
-function retreat(delay){
-  clearTimeout(retreatTimer);
-  retreatTimer = setTimeout(() => { if (!pinned) edge.classList.remove('out'); }, delay == null ? 420 : delay);
-}
-if (FINE_POINTER){
-  let raf = 0;
-  addEventListener('mousemove', (e) => {
-    if (raf || !DESKTOP_EDGE.matches) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      const fromRight = innerWidth - e.clientX;
-      if (fromRight < 90) wake();
-      else if (fromRight > 360 && edge.classList.contains('out') && !pinned) retreat();
-    });
-  }, { passive: true });
-}
-sliver.addEventListener('click', () => {
-  if (!DESKTOP_EDGE.matches) return;
-  pinned = !edge.classList.contains('out');
-  pinned ? wake() : retreat(0);
-});
-panel.addEventListener('mouseleave', () => { if (!pinned) retreat(); });
-
-function isDownloadInView(){
-  const dl = document.getElementById('download');
-  if (!dl) return false;
-  const r = dl.getBoundingClientRect();
-  return r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15;
-}
-
-function peek(){
-  if (peeksUsed >= 2 || edge.classList.contains('out') || !DESKTOP_EDGE.matches || REDUCED || isDownloadInView()) return;
-  peeksUsed++; wake(); retreat(1500);
-}
-rows.forEach(row => row.addEventListener('click', () => {
-  document.getElementById(row.dataset.target)?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
-}));
-
-function completeSection(id){
-  if (doneSet.has(id) || id === 'download') return;
-  doneSet.add(id);
-  const idx = SECTIONS.indexOf(id);
-  const r = rows[idx];
-  if (r){
-    r.classList.add('flash');
-    setTimeout(() => { r.classList.remove('flash'); r.classList.add('done'); }, 850);
-  }
-  if (ticks[idx]) ticks[idx].classList.add('done');
-  if (soundOn) playComplete();
-  peek();
-}
-function completeDownload(){
-  if (doneSet.has('download')) return;
-  doneSet.add('download');
-  const r = $('#epDownloadRow');
-  if (r){
-    r.classList.remove('urgent');
-    r.classList.add('flash');
-    setTimeout(() => { r.classList.remove('flash'); r.classList.add('done'); }, 850);
-  }
-  ticks[SECTIONS.indexOf('download')]?.classList.add('done');
-  edge.classList.remove('breathing');
-  if (soundOn) playComplete();
-}
-
-/* Hook called by /js/site.js on confirmed Mac download click */
-const installDrawer = $('#installDrawer');
-window.__vergeOnMacDownload = function(){
-  completeDownload();
-  if (installDrawer) installDrawer.hidden = false;
-};
-$('#closeInstallDrawer')?.addEventListener('click', () => { if (installDrawer) installDrawer.hidden = true; });
-
-let sRaf = 0;
-function onScroll(){
-  if (sRaf) return;
-  sRaf = requestAnimationFrame(() => {
-    sRaf = 0;
-    const docH = document.documentElement.scrollHeight - innerHeight;
-    fill.style.height = (clamp(scrollY / Math.max(docH, 1), 0, 1) * 100) + '%';
-    const probe = scrollY + innerHeight * 0.42;
-    secEls.forEach((el, i) => {
-      if (!el || SECTIONS[i] === 'download') return;
-      if (probe > el.offsetTop + el.offsetHeight * 0.78) completeSection(SECTIONS[i]);
-    });
-    if (edge.classList.contains('out') && !pinned && isDownloadInView() && !edge.matches(':hover')) {
-      retreat(0);
-    }
-  });
-}
-addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', () => { layoutTicks(); onScroll(); });
-addEventListener('load',   () => { layoutTicks(); onScroll(); });
-layoutTicks();
-if (!REDUCED) edge.classList.add('breathing');
-
-/* ---------- DICTATION LOOP ---------- */
-const dictKey  = $('#dictKey'),  dictPill = $('#dictPill'),
-      dictTxt  = $('#dictTxt'),  dictStat = $('#dictStat'),
-      dictBars = $$('#dictBars span'), dictToast = $('#dictToast'),
-      filedCards = $$('.filed-card');
-const SPOKEN = 'pay rent tomorrow… call the dentist friday at 3… water the plants every day… and add a subtask to website called new hero section';
-let dictRunning = false, dictInView = false, barsTimer = null;
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-
-function barsLive(on){
-  clearInterval(barsTimer);
-  if (on){
-    barsTimer = setInterval(() => {
-      dictBars.forEach(b => b.style.height = (3 + Math.random() * 13) + 'px');
-    }, 90);
-  } else {
-    dictBars.forEach(b => b.style.height = '4px');
-  }
-}
-function dictReset(){
-  dictKey.classList.remove('held');
-  dictPill.classList.remove('on');
-  dictStat.textContent = '';
-  filedCards.forEach(c => c.classList.remove('glow'));
-  barsLive(false);
-}
-async function dictLoop(){
-  if (dictRunning) return;
-  dictRunning = true;
-  while (dictInView && !document.hidden){
-    dictReset();
-    await sleep(900); if (!dictInView) break;
-    dictKey.classList.add('held');
-    dictToast.classList.remove('on');
-    filedCards.forEach(c => c.classList.remove('on'));
-    await sleep(480);
-    dictPill.classList.add('on');
-    dictTxt.innerHTML = '<span class="cur">listening…</span>';
-    barsLive(true);
-    const words = SPOKEN.split(' ');
-    let text = '';
-    for (const w of words){
-      if (!dictInView) break;
-      text += (text ? ' ' : '') + w;
-      const win = text.length > 42 ? '…' + text.slice(-40) : text;
-      dictTxt.innerHTML = '<span class="cur">' + win.replace(/</g,'&lt;') + '</span>';
-      await sleep(115 + Math.random() * 70);
-    }
-    if (!dictInView) break;
-    dictKey.classList.remove('held');
-    barsLive(false);
-    dictStat.textContent = 'sorting…';
-    await sleep(780); if (!dictInView) break;
-    dictPill.classList.remove('on');
-    dictStat.textContent = '';
-    for (let i = 0; i < filedCards.length; i++){
-      const c = filedCards[i];
-      c.classList.add('on','glow');
-      if (soundOn) playCapture();
-      setTimeout(() => c.classList.remove('glow'), 1300);
-      await sleep(170);
-    }
-    dictToast.classList.add('on');
-    await sleep(5600);
-  }
-  dictRunning = false;
-  if (!dictInView) dictStaticState();
-}
-function dictStaticState(){
-  dictReset();
-  filedCards.forEach(c => c.classList.add('on'));
-  dictToast.classList.add('on');
-}
-if (REDUCED){
-  dictStaticState();
-} else {
-  const dictIO = new IntersectionObserver((es) => {
-    es.forEach(e => { dictInView = e.isIntersecting; if (dictInView) dictLoop(); });
-  }, { threshold: 0.35 });
-  dictIO.observe($('#dictation'));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && dictInView) dictLoop(); });
-}
-})();
-</script>
+<script src="/js/site.js?v=3"></script>
+<script src="/js/home.js?v=3"></script>
 </body>
 </html>

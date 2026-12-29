@@ -1,18 +1,19 @@
 # verge
 
-> verge is a to-do list app for Mac that stays on screen. It rests as a slim line at the edge of your display, above your other windows, and opens when you move the pointer to it. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account.
+> the edge stays. verge is a to-do list app for Mac that stays on screen. It rests as a thin line on the edge of your display, above your other windows, and slides out when you move the pointer to it. It costs $29 once with no subscription, runs on macOS 26 or later, and keeps your tasks on your Mac with no account.
 
 verge is made by Revhance Inc. Support: support@ontheverge.app
 
 ## Facts
 - Category: Always-visible to-do list for Mac (verge for Mac).
+- Who it is for: Anyone who works at a Mac and loses track of tasks once a list is behind other windows.
 - Price: $29 once, no subscription. Launch price $19 from 1 January to 2 February 2027 (23:59 PT / 3 Feb 08:00 UTC).
 - Early access: Free until 31 December 2026 at 4 pm PT (midnight UTC). Anyone who installs before then keeps verge free permanently.
 - Free trial: 14 days from first launch, no card, for installs from 1 January 2027. After expiry, tasks stay readable and exportable as lossless JSON.
 - Refund & seats: 30-day no-questions refund. One license covers up to 3 Macs and includes all 2.x updates.
 - System requirements: macOS 26 or later (universal binary for Apple silicon and Intel). Voice capture needs Apple silicon with Apple Intelligence enabled; typing works on every supported Mac.
 - Architecture & size: Native Swift and AppKit, about 3.4 MB.
-- Full-screen & resting modes: Stays visible above full-screen apps (Xcode, Figma, Safari, terminals) on every Space without stealing focus. Choose The Line or Always visible; auto-docks to an unobstructed outer display edge.
+- Full-screen & resting modes: Stays visible above full-screen apps (Safari, Keynote, QuickTime Player and others) on every Space without stealing focus. Choose The Line or Always visible; auto-docks to an unobstructed outer display edge.
 - Move a list in (Paste-a-List): Copy any plain-text list or checklist from Microsoft To Do, Apple Notes, Markdown, or email, press ⌃⌥T then ⌘V — verge splits lines into tasks, strips bullets/checkboxes, skips done lines, and parses natural dates.
 - Privacy & storage: Stored locally on your Mac. No account, no cloud server, no app telemetry. 14 days of automatic local backups and lossless JSON export.
 - Distribution: Direct download notarized by Apple, automatic updates via Sparkle, not on the Mac App Store. Payments and license keys handled by Polar.

@@ -7,65 +7,38 @@
 <title>Get verge — checkout</title>
 <link rel="icon" href="/favicons/favicon.ico" sizes="any" />
 <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" />
-<meta name="theme-color" content="#080610" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
+<meta name="theme-color" content="#DCE4F3" />
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-latin.woff2" crossorigin />
 <link rel="stylesheet" href="/assets/fonts.css" />
+<link rel="stylesheet" href="/assets/site.css?v=3" />
 <!-- Umami Cloud: single canonical emitter of Buy Click -->
 <script defer id="umamiScript" src="https://cloud.umami.is/script.js" data-website-id="959600b8-b03a-47de-9a34-296c4b956fe7"></script>
-<script src="/js/release.js"></script>
-<style>
-  :root{
-    --bg:#080610; --bg-2:#0D0A18; --fg:#F4F3FA; --fg-dim:rgba(244,243,250,0.72);
-    --fg-mute:rgba(244,243,250,0.56); --rule:rgba(244,243,250,0.09);
-    --purple:#8770FF; --purple-hi:#A697FF;
-    --purple-cta:#6B52E0; --purple-cta-hi:#7259E8;
-    --sans:'Hanken Grotesk','Hanken Fallback',-apple-system,BlinkMacSystemFont,sans-serif;
-    --mono:'JetBrains Mono','JetBrains Fallback',ui-monospace,'SF Mono',monospace;
-  }
-  *{ box-sizing:border-box; margin:0; padding:0; }
-  html,body{ min-height:100%; background:var(--bg); color:var(--fg); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
-  body{ display:grid; place-items:center; padding:24px; }
-  .card{ text-align:center; max-width:440px; width:100%; background:var(--bg-2); border:1px solid var(--rule); border-radius:20px; padding:36px 30px; }
-  svg{ width:28px; height:28px; margin:0 auto 18px; }
-  h1{ font-size:24px; font-weight:800; letter-spacing:-0.03em; margin-bottom:12px; text-transform:lowercase; }
-  p{ font-size:14.5px; color:var(--fg-dim); line-height:1.6; margin-bottom:22px; }
-  a.btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    padding:13px 22px; border-radius:11px;
-    background:var(--purple-cta); color:#fff; font-weight:700; font-size:14.5px;
-    text-decoration:none;
-  }
-  a.btn:hover{ background:var(--purple-cta-hi); }
-  .meta{ margin-top:20px; font-family:var(--mono); font-size:11px; color:var(--fg-mute); }
-  .meta a{ color:var(--purple-hi); text-decoration:underline; }
-  [hidden]{ display:none !important; }
-</style>
+<script src="/js/release.js?v=3"></script>
 </head>
-<body>
+<body class="solo">
   <main class="card">
-    <svg viewBox="0 0 18 18" aria-hidden="true">
-      <g fill="none" stroke="#8770FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3.2 8.2 L6.2 12.8 L10.8 5.2"/>
-        <path d="M14.4 14.2 L14.4 3.8"/>
-      </g>
-    </svg>
-
-    <h1 id="buyHeading">verge is free until 31 december.</h1>
+    <a class="brand" href="/" aria-label="verge home"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.2 8.2 6.2 12.8 10.8 5.2"/><path d="M14.4 14.2V3.8"/></svg>verge</a>
+    <h1 id="buyHeading">verge is free until 31 December.</h1>
 
     <!-- Shown during free early access (before 2027-01-01T00:00:00Z) so nobody pays while free -->
     <div id="earlyAccessState">
-      <p>Early access runs until 31 December 2026 at 4 pm PT (midnight UTC), and anyone who installs before then keeps verge free permanently. No checkout needed.</p>
-      <a class="btn" id="eaDownloadBtn" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg">Download free for Mac ↓</a>
-      <p class="meta"><a href="/">Back to ontheverge.app</a> · <a href="mailto:support@ontheverge.app">support@ontheverge.app</a></p>
+      <p>There’s nothing to buy yet. Open verge on your Mac by 31 December 2026, 4 pm PT (midnight UTC), and it stays free for good.</p>
+      <div class="actions"><a class="btn btn-go" id="eaDownloadBtn" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg">Download free for Mac</a></div>
     </div>
 
     <!-- Active from 2027-01-01T00:00:00Z once Polar checkout URL is configured in /js/release.js -->
     <div id="checkoutState" hidden>
-      <p>Taking you to Polar to complete your one-time verge license. 30-day no-questions refund · up to 3 Macs.</p>
-      <a class="btn" id="checkoutFallback" href="/#download">Continue to checkout →</a>
-      <p class="meta" id="portalMeta"><a href="/">Back to ontheverge.app</a> · <a href="mailto:support@ontheverge.app">support@ontheverge.app</a></p>
+      <p><b id="buyPrice">$29 once.</b> Polar takes the payment and issues your license key. Up to 3 Macs, and 30 days to change your mind.</p>
+      <div class="actions"><a class="btn btn-go" id="checkoutFallback" href="/#download">Continue to checkout</a></div>
     </div>
+    <noscript><p>Checkout needs JavaScript. If you’d rather leave it off, email support@ontheverge.app and we’ll send you a link.</p></noscript>
   </main>
+  <footer class="solo-foot">
+    <a href="/">Back to verge</a>
+    <a href="https://polar.sh/revhance-inc/portal" id="portalLink" hidden>Lost your key?</a>
+    <a href="mailto:support@ontheverge.app">support@ontheverge.app</a>
+  </footer>
 
 <script>
 (function(){
@@ -75,6 +48,8 @@
   var coState = document.getElementById('checkoutState');
   var eaBtn   = document.getElementById('eaDownloadBtn');
   if (eaBtn && REL.dmgURL) eaBtn.href = REL.dmgURL;
+  /* A phone has no use for a disk image; the homepage offers Send to Mac. */
+  if (eaBtn && window.VERGE_OFFER && !window.VERGE_OFFER.isMac) { eaBtn.href = '/'; eaBtn.textContent = 'See verge'; }
 
   var launchStart = Date.parse(REL.launchStart || '2027-01-01T00:00:00Z');
   var isPaidEra   = !isNaN(launchStart) && Date.now() >= launchStart;
@@ -90,10 +65,13 @@
   if (coState) coState.hidden = false;
   var heading = document.getElementById('buyHeading');
   if (heading) heading.textContent = 'opening checkout…';
+  var offer = window.VERGE_OFFER && window.VERGE_OFFER.copy();
+  var price = document.getElementById('buyPrice');
+  if (price && offer) price.textContent = offer.priceBig + ' once.';
 
   if (REL.portalURL) {
-    var pm = document.getElementById('portalMeta');
-    if (pm) pm.innerHTML = 'Need an existing key? <a href="' + REL.portalURL + '">Polar Customer Portal</a>';
+    var portal = document.getElementById('portalLink');
+    if (portal) { portal.href = REL.portalURL; portal.hidden = false; }
   }
 
   /* Forward ONLY Polar-documented query parameters (utm_* and reference_id) */
