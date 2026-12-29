@@ -180,7 +180,7 @@ button.vr:hover .o{ border-color:rgba(255,255,255,.8); }
 .desk-caps p:first-child{ color:var(--ink-2); font-weight:500; }
 
 /* =====================  dusk: the film  ===================== */
-.film{ padding:clamp(40px,6vh,80px) var(--gutter) clamp(70px,10vh,120px); background:linear-gradient(180deg,#F6F7FB 0%,#F6F1EF 26%,#EFCFBE 44%,#B895A0 58%,#566090 72%,#1E2347 87%,#0B0A13 100%); }
+.film{ padding:clamp(76px,11vh,130px) var(--gutter) clamp(70px,10vh,120px); background:linear-gradient(180deg,#F6F7FB 0%,#F6F1EF 26%,#EFCFBE 44%,#B895A0 58%,#566090 72%,#1E2347 87%,#0B0A13 100%); }
 .film>*{ max-width:var(--max); margin-inline:auto; }
 .film-head{ display:grid; grid-template-columns:1.25fr 1fr; gap:24px 60px; align-items:end; }
 .film-head .say{ padding-bottom:.4em; }

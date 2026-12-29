@@ -165,7 +165,7 @@ document.addEventListener('pointerdown', e => {
 
 /* =====================  worlds behind the line  ===================== */
 const worlds = $$('.world'), goBtns = $$('[data-go]');
-let current = 'writing', swiping = 0;
+let current = 'video', swiping = 0;
 function loadImages(root) { $$('img[data-src]', root).forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); }
 function goWorld(name) {
   if (name === current) return;
@@ -226,14 +226,14 @@ async function play() {
   const away = async () => { moveGhost(-430 * u, 330); if (!await wait(520)) return false; setOpen(false); return wait(760); };
 
   if (!await wait(420)) return;
-  setOpen(true); typeToast();
+  setOpen(true);
   if (!await wait(1500)) return;
   ghost.classList.add('on'); moveGhost(-190 * u, 420); if (!await wait(80)) return;
   if (!await tick('plants')) return;
   if (!await away()) return;
   for (let lap = 0; ; lap++) {
     ghost.classList.remove('on');
-    goWorld('video');     if (!await wait(2300)) return;
+    goWorld('writing'); typeToast(); if (!await wait(3100)) return;
     goWorld('calendar');  if (!await wait(1200)) return;
     if (lap === 0 && WIDE.matches) nudge.classList.add('on');
     if (!await reach(300)) return;
@@ -247,17 +247,20 @@ async function play() {
     if (!await wait(500)) return;
     ghost.classList.remove('on');
     /* the panel stays open while the app behind it changes, then the day starts over */
-    goWorld('writing'); typeToast(); if (!await wait(2600)) return;
+    goWorld('video');     if (!await wait(2600)) return;
     setOpen(false); if (!await wait(900)) return;
     items = START(); doneToday = 1; render();
     if (lap === 2) { setPaused(true); setOpen(true); return; }
   }
 }
+/* On a wide screen the list tucks away early, before it can cover the film below. */
 new IntersectionObserver(es => {
-  heroOn = es[0].isIntersecting;
+  const was = heroOn;
+  heroOn = es[es.length - 1].intersectionRatio >= (WIDE.matches ? .78 : .35);
   edge.classList.toggle('away', !heroOn);
   if (!heroOn && !touched) { ghost.classList.remove('on'); if (WIDE.matches) setOpen(false); }
-}, { threshold: .35 }).observe(stage);
+  if (heroOn && !was && !touched && !paused) play();
+}, { threshold: [.35, .78] }).observe(stage);
 
 render();
 if (REDUCED) { setOpen(true); typeToast(); setPaused(true); } else { play(); }

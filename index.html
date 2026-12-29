@@ -32,7 +32,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-latin.woff2" crossorigin />
 <link rel="stylesheet" href="/assets/fonts.css" />
 <link rel="stylesheet" href="/assets/site.css?v=3" />
-<link rel="stylesheet" href="/assets/home.css?v=3" />
+<link rel="stylesheet" href="/assets/home.css?v=4" />
 <script defer id="umamiScript" src="https://cloud.umami.is/script.js" data-website-id="959600b8-b03a-47de-9a34-296c4b956fe7"></script>
 <script src="/js/release.js?v=3"></script>
 
@@ -271,9 +271,9 @@
 <header class="bar" id="bar">
   <a class="brand" href="/" aria-label="verge home"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.2 8.2 6.2 12.8 10.8 5.2"/><path d="M14.4 14.2V3.8"/></svg>verge</a>
   <nav aria-label="Sections">
-    <a href="#why">why</a>
     <a href="#line">the line</a>
     <a href="#capture">adding things</a>
+    <a href="#why">why</a>
     <a href="#price">price</a>
     <a href="#faq">questions</a>
   </nav>
@@ -302,7 +302,15 @@
     <div class="wall"></div>
 
     <div class="worlds">
-    <div class="world on" data-world="writing">
+    <div class="world on" data-world="video">
+      <div class="win w-film">
+        <img src="/assets/img/wave.webp" fetchpriority="high" width="1500" height="844" alt="">
+        <i class="tl"></i>
+        <div class="hud"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11M12 2.5v11"/></svg><span>12:04</span><i class="scrub"><b></b></i><span>47:30</span></div>
+      </div>
+    </div>
+
+    <div class="world" data-world="writing">
       <div class="win w-doc">
         <div class="tb"><i class="tl"></i><span>For Ana and Theo</span></div>
         <div class="page">
@@ -312,14 +320,6 @@
           <p>Ana, you turned up a year later and rearranged the furniture. Nobody asked you to. It has looked right from that day on.</p>
           <p><span class="typed">So please raise whatever is in your glass. To the</span><i class="caret"></i></p>
         </div>
-      </div>
-    </div>
-
-    <div class="world" data-world="video">
-      <div class="win w-film">
-        <img data-src="/assets/img/wave.webp" width="1500" height="844" alt="">
-        <i class="tl"></i>
-        <div class="hud"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11M12 2.5v11"/></svg><span>12:04</span><i class="scrub"><b></b></i><span>47:30</span></div>
       </div>
     </div>
 
@@ -362,8 +362,8 @@
 
     <div class="switch" role="group" aria-label="Change the app behind the line">
       <button type="button" class="pp" id="heroPause" aria-label="Pause the demo" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M3.5 2v8M8.5 2v8"/><path class="i-play" d="M3.5 1.8v8.4L10 6z"/></svg></button>
-      <button type="button" data-go="writing" aria-pressed="true">writing</button>
-      <button type="button" data-go="video" aria-pressed="false">video</button>
+      <button type="button" data-go="video" aria-pressed="true">video</button>
+      <button type="button" data-go="writing" aria-pressed="false">writing</button>
       <button type="button" data-go="calendar" aria-pressed="false">calendar</button>
       <button type="button" data-go="music" aria-pressed="false">music</button>
       <button type="button" data-go="browsing" aria-pressed="false">browsing</button>
@@ -381,21 +381,6 @@
   </div>
 </section>
 <script>VERGE_OFFER.apply();</script>
-
-<!-- ================= why a list you can't lose beats a list you have to open ================= -->
-<section class="why" id="why">
-  <h2><span class="soft">every other list is a place you go.</span> verge is a place you already are.</h2>
-  <p class="say">You write it down, close the window and get on with the day. By eleven the list is under five other things, and you remember it when it’s late.</p>
-  <div class="desk" id="desk">
-    <div class="desk-bar"><span id="deskClock">9:02 AM</span></div>
-    <div class="win w-list" data-at="0">
-      <div class="tb"><i class="tl"></i><span>My list</span></div>
-      <ul><li>call the dentist</li><li>book the Lisbon flights</li><li>send Maya the menu</li><li>return the library books</li><li>swap the hallway bulb</li><li>renew the parking permit</li><li>print the boarding passes</li><li>ask Jonah about Sunday</li></ul>
-    </div>
-    <div class="desk-edge"><span class="chip"><i></i>call the dentist · +2</span><span class="line"><b style="top:29%"></b><b style="top:53%"></b><b style="top:63%"></b><u></u><u></u></span></div>
-  </div>
-  <div class="desk-caps"><p id="capList">Your list, at two minutes past nine.</p><p class="cap-edge">verge, all day.</p></div>
-</section>
 
 <!-- ================= the film: real app windows pass behind a line that never moves ================= -->
 <section class="film" id="film">
@@ -461,6 +446,21 @@
   </div>
   <p class="how" id="how"><kbd>⌃⌥T</kbd> from any app. Write it the way you’d say it, and verge reads the date.</p>
   <div class="tries" id="tries"></div>
+</section>
+
+<!-- ================= why a list you can't lose beats a list you have to open ================= -->
+<section class="why" id="why">
+  <h2><span class="soft">every other list is a place you go.</span> verge is a place you already are.</h2>
+  <p class="say">You write it down, close the window and get on with the day. By eleven the list is under five other things, and you remember it when it’s late.</p>
+  <div class="desk" id="desk">
+    <div class="desk-bar"><span id="deskClock">9:02 AM</span></div>
+    <div class="win w-list" data-at="0">
+      <div class="tb"><i class="tl"></i><span>My list</span></div>
+      <ul><li>call the dentist</li><li>book the Lisbon flights</li><li>send Maya the menu</li><li>return the library books</li><li>swap the hallway bulb</li><li>renew the parking permit</li><li>print the boarding passes</li><li>ask Jonah about Sunday</li></ul>
+    </div>
+    <div class="desk-edge"><span class="chip"><i></i>call the dentist · +2</span><span class="line"><b style="top:29%"></b><b style="top:53%"></b><b style="top:63%"></b><u></u><u></u></span></div>
+  </div>
+  <div class="desk-caps"><p id="capList">Your list, at two minutes past nine.</p><p class="cap-edge">verge, all day.</p></div>
 </section>
 
 <!-- ================= the morning after ================= -->
@@ -568,6 +568,6 @@
 </footer>
 
 <script src="/js/site.js?v=3"></script>
-<script src="/js/home.js?v=3"></script>
+<script src="/js/home.js?v=4"></script>
 </body>
 </html>
