@@ -31,6 +31,10 @@ INDEXABLE = {
 
 NON_INDEXABLE = {"buy/index.html", "update/index.html", "404.html"}
 
+VERIFICATION_FILES = {
+    "googleaf8c8cd0233e1dcb.html": "google-site-verification: googleaf8c8cd0233e1dcb.html",
+}
+
 errors = []
 def fail(tag, msg):
     errors.append(f"FAIL [{tag}]: {msg}")
@@ -52,12 +56,19 @@ except Exception:
     html_files.sort()
 
 for f in html_files:
-    if f not in ALLOWLIST:
+    if f not in ALLOWLIST and f not in VERIFICATION_FILES:
         fail("allowlist", f"Disallowed non-ignored HTML file in webroot: {f}")
 
 for f in ALLOWLIST:
     if not os.path.isfile(os.path.join(SITE_ROOT, f)):
         fail("missing", f"Required allowlisted file missing: {f}")
+
+for f, expected in VERIFICATION_FILES.items():
+    vpath = os.path.join(SITE_ROOT, f)
+    if not os.path.isfile(vpath):
+        fail("missing", f"Required verification file missing: {f}")
+    elif open(vpath, encoding="utf-8").read() != expected:
+        fail("verification", f"Verification file {f} content mismatch")
 
 # 2. Banned strings across allowlisted HTML, js/, site.webmanifest, llms.txt
 BANNED_PATTERNS = [
@@ -221,5 +232,5 @@ if errors:
         print(e, file=sys.stderr)
     sys.exit(1)
 
-print(f"OK: webroot allowlist, SEO/AEO limits, local assets, JSON-LD, FAQ parity, and sitemap verified ({len(ALLOWLIST)} HTML pages, {len(INDEXABLE)} indexable)")
+print(f"OK: webroot allowlist, SEO/AEO limits, local assets, JSON-LD, FAQ parity, and sitemap verified ({len(ALLOWLIST)} HTML pages, {len(INDEXABLE)} indexable, {len(VERIFICATION_FILES)} verification)")
 PY
