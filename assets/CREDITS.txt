@@ -6,3 +6,6 @@ Photographs on ontheverge.app (all CC0 1.0, via Wikimedia Commons, first publish
 
 Film (film/edge-loop*.mp4)
   Earth footage: NASA. NASA does not endorse verge.
+
+Moving wave in the hero (film/wave-loop.mp4)
+  Made from img/wave.webp above (CC0). The motion is generated, not filmed.

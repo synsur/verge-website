@@ -32,8 +32,9 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-latin.woff2" crossorigin />
 <link rel="stylesheet" href="/assets/fonts.css" />
 <link rel="stylesheet" href="/assets/site.css?v=3" />
-<link rel="stylesheet" href="/assets/home.css?v=4" />
+<link rel="stylesheet" href="/assets/home.css?v=5" />
 <script defer id="umamiScript" src="https://cloud.umami.is/script.js" data-website-id="959600b8-b03a-47de-9a34-296c4b956fe7"></script>
+<script>document.documentElement.classList.add('js')</script>
 <script src="/js/release.js?v=3"></script>
 
 <!-- Kept in step with /js/release.js, Pricing.swift and appcast.xml by tasker/Scripts/check-price-parity.sh -->
@@ -287,30 +288,31 @@
 
 <!-- ================= the page's first screen is a Mac desktop, at real size ================= -->
 <section class="hero" id="top">
-  <div class="hero-copy">
-    <h1>the edge stays.</h1>
-    <p class="lead"><b>The to-do list that lives on the edge of your Mac’s screen.</b> At rest it’s a thin line, above every app you have open. Move your pointer to it and your day slides out. Move away and it’s a line again.</p>
-    <div class="cta">
-      <a class="btn btn-go" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg" data-rel="dmg" data-cta="hero"><span data-offer="cta" data-cta-label>Download for Mac</span><svg class="only-mac" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v8M3.4 6.4 7 10l3.6-3.6M2 12.8h10"/></svg></a>
-      <a class="btn btn-line" href="/buy/" data-buy-surface="hero" hidden>Buy for $29</a>
+  <!-- Pinned on wide screens: the visitor's own scroll flies the windows past while the edge holds still. -->
+  <div class="hero-pin">
+    <div class="hero-copy">
+      <h1>the edge stays.</h1>
+      <p class="lead"><b>The to-do list that lives on the edge of your Mac’s screen.</b> At rest it’s a thin line, above every app you have open. Move your pointer to it and your day slides out. Move away and it’s a line again.</p>
+      <div class="cta">
+        <a class="btn btn-go" href="https://github.com/synsur/verge-releases/releases/latest/download/verge.dmg" data-rel="dmg" data-cta="hero"><span data-offer="cta" data-cta-label>Download for Mac</span><svg class="only-mac" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v8M3.4 6.4 7 10l3.6-3.6M2 12.8h10"/></svg></a>
+        <a class="btn btn-line" href="/buy/" data-buy-surface="hero" hidden>Buy for $29</a>
+      </div>
+      <p class="fine" data-offer="line">$29 once, or $19 from 1 January to 2 February 2027.</p>
+      <p class="fine fine-2">Up to 3 Macs · 30-day refund · never a subscription · <span data-rel="minos">macOS 26+</span></p>
     </div>
-    <p class="fine" data-offer="line">$29 once, or $19 from 1 January to 2 February 2027.</p>
-    <p class="fine fine-2">Up to 3 Macs · 30-day refund · never a subscription · <span data-rel="minos">macOS 26+</span></p>
-  </div>
 
   <div class="stage" id="stage">
     <div class="wall"></div>
-
-    <div class="worlds">
-    <div class="world on" data-world="video">
+    <div class="flight" id="flight" aria-hidden="true">
+      <div class="plane f-film">
       <div class="win w-film">
         <img src="/assets/img/wave.webp" fetchpriority="high" width="1500" height="844" alt="">
+        <video id="waveVideo" muted loop playsinline preload="none" width="1280" height="720"><source src="/assets/film/wave-loop.mp4" type="video/mp4"></video>
         <i class="tl"></i>
-        <div class="hud"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11M12 2.5v11"/></svg><span>12:04</span><i class="scrub"><b></b></i><span>47:30</span></div>
+        <div class="hud"><svg viewBox="0 0 16 16"><path d="M4 2.5v11M12 2.5v11"/></svg><span class="w-time">12:04</span><i class="scrub"><b></b></i><span>47:30</span></div>
       </div>
-    </div>
-
-    <div class="world" data-world="writing">
+      </div>
+      <div class="plane f-doc">
       <div class="win w-doc">
         <div class="tb"><i class="tl"></i><span>For Ana and Theo</span></div>
         <div class="page">
@@ -321,9 +323,8 @@
           <p><span class="typed">So please raise whatever is in your glass. To the</span><i class="caret"></i></p>
         </div>
       </div>
-    </div>
-
-    <div class="world" data-world="calendar">
+      </div>
+      <div class="plane f-cal">
       <div class="win w-cal">
         <div class="tb"><i class="tl"></i><span class="cal-month">This week</span></div>
         <div class="cal-head"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
@@ -340,46 +341,59 @@
           <i class="ev b" style="--d:6;--t:12;--h:2.5">Sunday lunch</i>
         </div>
       </div>
-    </div>
-
-    <div class="world" data-world="music">
+      </div>
+      <div class="plane f-msg">
+      <div class="win w-msg">
+        <div class="tb"><i class="tl"></i><span>Maya</span></div>
+        <div class="m-in">
+          <p>are we still on for saturday?</p>
+          <p class="me">yes! seven, our place</p>
+          <p>table for eight, or nine if Sam comes</p>
+          <p class="me">nine. he always comes</p>
+          <p>ha, true. red or white?</p>
+          <p class="me">both</p>
+          <p>perfect. can you send me the menu by five?</p>
+          <p class="me">on my list</p>
+        </div>
+      </div>
+      </div>
+      <div class="plane f-mus">
       <div class="win w-music">
         <div class="tb"><i class="tl"></i></div>
         <div class="m-top"><img data-src="/assets/img/cover-jelly.webp" width="560" height="560" alt=""><div><p class="m-t">Slow Water</p><p class="m-a">The Harbour Office</p><p class="m-n">Nine songs, 41 minutes</p></div></div>
         <ol class="m-list"><li><span>Low Tide</span><time>4:12</time></li><li class="now"><span>Salt</span><time>3:38</time></li><li><span>Everything You Left</span><time>5:01</time></li><li><span>Undertow</span><time>4:44</time></li><li><span>The Long Way Back</span><time>6:20</time></li><li><span>Glass Bottom</span><time>3:55</time></li></ol>
       </div>
-    </div>
-
-    <div class="world" data-world="browsing">
+      </div>
+      <div class="plane f-pho">
+      <div class="win w-pho">
+        <div class="tb"><i class="tl"></i><span>September</span></div>
+        <div class="p-grid"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><i class="g5"></i><i class="g6"></i></div>
+      </div>
+      </div>
+      <div class="plane f-web">
       <div class="win w-web">
         <div class="tb"><i class="tl"></i><span class="url">a loaf for sunday</span></div>
         <img data-src="/assets/img/bread.webp" width="1100" height="733" alt="">
         <div class="r-body"><p class="r-h">A loaf for Sunday</p><p class="r-s">Three hours, most of it waiting.</p><p>500 g strong white flour, 7 g yeast, 10 g salt, 320 ml warm water, a spoon of honey. Mix it, forget it, fold it once, and put the oven on early.</p></div>
       </div>
+      </div>
     </div>
-
-    </div>
-
-    <div class="switch" role="group" aria-label="Change the app behind the line">
-      <button type="button" class="pp" id="heroPause" aria-label="Pause the demo" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M3.5 2v8M8.5 2v8"/><path class="i-play" d="M3.5 1.8v8.4L10 6z"/></svg></button>
-      <button type="button" data-go="video" aria-pressed="true">video</button>
-      <button type="button" data-go="writing" aria-pressed="false">writing</button>
-      <button type="button" data-go="calendar" aria-pressed="false">calendar</button>
-      <button type="button" data-go="music" aria-pressed="false">music</button>
-      <button type="button" data-go="browsing" aria-pressed="false">browsing</button>
-    </div>
-
-    <!-- verge itself: a working copy at 1:1 (300 pt panel, 8 pt line). On desktop it is fixed
-         to the window's right edge and stays there for the whole page. -->
-    <div id="edge">
-      <div class="chip" aria-hidden="true"><i></i><span id="chipText">call the dentist · +2</span></div>
-      <button type="button" class="line" id="edgeLine" aria-expanded="false" aria-controls="panel" aria-label="Open the verge demo"><span id="lineMarks"></span></button>
-      <div class="vp" id="panel" role="region" aria-label="verge, live demo" inert></div>
-      <svg class="ghost" id="ghost" viewBox="0 0 18 26" aria-hidden="true"><path d="M1.5 1.4v18.2l4.3-4 2.9 6.9 3.1-1.3-2.9-6.8h6z"/></svg>
-      <p class="nudge" id="nudge"><span>It’s live. Reach for the edge.</span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M1 5h19M16 1l4 4-4 4"/></svg></p>
-    </div>
+    <div class="rush" id="rush"></div>
+    <button type="button" class="pp hero-pp" id="heroPause" aria-label="Pause the demo" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M3.5 2v8M8.5 2v8"/><path class="i-play" d="M3.5 1.8v8.4L10 6z"/></svg></button>
+  </div>
   </div>
 </section>
+
+<!-- verge itself: a working copy at 1:1 (300 pt panel, 8 pt line). On desktop it is fixed to the
+     window's right edge for the whole page, so it can't live inside the sticky hero. Below 901 px
+     home.js moves it into #stage. -->
+<div id="edge">
+  <div class="chip" aria-hidden="true"><i></i><span id="chipText">call the dentist · +2</span></div>
+  <button type="button" class="line" id="edgeLine" aria-expanded="false" aria-controls="panel" aria-label="Open the verge demo"><span id="lineMarks"></span></button>
+  <div class="vp" id="panel" role="region" aria-label="verge, live demo" inert></div>
+  <svg class="ghost" id="ghost" viewBox="0 0 18 26" aria-hidden="true"><path d="M1.5 1.4v18.2l4.3-4 2.9 6.9 3.1-1.3-2.9-6.8h6z"/></svg>
+  <p class="nudge" id="nudge"><span>It’s live. Reach for the edge.</span><svg viewBox="0 0 22 10" aria-hidden="true"><path d="M1 5h19M16 1l4 4-4 4"/></svg></p>
+</div>
 <script>VERGE_OFFER.apply();</script>
 
 <!-- ================= the film: real app windows pass behind a line that never moves ================= -->
@@ -568,6 +582,6 @@
 </footer>
 
 <script src="/js/site.js?v=3"></script>
-<script src="/js/home.js?v=4"></script>
+<script src="/js/home.js?v=5"></script>
 </body>
 </html>

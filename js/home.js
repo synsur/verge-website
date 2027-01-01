@@ -1,6 +1,6 @@
 /* =========================================================
-   home.js: the live edge, the desk, the film, the day slider and
-   the capture demo. No analytics here; site.js owns every event.
+   home.js: the flight, the live edge, the desk, the film, the day
+   slider and the capture demo. No analytics here; site.js owns every event.
 
    The panel follows the shipped app (v2.1):
      - 300 pt panel, 8 pt line, dock spring 0.38 / 0.86
@@ -126,7 +126,11 @@ let keys = false;
 addEventListener('keydown', () => { keys = true; }, true);
 addEventListener('pointerdown', () => { keys = false; }, true);
 const held = () => keys && panel.contains(document.activeElement);
-let open = false, dwell = 0, leave = 0, scrolled = 0;
+let open = false, dwell = 0, leave = 0, scrolled = -1e4;
+/* Fixed to the window on wide screens; on phones it belongs to the picture of a Mac. */
+const home = edge.parentNode, after = edge.nextSibling;
+function dock() { if (WIDE.matches) home.insertBefore(edge, after); else stage.appendChild(edge); }
+dock(); WIDE.addEventListener('change', dock);
 function setOpen(v) {
   clearTimeout(leave); clearTimeout(dwell); dwell = leave = 0;
   if (open === v) return;
@@ -163,26 +167,10 @@ document.addEventListener('pointerdown', e => {
   if (open && touched && !e.target.closest('#edge, #qaPane')) setOpen(false);
 });
 
-/* =====================  worlds behind the line  ===================== */
-const worlds = $$('.world'), goBtns = $$('[data-go]');
-let current = 'video', swiping = 0;
 function loadImages(root) { $$('img[data-src]', root).forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); }
-function goWorld(name) {
-  if (name === current) return;
-  const from = worlds.find(w => w.dataset.world === current), to = worlds.find(w => w.dataset.world === name);
-  current = name;
-  loadImages(to);
-  worlds.forEach(w => { if (w !== from) { w.classList.add('jump'); w.classList.remove('off', 'on'); } });
-  void to.offsetWidth;
-  to.classList.remove('jump');
-  from.classList.add('off'); from.classList.remove('on'); to.classList.add('on');
-  goBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.go === name)));
-  clearTimeout(swiping);
-  swiping = setTimeout(() => { from.classList.add('jump'); from.classList.remove('off'); }, 900);
-}
 
 /* the toast gets written while the line waits */
-const typed = $('.w-doc .typed'), OPENING = typed.textContent, ENDING = ' leak.';
+const typed = $('#flight .typed'), OPENING = typed.textContent, ENDING = ' leak.';
 let typing = 0;
 function typeToast() {
   clearInterval(typing);
@@ -199,16 +187,112 @@ function typeToast() {
   $('.cal-month').textContent = now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 })();
 
+/* =====================  the flight  =====================
+   Windows sit on one line of sight that ends at the label on the edge. `cur` is the camera.
+   Three things push it and they only ever add up: the landing, the visitor's scroll, and an
+   autopilot that moves on a window every few seconds. One spring follows the sum, so there is
+   no input that can leave the picture standing still half way. */
+const flight = $('#flight'), rush = $('#rush'), wall = $('.wall', stage), hero = $('#top'), wave = $('#waveVideo');
+/* class, then width, height, left and top as fractions of the front window's box */
+const PLANES = [['film', 1, 1, 0, 0], ['doc', .8, 1.08, .12, -.05], ['cal', .97, .94, .02, .03], ['msg', .6, .98, .2, 0],
+                ['mus', .86, .95, .06, .02], ['pho', .95, .97, .03, 0], ['web', .84, 1.06, .1, -.03]]
+  .map(([n, w, h, x, y]) => ({ el: $('.f-' + n), w, h, x, y, z: 0, seen: null }));
+const N = PLANES.length, BACK = 1.15, LANDING = 5, PASSES = 5;
+let lookX = 0, lookY = 0, aimX = 0, aimY = 0;                     /* the pointer leans the scene a little; the edge ignores it */
+let cur = REDUCED ? 0 : -LANDING, vel = 0, sum = 0, lastPush = -1e4, clear = 0, travel = 1, drop = 0, ticking = 0, prev = 0, arrived = false;
+const ease01 = (a, b, v) => { const k = Math.min(Math.max((v - a) / (b - a), 0), 1); return k * k * (3 - 2 * k); };
+
+function layout() {
+  const S = stage.getBoundingClientRect(), F = flight.getBoundingClientRect(), wide = WIDE.matches;
+  const nav = wide ? 52 : 0, inset = S.left - F.left, R = wide ? 44 : 30, L = wide ? 40 : 18;
+  const bw = Math.min(S.width - L - R, 1000), bh = Math.min((S.height - nav) * (wide ? .69 : .66), bw * (wide ? .88 : 1.1));
+  const bx = inset + S.width - R - bw, by = nav + (S.height - nav - bh) * (wide ? .62 : .58);
+  const vx = F.width - 6, vy = nav + (wide ? 39 : 35);           /* the label on the edge */
+  PLANES.forEach(p => {
+    const w = bw * p.w, h = bh * p.h, x = bx + bw * p.x, y = by + bh * p.y, s = p.el.style;
+    s.left = x + 'px'; s.top = y + 'px'; s.width = w + 'px'; s.height = h + 'px';
+    s.transformOrigin = (vx - x) + 'px ' + (vy - y) + 'px';
+  });
+  drop = S.height * .34;
+  travel = wide ? Math.max(1, hero.offsetHeight - S.height) : hero.offsetHeight;
+}
+function draw() {
+  PLANES.forEach((p, i) => {
+    const b = ((i - cur + BACK) % N + N) % N - BACK;              /* 0 is in front, 1 the next one back */
+    const d = b - clear * 1.2;                                    /* at the end of the pin the front window leaves and nothing replaces it */
+    const s = 1 / (1 + d * .4), past = d < 0 ? -d : 0;
+    const o = ease01(-.86, -.42, d) * (1 - ease01(N - 3, N - 1.6, b)) * (1 - ease01(0, .6, clear) * ease01(.2, .8, b));
+    const st = p.el.style, show = o > .004, z = 20 - Math.ceil(d), soft = past > .06 ? Math.round((past - .06) * 22) / 2 : 0;
+    if (show !== p.seen) { p.seen = show; st.visibility = show ? 'visible' : 'hidden'; }
+    if (!show) return;
+    if (z !== p.z) { p.z = z; st.zIndex = z; }
+    if (soft !== p.soft) { p.soft = soft; st.filter = soft ? `blur(${soft}px)` : ''; }
+    st.opacity = o;
+    const lean = 1 + past * 2 - Math.min(Math.max(d, 0), 4) * .42;  /* near things lean with the pointer, far things against it */
+    st.transform = `translate3d(${lookX * lean * 13 - past * drop * .5}px,${lookY * lean * 9 + past * past * drop}px,0) scale(${s})`;
+  });
+  wall.style.transform = `translate3d(${lookX * -9}px,${lookY * -6}px,0) scale(1.035)`;
+  rush.style.opacity = Math.min(.16 + Math.abs(vel) * .13, .95);
+}
+function step(now) {
+  ticking = 0;
+  const dt = Math.min((now - prev) / 1000, .05) || .016; prev = now;
+  const pushing = now - lastPush < 140;
+  if (!pushing) sum = Math.round(sum);                            /* let go between two windows and the nearest one comes forward */
+  const w = pushing ? 15 : arrived ? 5.4 : 3.1, x = cur - sum, a = vel + w * x, e = Math.exp(-w * dt);
+  cur = sum + (x + a * dt) * e; vel = (vel - w * a * dt) * e;
+  if (!arrived && Math.abs(x) < .05) arrived = true;
+  const k = 1 - Math.exp(-dt * 5.5);
+  lookX += (aimX - lookX) * k; lookY += (aimY - lookY) * k;
+  const still = !pushing && Math.abs(cur - sum) < .0008 && Math.abs(vel) < .002 && Math.abs(aimX - lookX) + Math.abs(aimY - lookY) < .002;
+  if (still) { cur = sum; vel = 0; }
+  draw();
+  if (!still) fly();
+}
+function fly() { if (!ticking) { if (performance.now() - prev > 60) prev = performance.now(); ticking = requestAnimationFrame(step); } }
+
+/* scroll is the throttle */
+let lastY = scrollY;
+function throttle() {
+  const y = scrollY, p = Math.min(y / travel, 1), q = Math.min(lastY / travel, 1);
+  lastY = y;
+  if (p === q || REDUCED) return;
+  sum += (p - q) * PASSES; clear = WIDE.matches ? ease01(.84, .99, p) : 0;
+  lastPush = performance.now(); arrived = true; fly(); autopilot();
+  if (p > .12 && !shown && !touched && !paused && heroOn) { shown = true; play(true); }
+}
+addEventListener('scroll', throttle, { passive: true });
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || REDUCED || !WIDE.matches || !heroOn || paused) return;
+  aimX = 1 - 2 * e.clientX / innerWidth; aimY = 1 - 2 * e.clientY / innerHeight; fly();
+}, { passive: true });
+
 /* =====================  the hero plays itself until someone reaches for it  ===================== */
-let paused = REDUCED, heroOn = true, run = 0;
+let paused = REDUCED, heroOn = true, run = 0, shown = false, auto = 0;
+function autopilot() {
+  clearTimeout(auto);
+  auto = setTimeout(() => {
+    if (!paused && heroOn && !document.hidden && !clear) { sum = Math.round(sum) + 1; fly(); if (((sum % N) + N) % N === 1) typeToast(); }
+    autopilot();
+  }, 4300);
+}
 const pauseBtn = $('#heroPause');
+function roll() { if (paused || !heroOn || REDUCED) wave.pause(); else wave.play().catch(() => {}); }
+wave.addEventListener('playing', () => wave.classList.add('on'), { once: true });
 function setPaused(v) {
-  paused = v;
+  paused = v; roll();
   pauseBtn.setAttribute('aria-pressed', String(v));
   pauseBtn.setAttribute('aria-label', v ? 'Play the demo' : 'Pause the demo');
 }
-pauseBtn.addEventListener('click', () => { setPaused(!paused); if (!paused) { touched = false; play(); } else { run++; ghost.classList.remove('on'); } });
-goBtns.forEach(b => b.addEventListener('click', () => { setPaused(true); run++; ghost.classList.remove('on'); goWorld(b.dataset.go); }));
+pauseBtn.addEventListener('click', () => { setPaused(!paused); if (!paused) { touched = false; play(true); autopilot(); } else { run++; ghost.classList.remove('on'); } });
+/* the film in the front window really is running */
+let second = 12 * 60 + 4;
+setInterval(() => {
+  if (paused || !heroOn || document.hidden) return;
+  second = second >= 47 * 60 + 30 ? 0 : second + 1;
+  $('.w-time', flight).textContent = Math.floor(second / 60) + ':' + String(second % 60).padStart(2, '0');
+  $('.scrub b', flight).style.width = second / 28.5 + '%';
+}, 1000);
 
 /* pointer position in px from the edge's top-right corner */
 function moveGhost(x, y) { ghost.style.transform = `translate(${x}px,${y}px)`; }
@@ -217,54 +301,40 @@ function rowAt(id) {
   const a = r.getBoundingClientRect(), b = edge.getBoundingClientRect();
   return [a.left - b.right + 6, a.top - b.top + 7];
 }
-async function play() {
+async function play(now) {
   const me = ++run, live = () => me === run && !paused && !touched && heroOn && !document.hidden;
   const wait = async ms => { await sleep(ms); while (me === run && !paused && !touched && (!heroOn || document.hidden)) await sleep(250); return live(); };
   const u = WIDE.matches ? 1 : .9;
-  const reach = async y => { ghost.classList.add('on'); moveGhost(-300 * u, y + 90); if (!await wait(60)) return false; moveGhost(-5, y); if (!await wait(1080)) return false; setOpen(true); return wait(640); };
-  const tick = async id => { const p = rowAt(id); if (!p) return live(); moveGhost(p[0], p[1]); if (!await wait(940)) return false; complete(id, false); return wait(1250); };
-  const away = async () => { moveGhost(-430 * u, 330); if (!await wait(520)) return false; setOpen(false); return wait(760); };
+  const reach = async y => { ghost.classList.add('on'); moveGhost(-300 * u, y + 90); if (!await wait(60)) return false; moveGhost(-5, y); if (!await wait(900)) return false; shown = true; setOpen(true); return wait(640); };
+  const tick = async id => { const p = rowAt(id); if (!p) return live(); moveGhost(p[0], p[1]); if (!await wait(900)) return false; complete(id, false); return wait(1500); };
+  const away = async () => { moveGhost(-430 * u, 330); if (!await wait(520)) return false; setOpen(false); ghost.classList.remove('on'); return wait(700); };
 
-  if (!await wait(420)) return;
-  setOpen(true);
-  if (!await wait(1500)) return;
-  ghost.classList.add('on'); moveGhost(-190 * u, 420); if (!await wait(80)) return;
-  if (!await tick('plants')) return;
-  if (!await away()) return;
-  for (let lap = 0; ; lap++) {
-    ghost.classList.remove('on');
-    goWorld('writing'); typeToast(); if (!await wait(3100)) return;
-    goWorld('calendar');  if (!await wait(1200)) return;
-    if (lap === 0 && WIDE.matches) nudge.classList.add('on');
-    if (!await reach(300)) return;
-    if (!await tick('menu')) return;
-    if (!await away()) return;
-    ghost.classList.remove('on');
-    goWorld('music');     if (!await wait(2300)) return;
-    goWorld('browsing');  if (!await wait(1200)) return;
-    if (!await reach(360)) return;
-    if (!await tick('cat')) return;
-    if (!await wait(500)) return;
-    ghost.classList.remove('on');
-    /* the panel stays open while the app behind it changes, then the day starts over */
-    goWorld('video');     if (!await wait(2600)) return;
-    setOpen(false); if (!await wait(900)) return;
+  if (!await wait(now ? 0 : 1100)) return;
+  for (let lap = 0; lap < 4; lap++) {
+    for (const [id, y] of [['plants', 300], ['menu', 340], ['cat', 320]]) {
+      if (!await reach(y)) return;
+      if (!await tick(id)) return;
+      if (!await away()) return;
+      if (WIDE.matches) nudge.classList.add('on');
+      if (!await wait(5600)) return;
+    }
     items = START(); doneToday = 1; render();
-    if (lap === 2) { setPaused(true); setOpen(true); return; }
   }
 }
 /* On a wide screen the list tucks away early, before it can cover the film below. */
 new IntersectionObserver(es => {
   const was = heroOn;
   heroOn = es[es.length - 1].intersectionRatio >= (WIDE.matches ? .78 : .35);
-  edge.classList.toggle('away', !heroOn);
+  edge.classList.toggle('away', !heroOn); roll();
   if (!heroOn && !touched) { ghost.classList.remove('on'); if (WIDE.matches) setOpen(false); }
-  if (heroOn && !was && !touched && !paused) play();
+  if (heroOn && !was && !touched && !paused) play(true);
 }, { threshold: [.35, .78] }).observe(stage);
 
+layout(); throttle(); draw(); flight.classList.add('ready');
+new ResizeObserver(() => { layout(); draw(); }).observe(stage);
 render();
-if (REDUCED) { setOpen(true); typeToast(); setPaused(true); } else { play(); }
-addEventListener('load', () => setTimeout(() => loadImages(document), 600));
+if (REDUCED) { setOpen(true); typeToast(); setPaused(true); } else { fly(); play(); autopilot(); }
+addEventListener('load', () => setTimeout(() => { loadImages(document); roll(); }, 200));
 
 /* =====================  menu bar: colour follows the ground under it  ===================== */
 const bar = $('#bar');
@@ -284,7 +354,7 @@ function once(el, amount, fn) { const io = new IntersectionObserver(es => { if (
 /* =====================  the desk: windows pile up on the other list  ===================== */
 (function(){
   const desk = $('#desk'), end = $('.desk-edge', desk), clk = $('#deskClock'), cap = $('#capList');
-  const pile = ['.w-web', '.w-cal', '.w-doc', '.w-film'].map((s, i) => { const w = $('.world ' + s).cloneNode(true); w.classList.add('p' + (i + 1), 'wait'); w.setAttribute('aria-hidden', 'true'); const t = $('.typed', w); if (t) t.textContent = OPENING + ENDING; desk.insertBefore(w, end); return w; });
+  const pile = ['.w-web', '.w-cal', '.w-doc', '.w-film'].map((s, i) => { const w = $('#flight ' + s).cloneNode(true); $$('video', w).forEach(v => v.remove()); w.classList.add('p' + (i + 1), 'wait'); w.setAttribute('aria-hidden', 'true'); const t = $('.typed', w); if (t) t.textContent = OPENING + ENDING; desk.insertBefore(w, end); return w; });
   const times = ['9:10 AM', '9:41 AM', '10:26 AM', '11:04 AM'];
   const finish = () => { cap.textContent = 'Your list, at four minutes past eleven. That’s its corner.'; };
   once(desk, .45, async () => {
