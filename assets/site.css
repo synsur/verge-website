@@ -122,6 +122,8 @@ kbd{ font-family:var(--mac); font-size:.92em; font-weight:500; white-space:nowra
 .foot a{ text-decoration:none; display:inline-flex; align-items:center; min-height:44px; }
 .foot a:hover{ color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
 .foot .legal{ margin-left:auto; }
+/* The maker's name sits inside a sentence, so it needs more than colour to read as a link. */
+.foot .legal a, .links span a{ text-decoration:underline; text-underline-offset:4px; }
 
 /* ---------- Plain pages: privacy, terms ---------- */
 .doc{ max-width:720px; margin:0 auto; padding:calc(var(--nav) + 72px) var(--gutter) 88px; }
